@@ -7,7 +7,7 @@
     "desarrollo": true,
     "foco": "Validacion con el Product Owner y ajustes"
   },
-  "generatedAt": "2026-11-27T20:29:02.883Z",
+  "generatedAt": "2026-11-28T19:21:25.372Z",
   "cycleTime": {
     "averageDays": null,
     "sample": 0,
@@ -17,7 +17,7 @@
         "id": "86e3x5n3k",
         "name": "HU 14 - Iniciar sesión",
         "points": 2,
-        "days": 11,
+        "days": 12,
         "threshold": 4
       }
     ]
@@ -53,27 +53,13 @@
     "items": [],
     "exceeded": []
   },
-  "reviewRate": {
-    "merged": 1,
-    "reviewed": 0,
-    "rate": 0,
-    "meetsTarget": false,
-    "repositories": [
-      {
-        "repo": "Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back",
-        "merged": 0,
-        "reviewed": 0
-      },
-      {
-        "repo": "Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front",
-        "merged": 1,
-        "reviewed": 0
-      }
-    ]
-  },
+  "reviewRate": null,
   "ruleCoverage": null,
   "warnings": [
     "El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.",
+    "No se pudieron leer los merges a develop: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&base=develop&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}",
+    "Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: <n>\".",
+    "No se pudo calcular la tasa de revision: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}",
     "Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."
   ]
 }
