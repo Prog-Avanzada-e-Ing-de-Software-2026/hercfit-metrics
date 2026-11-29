@@ -7,7 +7,7 @@
     "desarrollo": true,
     "foco": "Validacion con el Product Owner y ajustes"
   },
-  "generatedAt": "2026-11-28T19:21:25.372Z",
+  "generatedAt": "2026-11-29T19:43:05.512Z",
   "cycleTime": {
     "averageDays": null,
     "sample": 0,
@@ -17,7 +17,7 @@
         "id": "86e3x5n3k",
         "name": "HU 14 - Iniciar sesión",
         "points": 2,
-        "days": 12,
+        "days": 13,
         "threshold": 4
       }
     ]
