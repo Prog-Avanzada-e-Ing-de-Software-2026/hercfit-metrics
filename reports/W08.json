@@ -7,20 +7,12 @@
     "desarrollo": true,
     "foco": "Autenticacion y administracion de usuarios"
   },
-  "generatedAt": "2026-12-01T00:41:50.916Z",
+  "generatedAt": "2026-12-02T09:48:51.845Z",
   "cycleTime": {
     "averageDays": null,
     "sample": 0,
     "items": [],
-    "openOverdue": [
-      {
-        "id": "86e3x5n3k",
-        "name": "HU 14 - Iniciar sesión",
-        "points": 2,
-        "days": 15,
-        "threshold": 4
-      }
-    ]
+    "openOverdue": []
   },
   "throughput": {
     "current": {
