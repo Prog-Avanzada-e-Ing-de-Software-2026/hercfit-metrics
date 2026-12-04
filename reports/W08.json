@@ -7,18 +7,27 @@
     "desarrollo": true,
     "foco": "Autenticacion y administracion de usuarios"
   },
-  "generatedAt": "2026-12-03T14:10:48.908Z",
+  "generatedAt": "2026-12-04T20:06:56.411Z",
   "cycleTime": {
-    "averageDays": null,
-    "sample": 0,
-    "items": [],
+    "averageDays": 17,
+    "sample": 1,
+    "items": [
+      {
+        "id": "86e3x5n3k",
+        "name": "HU 14 - Iniciar sesión",
+        "points": 2,
+        "days": 17,
+        "threshold": 4,
+        "exceeded": true
+      }
+    ],
     "openOverdue": []
   },
   "throughput": {
     "current": {
       "start": "2026-11-30",
       "end": "2026-12-07",
-      "count": 0,
+      "count": 1,
       "development": true
     },
     "weeks": [
