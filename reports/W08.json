@@ -7,10 +7,10 @@
     "desarrollo": true,
     "foco": "Autenticacion y administracion de usuarios"
   },
-  "generatedAt": "2026-12-05T19:41:48.227Z",
+  "generatedAt": "2026-12-06T19:42:05.770Z",
   "cycleTime": {
-    "averageDays": 17,
-    "sample": 1,
+    "averageDays": 9.5,
+    "sample": 2,
     "items": [
       {
         "id": "86e3x5n3k",
@@ -19,6 +19,14 @@
         "days": 17,
         "threshold": 4,
         "exceeded": true
+      },
+      {
+        "id": "86e3x5gpu",
+        "name": "HU 10 - Consultar última carga usada en un ejercicio",
+        "points": 0.5,
+        "days": 2,
+        "threshold": 4,
+        "exceeded": false
       }
     ],
     "openOverdue": []
@@ -27,7 +35,7 @@
     "current": {
       "start": "2026-11-30",
       "end": "2026-12-07",
-      "count": 2,
+      "count": 3,
       "development": true
     },
     "weeks": [
@@ -57,7 +65,40 @@
   "leadTime": {
     "averageActiveDays": null,
     "sample": 0,
-    "items": [],
+    "items": [
+      {
+        "id": "86e3x75aw",
+        "name": "HU 21 - Dar de baja profesor",
+        "storyNumber": 21,
+        "readyAt": "2026-12-06",
+        "integratedAt": null,
+        "activeDays": null
+      },
+      {
+        "id": "86e3x7121",
+        "name": "HU 20 - Dar de baja alumno",
+        "storyNumber": 20,
+        "readyAt": "2026-12-06",
+        "integratedAt": null,
+        "activeDays": null
+      },
+      {
+        "id": "86e3x70z5",
+        "name": "HU 17 - Dar de alta profesor",
+        "storyNumber": 17,
+        "readyAt": "2026-12-06",
+        "integratedAt": null,
+        "activeDays": null
+      },
+      {
+        "id": "86e3x70y5",
+        "name": "HU 16 - Dar de alta alumno",
+        "storyNumber": 16,
+        "readyAt": "2026-12-06",
+        "integratedAt": null,
+        "activeDays": null
+      }
+    ],
     "exceeded": []
   },
   "reviewRate": null,
