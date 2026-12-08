@@ -1,25 +1,46 @@
 {
   "date": "2026-12-08",
-  "takenAt": "2026-12-08T00:58:58.276Z",
+  "takenAt": "2026-12-08T22:50:26.619Z",
   "tasks": {
+    "1dftxdcxbhr": {
+      "id": "1dftxdcxbhr",
+      "name": "ver que hacemos con los test de openspec",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcx92x": {
+      "id": "1dftxdcx92x",
+      "name": "ver cobertura de codigo",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcx92v": {
+      "id": "1dftxdcx92v",
+      "name": "ver el tema de los try-catch",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
     "1dftxdcx37c": {
       "id": "1dftxdcx37c",
       "name": "HU 30 - Consultar nómina de profesores",
-      "status": "ready to do",
+      "status": "in progress",
       "points": 1,
       "isStory": false
     },
     "1dftxdcx35u": {
       "id": "1dftxdcx35u",
       "name": "HU 31 - Reactivar profesor",
-      "status": "ready to do",
+      "status": "in progress",
       "points": 0.5,
       "isStory": false
     },
     "1dftxdcwun8": {
       "id": "1dftxdcwun8",
       "name": "quitar los await de los controller",
-      "status": "in review",
+      "status": "complete",
       "points": null,
       "isStory": false
     },
@@ -82,7 +103,7 @@
     "1dftxdct6pc": {
       "id": "1dftxdct6pc",
       "name": "Investigar como podríamos incluir los eventos de dominio en el código",
-      "status": "planning",
+      "status": "complete",
       "points": null,
       "isStory": false
     },
@@ -166,7 +187,7 @@
     "86e3x75de": {
       "id": "86e3x75de",
       "name": "HU 25 - Consultar nómina de alumnos",
-      "status": "planning",
+      "status": "ready to do",
       "points": 1,
       "isStory": true
     },
@@ -208,7 +229,7 @@
     "86e3x711c": {
       "id": "86e3x711c",
       "name": "HU 19 - Modificar profesor",
-      "status": "ready to do",
+      "status": "in progress",
       "points": 1,
       "isStory": true
     },

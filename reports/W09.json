@@ -7,7 +7,7 @@
     "desarrollo": true,
     "foco": "Pruebas integrales, despliegue final, metricas y retrospectiva"
   },
-  "generatedAt": "2026-12-08T00:58:58.345Z",
+  "generatedAt": "2026-12-08T22:50:32.045Z",
   "cycleTime": {
     "averageDays": 5.5,
     "sample": 4,
@@ -89,6 +89,14 @@
     "sample": 0,
     "items": [
       {
+        "id": "86e3x75de",
+        "name": "HU 25 - Consultar nómina de alumnos",
+        "storyNumber": 25,
+        "readyAt": "2026-12-08",
+        "integratedAt": null,
+        "activeDays": null
+      },
+      {
         "id": "86e3x75aw",
         "name": "HU 21 - Dar de baja profesor",
         "storyNumber": 21,
@@ -101,14 +109,6 @@
         "name": "HU 20 - Dar de baja alumno",
         "storyNumber": 20,
         "readyAt": "2026-12-06",
-        "integratedAt": null,
-        "activeDays": null
-      },
-      {
-        "id": "86e3x711c",
-        "name": "HU 19 - Modificar profesor",
-        "storyNumber": 19,
-        "readyAt": "2026-12-08",
         "integratedAt": null,
         "activeDays": null
       },
