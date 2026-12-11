@@ -7,11 +7,35 @@
     "desarrollo": true,
     "foco": "Pruebas integrales, despliegue final, metricas y retrospectiva"
   },
-  "generatedAt": "2026-12-10T01:59:16.246Z",
+  "generatedAt": "2026-12-11T04:59:54.730Z",
   "cycleTime": {
-    "averageDays": 5.5,
-    "sample": 4,
+    "averageDays": 4,
+    "sample": 7,
     "items": [
+      {
+        "id": "86e3x75aw",
+        "name": "HU 21 - Dar de baja profesor",
+        "points": 1,
+        "days": 2,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x711c",
+        "name": "HU 19 - Modificar profesor",
+        "points": 1,
+        "days": 2,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x70z5",
+        "name": "HU 17 - Dar de alta profesor",
+        "points": 2,
+        "days": 2,
+        "threshold": 4,
+        "exceeded": false
+      },
       {
         "id": "86e3x5n3k",
         "name": "HU 14 - Iniciar sesión",
@@ -51,7 +75,7 @@
     "current": {
       "start": "2026-12-07",
       "end": "2026-12-14",
-      "count": 1,
+      "count": 4,
       "development": true
     },
     "weeks": [
