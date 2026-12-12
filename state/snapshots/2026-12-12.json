@@ -1,0 +1,482 @@
+{
+  "date": "2026-12-12",
+  "takenAt": "2026-12-12T04:49:51.587Z",
+  "tasks": {
+    "1dftxdcy2fd": {
+      "id": "1dftxdcy2fd",
+      "name": "Chequear Query Services",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcy153": {
+      "id": "1dftxdcy153",
+      "name": "sacar las US de catalogo del alcance",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcxqeh": {
+      "id": "1dftxdcxqeh",
+      "name": "armar db local para exponer",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcxkr6": {
+      "id": "1dftxdcxkr6",
+      "name": "mejorar estetica general",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcxk9x": {
+      "id": "1dftxdcxk9x",
+      "name": "Incluir links a los repos y la aplicación desplegada en la entrega.",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcxbhr": {
+      "id": "1dftxdcxbhr",
+      "name": "ver que hacemos con los test de openspec",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcx92x": {
+      "id": "1dftxdcx92x",
+      "name": "ver cobertura de codigo",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcx92v": {
+      "id": "1dftxdcx92v",
+      "name": "ver el tema de los try-catch",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcx37c": {
+      "id": "1dftxdcx37c",
+      "name": "HU 30 - Consultar nómina de profesores",
+      "status": "complete",
+      "points": 1,
+      "isStory": false
+    },
+    "1dftxdcx35u": {
+      "id": "1dftxdcx35u",
+      "name": "HU 31 - Reactivar profesor",
+      "status": "complete",
+      "points": 0.5,
+      "isStory": false
+    },
+    "1dftxdcwun8": {
+      "id": "1dftxdcwun8",
+      "name": "quitar los await de los controller",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcwum9": {
+      "id": "1dftxdcwum9",
+      "name": "mergear a main",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcvhhh": {
+      "id": "1dftxdcvhhh",
+      "name": "Hacer pruebas de aceptación",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcught": {
+      "id": "1dftxdcught",
+      "name": "Hacer logo",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdcttgy": {
+      "id": "1dftxdcttgy",
+      "name": "Logout",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdctqd6": {
+      "id": "1dftxdctqd6",
+      "name": "Verificar implementación de todas las cosas de programación avanzada.",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdctq0d": {
+      "id": "1dftxdctq0d",
+      "name": "Definir formato de la documentación de los casos de prueba",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdctc6q": {
+      "id": "1dftxdctc6q",
+      "name": "Realizar correcciones al documento de historias de usuario",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdctc5q": {
+      "id": "1dftxdctc5q",
+      "name": "Investigar backups de base de datos",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdct6pc": {
+      "id": "1dftxdct6pc",
+      "name": "Investigar como podríamos incluir los eventos de dominio en el código",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "1dftxdct5jb": {
+      "id": "1dftxdct5jb",
+      "name": "Versionado",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3y53xw": {
+      "id": "86e3y53xw",
+      "name": "refinar plan de proyecto",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "86e3y53wd": {
+      "id": "86e3y53wd",
+      "name": "diagramas de clase y DER",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3xbtk1": {
+      "id": "86e3xbtk1",
+      "name": "Setup Front-End",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3x9m6m": {
+      "id": "86e3x9m6m",
+      "name": "Setup Back-End",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3x8d3n": {
+      "id": "86e3x8d3n",
+      "name": "Explicacion de automatizacion de metricas",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3x75de": {
+      "id": "86e3x75de",
+      "name": "HU 25 - Consultar nómina de alumnos",
+      "status": "in review",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x75cv": {
+      "id": "86e3x75cv",
+      "name": "HU 24 - Reactivar alumno",
+      "status": "in review",
+      "points": 0.5,
+      "isStory": true
+    },
+    "86e3x75ca": {
+      "id": "86e3x75ca",
+      "name": "HU 23 - Asignar el profesor de un alumno",
+      "status": "in review",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x75bh": {
+      "id": "86e3x75bh",
+      "name": "HU 22 - Consultar mis alumnos",
+      "status": "complete",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x75aw": {
+      "id": "86e3x75aw",
+      "name": "HU 21 - Dar de baja profesor",
+      "status": "complete",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x7121": {
+      "id": "86e3x7121",
+      "name": "HU 20 - Dar de baja alumno",
+      "status": "in review",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x711c": {
+      "id": "86e3x711c",
+      "name": "HU 19 - Modificar profesor",
+      "status": "complete",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x710h": {
+      "id": "86e3x710h",
+      "name": "HU 18 - Modificar alumno",
+      "status": "in review",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x70z5": {
+      "id": "86e3x70z5",
+      "name": "HU 17 - Dar de alta profesor",
+      "status": "complete",
+      "points": 2,
+      "isStory": true
+    },
+    "86e3x70y5": {
+      "id": "86e3x70y5",
+      "name": "HU 16 - Dar de alta alumno",
+      "status": "in review",
+      "points": 2,
+      "isStory": true
+    },
+    "86e3x5n3y": {
+      "id": "86e3x5n3y",
+      "name": "HU 15 - Restaurar contraseña",
+      "status": "complete",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x5n3k": {
+      "id": "86e3x5n3k",
+      "name": "HU 14 - Iniciar sesión",
+      "status": "complete",
+      "points": 2,
+      "isStory": true
+    },
+    "86e3x5n2v": {
+      "id": "86e3x5n2v",
+      "name": "HU 13 - Consultar evolución por ejercicio",
+      "status": "in progress",
+      "points": 3,
+      "isStory": true
+    },
+    "86e3x5n2c": {
+      "id": "86e3x5n2c",
+      "name": "HU 12 - Consultar récord histórico por ejercicio",
+      "status": "in progress",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x5n1v": {
+      "id": "86e3x5n1v",
+      "name": "HU 11 - Consultar historial de asistencias",
+      "status": "in progress",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x5gpu": {
+      "id": "86e3x5gpu",
+      "name": "HU 10 - Consultar última carga usada en un ejercicio",
+      "status": "complete",
+      "points": 0.5,
+      "isStory": true
+    },
+    "86e3x5gpb": {
+      "id": "86e3x5gpb",
+      "name": "HU 9 - Consultar el historial de entrenamientos",
+      "status": "complete",
+      "points": 2,
+      "isStory": true
+    },
+    "86e3x5gnd": {
+      "id": "86e3x5gnd",
+      "name": "HU 8 - Registrar entrenamiento",
+      "status": "complete",
+      "points": 5,
+      "isStory": true
+    },
+    "86e3x5gn2": {
+      "id": "86e3x5gn2",
+      "name": "HU 7 - Eliminar plan",
+      "status": "in review",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x5gmk": {
+      "id": "86e3x5gmk",
+      "name": "HU 6 - Modificar plan",
+      "status": "in review",
+      "points": 2,
+      "isStory": true
+    },
+    "86e3x511a": {
+      "id": "86e3x511a",
+      "name": "Evaluacion metrica 2.2",
+      "status": "ready to do",
+      "points": null,
+      "isStory": false
+    },
+    "86e3x072w": {
+      "id": "86e3x072w",
+      "name": "HU 5 - Consultar alumnos sin plan o plan por terminar",
+      "status": "in review",
+      "points": 1,
+      "isStory": true
+    },
+    "86e3x072t": {
+      "id": "86e3x072t",
+      "name": "HU 4 - Consultar historial de planes",
+      "status": "complete",
+      "points": 2,
+      "isStory": true
+    },
+    "86e3x072n": {
+      "id": "86e3x072n",
+      "name": "HU 3 - Consultar plan",
+      "status": "complete",
+      "points": 2,
+      "isStory": true
+    },
+    "86e3wyhq7": {
+      "id": "86e3wyhq7",
+      "name": "HU 1 - Registrar plan de entrenamiento",
+      "status": "complete",
+      "points": 5,
+      "isStory": true
+    },
+    "86e3w4eeq": {
+      "id": "86e3w4eeq",
+      "name": "Poker Planning",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3w4884": {
+      "id": "86e3w4884",
+      "name": "Definir metricas",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3w47vb": {
+      "id": "86e3w47vb",
+      "name": "Plan de pruebas",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3w05ru": {
+      "id": "86e3w05ru",
+      "name": "Definir buenas prácticas",
+      "status": "complete",
+      "points": 0,
+      "isStory": false
+    },
+    "86e3vpjrv": {
+      "id": "86e3vpjrv",
+      "name": "Guia de despliegue",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vphqz": {
+      "id": "86e3vphqz",
+      "name": "Arquitectura",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmy7v": {
+      "id": "86e3vmy7v",
+      "name": "Evaluación de métricas",
+      "status": "ready to do",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmy7m": {
+      "id": "86e3vmy7m",
+      "name": "Retrospectiva",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmy44": {
+      "id": "86e3vmy44",
+      "name": "Despliegue inicial",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmxzw": {
+      "id": "86e3vmxzw",
+      "name": "Estimaciones",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmxy0": {
+      "id": "86e3vmxy0",
+      "name": "Plan de Proyecto",
+      "status": "ready to do",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmxnx": {
+      "id": "86e3vmxnx",
+      "name": "Diseño de wireframes",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmxk5": {
+      "id": "86e3vmxk5",
+      "name": "Definir historias de usuario a incluir",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmxfr": {
+      "id": "86e3vmxfr",
+      "name": "Presentar propuesta el PO",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmxf4": {
+      "id": "86e3vmxf4",
+      "name": "Definir alcance",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmvw6": {
+      "id": "86e3vmvw6",
+      "name": "Exploración del dominio",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    },
+    "86e3vmvuv": {
+      "id": "86e3vmvuv",
+      "name": "Analisis de dominio",
+      "status": "complete",
+      "points": null,
+      "isStory": false
+    }
+  }
+}
