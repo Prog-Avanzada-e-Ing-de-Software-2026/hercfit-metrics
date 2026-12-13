@@ -7,16 +7,48 @@
     "desarrollo": true,
     "foco": "Pruebas integrales, despliegue final, metricas y retrospectiva"
   },
-  "generatedAt": "2026-12-12T04:49:51.777Z",
+  "generatedAt": "2026-12-13T03:35:28.322Z",
   "cycleTime": {
-    "averageDays": 4,
-    "sample": 7,
+    "averageDays": 3.4,
+    "sample": 19,
     "items": [
+      {
+        "id": "86e3x75de",
+        "name": "HU 25 - Consultar nómina de alumnos",
+        "points": 1,
+        "days": 2,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x75cv",
+        "name": "HU 24 - Reactivar alumno",
+        "points": 0.5,
+        "days": 2,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x75ca",
+        "name": "HU 23 - Asignar el profesor de un alumno",
+        "points": 1,
+        "days": 1,
+        "threshold": 4,
+        "exceeded": false
+      },
       {
         "id": "86e3x75aw",
         "name": "HU 21 - Dar de baja profesor",
         "points": 1,
         "days": 2,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x7121",
+        "name": "HU 20 - Dar de baja alumno",
+        "points": 1,
+        "days": 4,
         "threshold": 4,
         "exceeded": false
       },
@@ -29,8 +61,24 @@
         "exceeded": false
       },
       {
+        "id": "86e3x710h",
+        "name": "HU 18 - Modificar alumno",
+        "points": 1,
+        "days": 1,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
         "id": "86e3x70z5",
         "name": "HU 17 - Dar de alta profesor",
+        "points": 2,
+        "days": 2,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x70y5",
+        "name": "HU 16 - Dar de alta alumno",
         "points": 2,
         "days": 2,
         "threshold": 4,
@@ -43,6 +91,30 @@
         "days": 17,
         "threshold": 4,
         "exceeded": true
+      },
+      {
+        "id": "86e3x5n2v",
+        "name": "HU 13 - Consultar evolución por ejercicio",
+        "points": 3,
+        "days": 1,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x5n2c",
+        "name": "HU 12 - Consultar récord histórico por ejercicio",
+        "points": 1,
+        "days": 1,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x5n1v",
+        "name": "HU 11 - Consultar historial de asistencias",
+        "points": 1,
+        "days": 1,
+        "threshold": 4,
+        "exceeded": false
       },
       {
         "id": "86e3x5gpu",
@@ -67,6 +139,30 @@
         "days": 1,
         "threshold": 7,
         "exceeded": false
+      },
+      {
+        "id": "86e3x5gn2",
+        "name": "HU 7 - Eliminar plan",
+        "points": 1,
+        "days": 7,
+        "threshold": 4,
+        "exceeded": true
+      },
+      {
+        "id": "86e3x5gmk",
+        "name": "HU 6 - Modificar plan",
+        "points": 2,
+        "days": 7,
+        "threshold": 4,
+        "exceeded": true
+      },
+      {
+        "id": "86e3x072w",
+        "name": "HU 5 - Consultar alumnos sin plan o plan por terminar",
+        "points": 1,
+        "days": 7,
+        "threshold": 4,
+        "exceeded": true
       }
     ],
     "openOverdue": []
@@ -75,7 +171,7 @@
     "current": {
       "start": "2026-12-07",
       "end": "2026-12-14",
-      "count": 4,
+      "count": 16,
       "development": true
     },
     "weeks": [
