@@ -1,7 +1,14 @@
 {
   "date": "2026-12-13",
-  "takenAt": "2026-12-13T03:35:27.963Z",
+  "takenAt": "2026-12-13T21:04:23.539Z",
   "tasks": {
+    "1dftxdcy8yn": {
+      "id": "1dftxdcy8yn",
+      "name": "sacar \"Catalogo\" del frontend",
+      "status": "planning",
+      "points": null,
+      "isStory": false
+    },
     "1dftxdcy8qa": {
       "id": "1dftxdcy8qa",
       "name": "armar la presentacion",
@@ -19,7 +26,7 @@
     "1dftxdcy153": {
       "id": "1dftxdcy153",
       "name": "sacar las US de catalogo del alcance",
-      "status": "planning",
+      "status": "complete",
       "points": null,
       "isStory": false
     },
@@ -70,14 +77,14 @@
       "name": "HU 30 - Consultar nómina de profesores",
       "status": "complete",
       "points": 1,
-      "isStory": false
+      "isStory": true
     },
     "1dftxdcx35u": {
       "id": "1dftxdcx35u",
       "name": "HU 31 - Reactivar profesor",
       "status": "complete",
       "points": 0.5,
-      "isStory": false
+      "isStory": true
     },
     "1dftxdcwun8": {
       "id": "1dftxdcwun8",

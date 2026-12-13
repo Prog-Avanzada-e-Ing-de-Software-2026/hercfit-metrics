@@ -10,7 +10,7 @@ interface RawCustomField {
   value: unknown;
 }
 
-interface RawTask {
+export interface RawTask {
   id: string;
   name: string;
   status?: { status?: string };
@@ -33,12 +33,13 @@ function toMillis(value: string | null | undefined): number | null {
 
 /**
  * ClickUp exposes the "Tipo de Tarea" dropdown value as the option order index.
- * The name prefix is used only as a fallback when the custom field is missing.
+ * Some HU cards were created with another task type (for example HU 30 and HU 31
+ * have order index 5), so the `HU n` name is also accepted as a story marker.
  */
-function isStoryTask(task: RawTask): boolean {
+export function isStoryTask(task: RawTask): boolean {
   const field = task.custom_fields?.find((candidate) => candidate.id === settings.clickup.taskTypeFieldId);
-  if (field) return toNumber(field.value) === settings.clickup.storyOptionIndex;
-  return /^HU\s*\d+/i.test(task.name);
+  const marked = field ? toNumber(field.value) === settings.clickup.storyOptionIndex : false;
+  return marked || /^HU\s*\d+/i.test(task.name);
 }
 
 function normalize(task: RawTask): ClickUpTask {

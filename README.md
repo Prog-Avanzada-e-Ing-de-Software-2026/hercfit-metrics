@@ -16,6 +16,7 @@ El documento normativo de las métricas vive en [`docs/Metricas.md`](docs/Metric
 | 2.2 Eficiencia operativa (UX) | Medición manual E2E | Manual por decisión del SPMP |
 | 3.1 Throughput semanal | ClickUp | Completa |
 | 3.2 Lead Time | GitHub | Completa, con merge a `develop` |
+| 3.3 Cumplimiento de SP | ClickUp | Manual: los SP planificados se registran al inicio de cada semana |
 
 ## Cómo se obtiene cada dato
 
@@ -29,17 +30,19 @@ diferencia entre snapshots; la finalización usa el `date_closed` exacto de Clic
 
 ```
 HU: 8
-Reglas: RN-17, RN-20
+Reglas: RN-17, RN-22
 ```
 
+Si un PR integra varias historias, las declara en la misma línea: `HU: 20, 21`.
+
 Si una historia toca los dos repositorios, la integración se completa con el merge más tardío.
-Los días se cuentan **activos**, según `config/calendario.json`: la semana 5 del cronograma es una
-pausa programada y no suma.
+Los días se cuentan **activos**, según `config/calendario.json`: las semanas 4 a 7 del cronograma son
+pausas programadas por indisponibilidad del equipo y no suman.
 
 **Throughput.** Es un promedio, no una cuota semanal: se promedian las HUs completadas en las
-semanas de desarrollo ya cerradas y el resultado debe ser **mayor o igual a 4**. Las semanas de
-planificación y la pausa quedan fuera de la muestra, y la semana en curso se informa pero no se
-promedia.
+semanas de desarrollo ya cerradas y el resultado debe ser **mayor a 9**. Las semanas de
+planificación y las semanas sin actividad quedan fuera de la muestra, y la semana en curso se
+informa pero no se promedia.
 
 **Cobertura de reglas.** Cada test declara las reglas que verifica en su nombre:
 
@@ -48,11 +51,13 @@ it('[RN-09] no permite planes con fechas solapadas', () => { ... });
 ```
 
 El colector lee el reporte JSON de Vitest, extrae los tags de los tests que pasaron y los cruza
-contra `rules/reglas.json` (42 reglas, generadas desde `Proyecto3_Back/docs/dominio/Reglas de negocio.md`).
+contra `rules/reglas.json` (36 reglas vigentes; RN-13, RN-19 y RN-20 fueron retiradas del documento
+normativo, y RN-36, RN-37 y RN-38 quedaron fuera del alcance del MVP).
 
-**Tasa de revisión.** Cuenta como revisada una PR mergeada con al menos **dos aprobaciones de
+**Tasa de revisión.** Cuenta como revisada una PR mergeada a `develop` con al menos **dos aprobaciones de
 personas distintas**, excluyendo al autor y a los bots. Se usa el último estado de cada revisor:
-un `CHANGES_REQUESTED` posterior invalida un `APPROVED` anterior.
+un `CHANGES_REQUESTED` posterior invalida un `APPROVED` anterior. El reporte informa la tasa de la
+semana y la acumulada del proyecto.
 
 ## Configuración
 
@@ -73,6 +78,8 @@ En GitHub Actions las mismas variables se cargan como secrets del repositorio.
 ```bash
 yarn install
 yarn start            # snapshot + métricas + reporte + Telegram
+yarn report --as-of YYYY-MM-DD   # reporte con fecha de corte (el cierre usa la fecha fin del cronograma)
+yarn dashboard        # regenera dashboard/index.html desde reports/W*.json
 yarn snapshot         # solo snapshot diario
 yarn typecheck
 yarn rules -- .vitest-results.json                      # reporta cobertura
@@ -90,10 +97,19 @@ Para que eso sea usable durante el desarrollo, el gate corre **por historia**:
 1. `rules/implemented.json` declara qué reglas implementa cada HU.
 2. En CI, el paso de la PR ejecuta `yarn rules -- <reporte> --story <HU> --map rules/implemented.json`.
    Si alguna regla declarada no tiene test que pase, el build falla.
-3. Antes del despliegue final se ejecuta `--all`, que exige el 100 % de las 42 reglas.
+3. Antes del despliegue final se ejecuta `--all`, que exige el 100 % de las 36 reglas vigentes.
+
+## Dashboard
+
+`yarn start` también regenera `dashboard/index.html`: un tablero autocontenido con las métricas de
+la semana, la comparación semanal/acumulada de revisión de PRs, el historial de reportes y las
+alertas. Se arma desde `reports/W*.json`, no necesita servidor y se puede publicar con GitHub Pages.
+
+![Vista del dashboard](dashboard/preview.png)
 
 ## Limitaciones conocidas
 
 - El inicio del Cycle Time tiene precisión de un día, porque se observa por snapshot diario.
-- El Lead Time requiere que el Pull Request declare `HU: <n>` y que la historia se integre a `develop`. Sin esa declaración la historia no es medible.
+- El Lead Time requiere que el Pull Request declare las historias (`HU: <n>` o `HU: 20, 21`) y que se integren a `develop`. Sin esa declaración la historia no es medible. Además, el pase a `Ready to do` se observa por snapshot diario: una historia que no pasó por ese estado en ninguna corrida tampoco es medible.
 - Los snapshots se versionan en el repositorio: sin ellos se pierde el historial de transiciones.
+- El colector no publica reportes nuevos desde `calendar.fin`: el reporte de cierre se genera con `yarn report --as-of <fecha de fin>`.

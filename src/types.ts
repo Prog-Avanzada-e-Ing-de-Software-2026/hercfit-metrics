@@ -91,12 +91,32 @@ export interface LeadTimeResult {
   exceeded: Array<{ id: string; name: string; activeDays: number }>;
 }
 
-export interface ReviewRateResult {
+export interface ReviewRateSample {
   merged: number;
   reviewed: number;
   rate: number | null;
   meetsTarget: boolean;
-  repositories: Array<{ repo: string; merged: number; reviewed: number }>;
+}
+
+export interface ReviewRepositorySample {
+  repo: string;
+  week: { merged: number; reviewed: number };
+  project: { merged: number; reviewed: number };
+}
+
+export interface ReviewTotals {
+  closed: number;
+  merged: number;
+  mergedToBranch: number;
+  unmerged: number;
+}
+
+export interface ReviewRateResult extends ReviewRateSample {
+  /** Cumulative rate for every PR merged into the integration branch up to the report date. */
+  project: ReviewRateSample;
+  /** Inventory of every closed PR, independent of the weekly scope. */
+  totals: ReviewTotals;
+  repositories: ReviewRepositorySample[];
 }
 
 export interface RuleCoverageResult {

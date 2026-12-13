@@ -23,6 +23,17 @@ export function currentWeek(today = isoDate(new Date())): WeekWindow | null {
   return weekOf(today);
 }
 
+/**
+ * Week to report for a cutoff date. The project ends on `fin`, the day after
+ * the last week closes, so that date still reports the final week.
+ */
+export function reportWeek(today: string): WeekWindow | null {
+  const week = weekOf(today);
+  if (week) return week;
+  if (today !== calendar.fin) return null;
+  return calendar.semanas[calendar.semanas.length - 1] ?? null;
+}
+
 export function isActiveDay(date: string): boolean {
   const target = atUtc(date);
   if (target < atUtc(calendar.inicio) || target >= atUtc(calendar.fin)) return false;
@@ -31,8 +42,8 @@ export function isActiveDay(date: string): boolean {
 }
 
 /**
- * Lead Time excludes programmed pauses: the project calendar marks week 5 as
- * inactive, so those days never count as active development days.
+ * Lead Time excludes programmed pauses: the project calendar marks weeks 4 to 7
+ * as inactive, so those days never count as active development days.
  */
 export function activeDaysBetween(start: string, end: string): number {
   if (end <= start) return 0;

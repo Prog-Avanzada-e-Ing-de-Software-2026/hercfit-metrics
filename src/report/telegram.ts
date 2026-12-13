@@ -18,8 +18,16 @@ export function buildTelegramMessage(input: ReportInput): string {
         .join(', ')}`,
     );
   }
-  if (input.reviewRate && !input.reviewRate.meetsTarget && input.reviewRate.merged > 0) {
-    alerts.push(`Revision de PRs en ${input.reviewRate.rate}% (objetivo ${settings.thresholds.reviewRate}%)`);
+  if (input.reviewRate) {
+    const weekFails = input.reviewRate.rate !== null && !input.reviewRate.meetsTarget;
+    const projectFails = input.reviewRate.project.rate !== null && !input.reviewRate.project.meetsTarget;
+    if (weekFails || projectFails) {
+      alerts.push(
+        `Revision de PRs: semana ${input.reviewRate.rate ?? 'sin datos'}% / proyecto ${
+          input.reviewRate.project.rate ?? 'sin datos'
+        }% (objetivo ${settings.thresholds.reviewRate}%)`,
+      );
+    }
   }
   if (input.ruleCoverage && input.ruleCoverage.percentage < settings.thresholds.ruleCoverage) {
     alerts.push(
@@ -28,7 +36,7 @@ export function buildTelegramMessage(input: ReportInput): string {
   }
   if (input.throughput.evaluated && !input.throughput.meetsTarget) {
     alerts.push(
-      `Throughput: promedio ${input.throughput.average} HUs/semana (objetivo >= ${settings.thresholds.throughput.min})`,
+      `Throughput: promedio ${input.throughput.average} HUs/semana (objetivo > ${settings.thresholds.throughput.min})`,
     );
   }
   if (input.leadTime.exceeded.length > 0) {
@@ -48,7 +56,10 @@ export function buildTelegramMessage(input: ReportInput): string {
   lines.push(`Cycle Time: ${input.cycleTime.averageDays ?? 'sin datos'} d`);
   lines.push(`Throughput: ${input.throughput.average ?? 'sin datos'} HUs/semana`);
   lines.push(`Lead Time: ${input.leadTime.averageActiveDays ?? 'sin datos'} d activos`);
-  if (input.reviewRate) lines.push(`Revision PRs: ${input.reviewRate.rate ?? 'sin datos'}%`);
+  if (input.reviewRate)
+    lines.push(
+      `Revision PRs: ${input.reviewRate.rate ?? 'sin datos'}% (semana) / ${input.reviewRate.project.rate ?? 'sin datos'}% (proyecto)`,
+    );
   if (input.ruleCoverage) lines.push(`Reglas: ${input.ruleCoverage.percentage}%`);
 
   return lines.join('\n');

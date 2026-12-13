@@ -28,6 +28,21 @@ function number(value: number | null, suffix = ''): string {
   return value === null ? 'sin datos' : `${value}${suffix}`;
 }
 
+function reviewValue(review: ReviewRateResult | null): string {
+  if (!review) return 'sin datos';
+  if (review.rate === null && review.project.rate === null) return 'sin datos';
+  return `${number(review.rate, ' %')} (semana) / ${number(review.project.rate, ' %')} (proyecto)`;
+}
+
+function reviewOk(review: ReviewRateResult | null): boolean | null {
+  if (!review) return null;
+  const checks = [
+    review.rate !== null ? review.meetsTarget : null,
+    review.project.rate !== null ? review.project.meetsTarget : null,
+  ].filter((value): value is boolean => value !== null);
+  return checks.length === 0 ? null : checks.every(Boolean);
+}
+
 export function renderMarkdown(input: ReportInput): string {
   const { week, thresholds } = { week: input.week, thresholds: settings.thresholds };
   const lines: string[] = [];
@@ -56,8 +71,8 @@ export function renderMarkdown(input: ReportInput): string {
     )} |`,
   );
   lines.push(
-    `| 1.2 Revision de PRs | ${number(input.reviewRate?.rate ?? null, ' %')} | >= ${thresholds.reviewRate} % | ${mark(
-      input.reviewRate && input.reviewRate.rate !== null ? input.reviewRate.meetsTarget : null,
+    `| 1.2 Revision de PRs | ${reviewValue(input.reviewRate)} | >= ${thresholds.reviewRate} % | ${mark(
+      reviewOk(input.reviewRate),
     )} |`,
   );
   lines.push(
@@ -68,7 +83,7 @@ export function renderMarkdown(input: ReportInput): string {
     )} |`,
   );
   lines.push(
-    `| 3.1 Throughput | ${number(input.throughput.average, ' HUs/semana')} | >= ${thresholds.throughput.min} HUs/semana | ${
+    `| 3.1 Throughput | ${number(input.throughput.average, ' HUs/semana')} | > ${thresholds.throughput.min} HUs/semana | ${
       input.throughput.evaluated ? mark(input.throughput.meetsTarget) : 'sin semanas cerradas'
     } |`,
   );
@@ -108,16 +123,25 @@ export function renderMarkdown(input: ReportInput): string {
   lines.push('');
   if (!input.reviewRate) {
     lines.push('No se ejecuto: falta GH_PAT.');
-  } else if (input.reviewRate.merged === 0) {
+  } else if (input.reviewRate.merged === 0 && input.reviewRate.project.merged === 0) {
     lines.push('Sin Pull Requests mergeadas en el periodo. El indicador queda sin datos.');
   } else {
-    lines.push('| Repositorio | Mergeadas | Con >= 2 aprobaciones |');
-    lines.push('| --- | --- | --- |');
-    for (const repo of input.reviewRate.repositories) {
-      lines.push(`| ${repo.repo} | ${repo.merged} | ${repo.reviewed} |`);
-    }
+    const weekLabel = input.week ? `Semana ${input.week.n}` : 'Semana';
+    lines.push(`${weekLabel}: ${number(input.reviewRate.rate, ' %')} (${input.reviewRate.reviewed}/${input.reviewRate.merged}).`);
+    lines.push(
+      `Proyecto (acumulado hasta el cierre): ${number(input.reviewRate.project.rate, ' %')} (${input.reviewRate.project.reviewed}/${input.reviewRate.project.merged}).`,
+    );
+    lines.push(
+      `Totales: ${input.reviewRate.totals.closed} PRs cerradas, ${input.reviewRate.totals.merged} mergeadas, ${input.reviewRate.totals.mergedToBranch} a develop y ${input.reviewRate.totals.unmerged} sin merge.`,
+    );
     lines.push('');
-    lines.push(`Total: ${input.reviewRate.reviewed}/${input.reviewRate.merged} (${input.reviewRate.rate} %).`);
+    lines.push('| Repositorio | Semana: mergeadas | Semana: >= 2 | Proyecto: mergeadas | Proyecto: >= 2 |');
+    lines.push('| --- | --- | --- | --- | --- |');
+    for (const repo of input.reviewRate.repositories) {
+      lines.push(
+        `| ${repo.repo} | ${repo.week.merged} | ${repo.week.reviewed} | ${repo.project.merged} | ${repo.project.reviewed} |`,
+      );
+    }
   }
   lines.push('');
 
@@ -136,7 +160,7 @@ export function renderMarkdown(input: ReportInput): string {
 
   lines.push('## 3.1 Throughput');
   lines.push('');
-  lines.push('Promedio de HUs completadas por semana de desarrollo. No incluye semanas de planificacion ni la pausa programada.');
+  lines.push('Promedio de HUs completadas por semana de desarrollo. No incluye semanas de planificacion ni las semanas sin actividad.');
   lines.push('');
   if (!input.throughput.evaluated) {
     lines.push('Sin semanas de desarrollo cerradas todavia: el promedio se calcula al terminar la primera.');
@@ -162,7 +186,7 @@ export function renderMarkdown(input: ReportInput): string {
 
   lines.push('## 3.2 Lead Time');
   lines.push('');
-  lines.push('Dias activos entre el pase a "Ready to do" y la integracion en develop. La semana 5 del cronograma no cuenta.');
+  lines.push('Dias activos entre el pase a "Ready to do" y la integracion en develop. Las semanas sin actividad del cronograma no cuentan.');
   lines.push('');
   if (input.leadTime.sample === 0) {
     lines.push('Sin historias medibles todavia: hace falta un PR mergeado a develop que declare "HU: <n>".');

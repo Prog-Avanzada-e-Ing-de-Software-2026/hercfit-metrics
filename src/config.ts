@@ -62,8 +62,8 @@ export const settings = {
     cycleTime: { small: 4, large: 7 },
     // 1.2 Review rate, percentage.
     reviewRate: 70,
-    // 3.1 Throughput: the weekly average must be at least this value.
-    throughput: { min: 4 },
+    // 3.1 Throughput: the weekly average must be greater than this value.
+    throughput: { min: 9 },
     // 3.2 Lead Time, active development days.
     leadTime: 14,
     // 2.1 Rule coverage, percentage.

@@ -1,18 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { declaredStory, storyNumberOf } from './merges.js';
+import { declaredStories, storyNumberOf } from './merges.js';
 
 describe('declaracion de la historia en el PR', () => {
   it('lee la linea HU con dos puntos', () => {
-    expect(declaredStory('Implementa el alta\n\nHU: 8\nReglas: RN-17, RN-20')).toBe(8);
+    expect(declaredStories('Implementa el alta\n\nHU: 8\nReglas: RN-17, RN-22')).toEqual([8]);
   });
 
   it('acepta la forma sin dos puntos', () => {
-    expect(declaredStory('HU 3')).toBe(3);
+    expect(declaredStories('HU 3')).toEqual([3]);
   });
 
-  it('devuelve null cuando no se declara', () => {
-    expect(declaredStory('Sin historia asociada')).toBeNull();
-    expect(declaredStory(null)).toBeNull();
+  it('lee varias historias declaradas en un mismo PR', () => {
+    expect(declaredStories('Trazabilidad\n\nHU: 20, 21\n\nReglas: RN-27')).toEqual([20, 21]);
+  });
+
+  it('devuelve vacio cuando no se declara', () => {
+    expect(declaredStories('Sin historia asociada')).toEqual([]);
+    expect(declaredStories('HU: No aplica')).toEqual([]);
+    expect(declaredStories(null)).toEqual([]);
   });
 });
 

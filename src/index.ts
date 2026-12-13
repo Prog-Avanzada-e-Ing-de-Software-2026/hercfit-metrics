@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { calendar, settings } from './config.js';
-import { currentWeek, isoDate } from './calendar.js';
+import { isoDate, reportWeek } from './calendar.js';
 import { fetchListTasks } from './clickup/client.js';
 import { buildTraces, readSnapshots, writeSnapshot } from './snapshot.js';
 import { cycleTime } from './metrics/cycle-time.js';
@@ -12,13 +12,32 @@ import { fetchDevelopMerges } from './github/merges.js';
 import { ruleCoverage } from './rules/coverage.js';
 import { renderMarkdown } from './report/markdown.js';
 import type { ReportInput } from './report/markdown.js';
+import { writeDashboard } from './dashboard/render.js';
 import { sendTelegram } from './report/telegram.js';
 
 function reportName(n: number): string {
   return `W${String(n).padStart(2, '0')}`;
 }
 
+function asOfDate(): string | null {
+  const index = process.argv.indexOf('--as-of');
+  if (index === -1) return null;
+  const value = process.argv[index + 1];
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new Error('Formato de --as-of: YYYY-MM-DD.');
+  }
+  return value;
+}
+
 async function main(): Promise<void> {
+  const requestedDate = asOfDate();
+  const realToday = isoDate(new Date());
+  // After the project ends no new report is published: the closing report is
+  // generated with `--as-of <calendar.fin>` on or before that date.
+  if (!requestedDate && realToday >= calendar.fin) {
+    console.log(`Proyecto finalizado (${calendar.fin}): no se publica un nuevo reporte.`);
+    return;
+  }
   if (!settings.clickup.token) {
     throw new Error('Falta CLICKUP_TOKEN.');
   }
@@ -31,9 +50,13 @@ async function main(): Promise<void> {
   if (snapshotOnly) return;
 
   const traces = buildTraces(tasks, readSnapshots());
-  const week = currentWeek();
-  const today = isoDate(new Date());
-  const bounds = week ? { start: week.desde, end: week.hasta } : { start: isoDate(new Date(Date.now() - 7 * 86_400_000)), end: today };
+  const today = requestedDate ?? realToday;
+  // The project ends on `calendar.fin`, the day after the last week closes. That
+  // date still closes the final report for the last development week.
+  const week = reportWeek(today);
+  const bounds = week
+    ? { start: week.desde, end: week.hasta }
+    : { start: isoDate(new Date(Date.parse(`${today}T00:00:00Z`) - 7 * 86_400_000)), end: today };
 
   const warnings: string[] = [
     'El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.',
@@ -95,6 +118,13 @@ async function main(): Promise<void> {
   writeFileSync(markdownPath, renderMarkdown(input), 'utf8');
   writeFileSync(join(settings.paths.reports, `${name}.json`), JSON.stringify(input, null, 2), 'utf8');
   console.log(`Reporte: ${markdownPath}`);
+
+  try {
+    const dashboardPath = writeDashboard();
+    console.log(`Dashboard: ${dashboardPath}`);
+  } catch (error) {
+    console.warn(`Dashboard: no se pudo generar (${(error as Error).message}).`);
+  }
 
   // A Telegram outage must not fail the metrics job: the report is already written.
   try {

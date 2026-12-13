@@ -34,7 +34,7 @@ describe('throughput promedio', () => {
     const result = throughput(traces, weeks, '2026-11-25');
     expect(result.weeks.map((w) => w.count)).toEqual([3, 6]);
     expect(result.average).toBe(4.5);
-    expect(result.meetsTarget).toBe(true);
+    expect(result.meetsTarget).toBe(false);
   });
 
   it('no evalua hasta que cierra la primera semana de desarrollo', () => {
@@ -44,19 +44,20 @@ describe('throughput promedio', () => {
     expect(result.meetsTarget).toBe(true);
   });
 
-  it('acepta un promedio exactamente igual al umbral', () => {
+  it('exige superar el umbral: un promedio igual no alcanza', () => {
     const traces = [
-      trace('HU 1', '2026-11-03'),
-      trace('HU 2', '2026-11-04'),
-      trace('HU 3', '2026-11-05'),
-      trace('HU 4', '2026-11-06'),
-      trace('HU 5', '2026-11-17'),
-      trace('HU 6', '2026-11-18'),
-      trace('HU 7', '2026-11-19'),
-      trace('HU 8', '2026-11-20'),
+      ...Array.from({ length: 9 }, (_, index) => trace(`HU A${index + 1}`, '2026-11-03')),
+      ...Array.from({ length: 9 }, (_, index) => trace(`HU B${index + 1}`, '2026-11-17')),
     ];
     const result = throughput(traces, weeks, '2026-11-25');
-    expect(result.average).toBe(4);
+    expect(result.average).toBe(9);
+    expect(result.meetsTarget).toBe(false);
+  });
+
+  it('acepta un promedio mayor al umbral', () => {
+    const traces = Array.from({ length: 10 }, (_, index) => trace(`HU ${index + 1}`, '2026-11-03'));
+    const result = throughput(traces, weeks, '2026-11-10');
+    expect(result.average).toBe(10);
     expect(result.meetsTarget).toBe(true);
   });
 

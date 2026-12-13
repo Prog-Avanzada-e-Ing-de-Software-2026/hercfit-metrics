@@ -1,6 +1,5 @@
 import { settings } from '../config.js';
 import type { WeekWindow } from '../config.js';
-import { weekOf } from '../calendar.js';
 import { round } from './cycle-time.js';
 import type { StoryTrace, ThroughputResult, ThroughputWeek } from '../types.js';
 
@@ -25,7 +24,7 @@ export function throughput(traces: StoryTrace[], weeks: WeekWindow[], today: str
       count: countBetween(week.desde, week.hasta),
     }));
 
-  const currentWeek = weekOf(today);
+  const currentWeek = weeks.find((week) => today >= week.desde && today < week.hasta) ?? null;
   const current = currentWeek
     ? {
         start: currentWeek.desde,
@@ -43,7 +42,7 @@ export function throughput(traces: StoryTrace[], weeks: WeekWindow[], today: str
     current,
     weeks: completed,
     average,
-    meetsTarget: average === null ? true : average >= settings.thresholds.throughput.min,
+    meetsTarget: average === null ? true : average > settings.thresholds.throughput.min,
     evaluated,
   };
 }

@@ -7,13 +7,18 @@ interface PullRequest {
   body: string | null;
 }
 
-const STORY = /^\s*HU\s*:?\s*(\d+)\s*$/im;
+const STORY = /^\s*HU\s*:?\s*(.+)$/im;
 
-/** Story number declared in the PR body as `HU: 3` (or `HU 3`). */
-export function declaredStory(body: string | null): number | null {
-  if (!body) return null;
+/**
+ * Story numbers declared in the PR body as `HU: 3`, `HU 3` or `HU: 20, 21`.
+ * A PR may integrate more than one story, so every declared number counts.
+ */
+export function declaredStories(body: string | null): number[] {
+  if (!body) return [];
   const match = body.match(STORY);
-  return match ? Number(match[1]) : null;
+  const line = match?.[1];
+  if (!line) return [];
+  return [...line.matchAll(/\d+/g)].map((number) => Number(number[0]));
 }
 
 async function api<T>(path: string): Promise<T> {
@@ -47,11 +52,11 @@ export async function fetchDevelopMerges(): Promise<Map<number, string>> {
 
       for (const pull of pulls) {
         if (!pull.merged_at || pull.base.ref !== 'develop') continue;
-        const story = declaredStory(pull.body);
-        if (story === null) continue;
         const date = pull.merged_at.slice(0, 10);
-        const previous = merged.get(story);
-        if (!previous || date > previous) merged.set(story, date);
+        for (const story of declaredStories(pull.body)) {
+          const previous = merged.get(story);
+          if (!previous || date > previous) merged.set(story, date);
+        }
       }
     }
   }
