@@ -107,6 +107,8 @@ alertas. Se arma desde `reports/W*.json`, no necesita servidor y se puede public
 
 ![Vista del dashboard](dashboard/preview.png)
 
+Publicado en GitHub Pages: <https://prog-avanzada-e-ing-de-software-2026.github.io/hercfit-metrics/dashboard/>
+
 ## Limitaciones conocidas
 
 - El inicio del Cycle Time tiene precisión de un día, porque se observa por snapshot diario.
