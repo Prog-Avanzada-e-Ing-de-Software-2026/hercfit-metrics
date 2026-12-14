@@ -8,7 +8,7 @@
   *{box-sizing:border-box}
   :root{
     --bg:#080d1a;--panel:#111a2e;--panel-2:#0d1526;--line:#22304d;
-    --text:#e8eefc;--muted:#93a4c7;--accent:#5eead4;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--nodata:#64748b;
+    --text:#e8eefc;--muted:#a7b6d4;--accent:#5eead4;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--nodata:#8b9ec2;--manual:#a5b4fc;
     --shadow:0 18px 45px rgba(0,0,0,.35);
   }
   html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -18,129 +18,35 @@
     var(--bg);}
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  .shell{width:min(1240px,calc(100% - 40px));margin:0 auto}
-  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:38px 0 20px}
-  .eyebrow{color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
-  h1{font-size:clamp(30px,4vw,46px);margin:8px 0 6px;letter-spacing:-.035em;line-height:1.05}
-  h1 span{color:var(--muted);font-weight:500}
-  .sub{color:var(--muted);margin:0;max-width:760px;line-height:1.55;font-size:14px}
-  .meta{text-align:right;color:var(--muted);font-size:13px;line-height:1.8}
-  .meta strong{color:var(--text);font-weight:600}
-  .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font-weight:800;font-size:11px;letter-spacing:.03em;border:1px solid;white-space:nowrap}
-  .badge.ok{color:#a7f3d0;background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.38)}
-  .badge.bad{color:#fecdd3;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.42)}
-  .badge.warn{color:#fde68a;background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.38)}
-  .badge.nodata{color:var(--muted);background:rgba(148,163,184,.08);border-color:rgba(148,163,184,.25)}
-  main{display:grid;gap:16px;padding:8px 0 40px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px}
-  .kpi{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-  .kpi::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent)}
-  .kpi[data-status="bad"]::before{background:var(--bad)}
-  .kpi[data-status="nodata"]::before{background:var(--nodata)}
-  .kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .label{color:var(--muted);font-size:11px;letter-spacing:.10em;text-transform:uppercase;font-weight:800}
-  .value{font-size:29px;font-weight:800;margin:10px 0 2px;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-  .value small{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0}
-  .value .sep{color:var(--muted);font-weight:500;margin:0 3px}
-  .dual-value{display:flex;flex-direction:column;gap:1px;font-size:23px}
-  .dual-value>span{display:flex;align-items:baseline;gap:6px;line-height:1.15}
-  .target{color:var(--muted);font-size:12px}
-  .kpi .sub{font-size:12px;color:var(--muted);margin-top:7px}
-  .totals-wrap{display:flex;flex-direction:column;gap:8px;margin-top:2px}
-  .section-title{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:2px 0}
-  .totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .total{background:linear-gradient(180deg,rgba(17,26,46,.88),rgba(13,21,38,.88));border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
-  .total strong{display:block;font-size:22px;letter-spacing:-.02em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
-  .total-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
-  .tiny{font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.01em}
-  .total-row td{background:rgba(94,234,212,.055);border-top:1px solid var(--line);font-weight:600}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .grid .wide{grid-column:span 2}
-  @media(max-width:900px){.grid{grid-template-columns:1fr}.grid .wide{grid-column:auto}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}
-  .card h2{margin:0 0 14px;font-size:15px;letter-spacing:.01em;color:#e0e9ff;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .card h2 .hint{color:var(--muted);font-size:12px;font-weight:500}
-  .muted{color:var(--muted)}
-  .center{text-align:center}
-  .bars{display:flex;flex-direction:column;gap:0}
-  .bars-area{position:relative;height:170px;display:flex;align-items:flex-end;gap:22px;padding:0 12px;border-bottom:1px solid var(--line)}
-  .bars-labels{display:flex;gap:22px;padding:7px 12px 0;color:var(--muted);font-size:12px}
-  .bars-labels span{flex:1;text-align:center}
-  .bar-col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
-  .bar{width:100%;max-width:62px;min-height:3px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#5eead4,#2dd4bf);box-shadow:0 10px 24px rgba(45,212,191,.20);position:relative}
-  .bar.current{background:linear-gradient(180deg,#a5b4fc,#818cf8);box-shadow:0 10px 24px rgba(129,140,248,.20)}
-  .bar b{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:12px;color:#d1fae5;font-weight:800}
-  .bar.current b{color:#e0e7ff}
-  .target-line{position:absolute;left:0;right:0;border-top:1px dashed rgba(251,191,36,.70);pointer-events:none}
-  .target-line span{position:absolute;right:0;top:-16px;background:var(--panel);padding:0 6px;color:#fde68a;font-size:11px;font-weight:700}
-  .gauge{margin-bottom:18px}
-  .gauge-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
-  .gauge-head span{color:var(--muted);font-size:13px;font-weight:600}
-  .gauge-head strong{font-size:22px;font-variant-numeric:tabular-nums}
-  .track{height:10px;background:#1b2742;border-radius:999px;position:relative;overflow:hidden}
-  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fb7185,#f59e0b)}
-  .fill.ok{background:linear-gradient(90deg,#34d399,#5eead4)}
-  .marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fbbf24;left:70%}
-  .gauge-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
-  .donut{--pct:100;width:176px;height:176px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--pct) * 1%), #1b2742 0);display:grid;place-items:center;margin:6px auto 12px;position:relative;box-shadow:0 12px 30px rgba(52,211,153,.12)}
-  .donut::before{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--panel)}
-  .donut>div{position:relative;text-align:center}
-  .donut strong{display:block;font-size:27px;letter-spacing:-.03em}
-  .donut span{color:var(--muted);font-size:12px}
-  .chip{display:inline-block;margin:3px 4px 0 0;padding:3px 8px;border-radius:999px;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);color:#fecdd3;font-size:11px;font-weight:700}
-  .cycle-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;margin-bottom:10px}
-  .cycle-legend span{display:inline-flex;align-items:center;gap:6px}
-  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-  .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
-  .tick{width:2px;height:12px;background:rgba(251,191,36,.9);display:inline-block}
-  .hbar{display:grid;grid-template-columns:minmax(150px,1.35fr) 3fr 54px;gap:10px;align-items:center;padding:4px 0}
-  .hbar-name{font-size:12px;color:#cdd9f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hbar-track{height:8px;background:#1b2742;border-radius:999px;position:relative}
-  .hbar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#5eead4,#2dd4bf)}
-  .hbar-fill.bad{background:linear-gradient(90deg,#fb7185,#f59e0b)}
-  .hbar-mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(251,191,36,.9)}
-  .hbar-val{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
-  .lead-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-  .lead-top strong{font-size:24px;letter-spacing:-.02em}
-  .table-wrap{overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th{color:var(--muted);text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-  td{padding:8px 10px;border-bottom:1px solid rgba(34,48,77,.65);color:#dbe6ff;white-space:nowrap}
-  tr:last-child td{border-bottom:none}
-  .num{text-align:right;font-variant-numeric:tabular-nums}
-  .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .notes li{position:relative;padding-left:18px;line-height:1.5;font-size:13px;color:#dbe6ff}
-  .notes li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--nodata)}
-  .notes li.bad::before{background:var(--bad)}
-  .notes li.warn::before{background:var(--warn)}
-  .notes li.ok::before{background:var(--ok)}
-  .notes li.muted{color:var(--muted)}
-  footer{padding:0 0 34px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,.cat-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
 
-  /* App shell + sidebar */
+  /* App shell */
   .app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
   .sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px;padding:24px 16px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(13,21,38,.97),rgba(8,13,26,.97));overflow:auto}
   .brand{display:flex;align-items:center;gap:10px;padding:0 6px}
   .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#5eead4,#818cf8);color:#07101f;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 8px 20px rgba(94,234,212,.20)}
   .brand strong{display:block;font-size:16px;letter-spacing:-.02em}
   .brand span{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
-  .brand-sub{color:#64769b;font-size:10.5px;line-height:1.5;padding:0 6px;margin-top:-4px}
+  .brand-sub{color:#8b9ec2;font-size:10.5px;line-height:1.5;padding:0 6px;margin-top:-4px}
   .nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
   .nav-group{display:flex;flex-direction:column;gap:2px}
-  .nav-title{color:#5d6f93;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:12px 8px 4px}
-  .nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:#b9c7e6;font-size:12.5px;font-weight:600;border:1px solid transparent}
+  .nav-title{color:#8b9ec2;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:12px 8px 4px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:#c2d0ea;font-size:12.5px;font-weight:600;border:1px solid transparent}
   .nav a:hover{background:rgba(148,163,184,.08);text-decoration:none}
   .nav a.active{background:rgba(94,234,212,.10);color:#eafffb;border-color:rgba(94,234,212,.28);box-shadow:inset 2px 0 0 var(--accent)}
-  .nav .icon{width:16px;height:16px;display:inline-flex;color:currentColor;opacity:.85;flex:0 0 auto}
+  .nav .icon{width:16px;height:16px;display:inline-flex;color:currentColor;opacity:.9;flex:0 0 auto}
   .nav .icon svg{width:16px;height:16px}
-  .nav .count{margin-left:auto;font-size:9.5px;padding:2px 6px;border-radius:999px;background:rgba(148,163,184,.12);color:var(--muted);font-weight:800;line-height:1}
+  .nav .count{margin-left:auto;font-size:9px;padding:2px 6px;border-radius:999px;background:rgba(148,163,184,.12);color:var(--muted);font-weight:800;line-height:1.2;white-space:nowrap}
   .nav .count.ok{background:rgba(52,211,153,.12);color:#a7f3d0}
+  .nav .count.warn{background:rgba(251,191,36,.12);color:#fde68a}
   .nav .count.bad{background:rgba(251,113,133,.14);color:#fecdd3}
   .side-footer{margin-top:auto;border-top:1px solid var(--line);padding:14px 6px 0;display:flex;flex-direction:column;gap:5px}
-  .side-note{color:#64769b;font-size:10.5px;line-height:1.5}
+  .side-note{color:#8b9ec2;font-size:10.5px;line-height:1.5}
+
   .main{display:flex;flex-direction:column;min-width:0}
   .topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:26px 32px 6px;width:min(1180px,100%);margin:0 auto}
-  .topbar .sub{margin-top:4px}
+  .topbar .sub{margin-top:0}
   .topbar .meta{text-align:right}
   .content{width:min(1180px,100%);margin:0 auto;padding:12px 32px 44px;display:flex;flex-direction:column;gap:16px}
   .page{display:none}
@@ -149,18 +55,50 @@
   .page-head{display:flex;flex-direction:column;gap:2px;padding:2px 0}
   .page-head h1{font-size:clamp(25px,2.8vw,34px);margin:2px 0 4px;letter-spacing:-.035em;line-height:1.1}
   .page-head .sub{max-width:820px;font-size:13.5px}
+  .eyebrow{color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+  .sub{color:var(--muted);margin:0;line-height:1.55;font-size:14px}
+  .meta{color:var(--muted);font-size:12px;line-height:1.8}
+  .meta strong{color:var(--text);font-weight:600}
+  .muted{color:var(--muted)}
+  .center{text-align:center}
+  .tiny{font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.01em}
+  .section-title{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:2px 0}
+
+  /* Badges */
+  .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font-weight:800;font-size:10.5px;letter-spacing:.04em;border:1px solid;white-space:nowrap}
+  .badge.ok{color:#a7f3d0;background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.38)}
+  .badge.warn{color:#fde68a;background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.42)}
+  .badge.bad{color:#fecdd3;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.42)}
+  .badge.manual{color:#c7d2fe;background:rgba(165,180,252,.12);border-color:rgba(165,180,252,.38)}
+  .badge.nodata{color:#c2d0ea;background:rgba(139,158,194,.10);border-color:rgba(139,158,194,.30)}
+
+  /* KPI cards */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px}
+  .kpi{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent)}
+  .kpi[data-status="bad"]::before{background:var(--bad)}
+  .kpi[data-status="warn"]::before{background:var(--warn)}
+  .kpi[data-status="nodata"]::before{background:var(--nodata)}
+  .kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .label{color:var(--muted);font-size:10.5px;letter-spacing:.10em;text-transform:uppercase;font-weight:800}
+  .value{font-size:29px;font-weight:800;margin:10px 0 2px;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .value small{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .dual-value{display:flex;flex-direction:column;gap:1px;font-size:23px}
+  .dual-value>span{display:flex;align-items:baseline;gap:6px;line-height:1.15}
+  .target{color:var(--muted);font-size:11.5px}
+  .kpi .sub{font-size:12px;color:var(--muted);margin-top:7px}
+
+  /* Volume tiles */
+  .volume-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .volume-tile{background:linear-gradient(180deg,rgba(17,26,46,.88),rgba(13,21,38,.88));border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
+  .volume-tile strong{display:block;font-size:24px;letter-spacing:-.02em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .volume-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .grid .wide{grid-column:span 2}
   .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cat-card{display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
-  .cat-card:hover{text-decoration:none;transform:translateY(-2px);border-color:rgba(94,234,212,.4)}
-  .cat-card strong{font-size:19px;letter-spacing:-.02em;line-height:1.15}
-  .cat-card .cat-sub{color:var(--muted);font-size:11.5px;line-height:1.5}
-  .cat-card .badge{align-self:flex-start;margin-top:4px}
-  .manual{color:var(--muted);font-size:12.5px;line-height:1.65}
-  .manual p{margin:0 0 10px}
-  .manual p:last-child{margin-bottom:0}
-  .manual strong{color:#dbe6ff}
-  @media(max-width:1080px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:700px){.totals{grid-template-columns:1fr}}
+  @media(max-width:1080px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.volume-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:980px){
     .app{grid-template-columns:1fr}
     .sidebar{position:static;height:auto;padding:16px 18px;border-right:none;border-bottom:1px solid var(--line)}
@@ -175,6 +113,152 @@
     .grid,.grid.three{grid-template-columns:1fr}
     .grid .wide{grid-column:auto}
   }
+  @media(max-width:700px){.volume-grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}
+  .card h2{margin:0 0 14px;font-size:15px;letter-spacing:.01em;color:#e0e9ff;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .card h2 .hint{color:var(--muted);font-size:12px;font-weight:500}
+
+  /* Metric header */
+  .metric-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+  .metric-title{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .metric-code{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.08em}
+  .metric-title h2{font-size:16px;margin:0;color:#e0e9ff;letter-spacing:-.01em}
+  .metric-summary{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+  .metric-summary strong{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .metric-summary small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .metric-target{color:var(--muted);font-size:11px;max-width:240px;text-align:right}
+  @media(max-width:640px){.metric-summary{justify-content:flex-start}.metric-target{text-align:left;max-width:none}}
+
+  /* Chart controls */
+  .chart-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .control-group{display:flex;gap:4px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+  .chip.active{background:rgba(94,234,212,.12);color:#eafffb;border-color:rgba(94,234,212,.35)}
+  .control-select{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:700}
+  select{background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;font-family:inherit}
+
+  /* Throughput bars */
+  .bars{display:flex;flex-direction:column;gap:0}
+  .bars-area{position:relative;height:170px;display:flex;align-items:flex-end;gap:22px;padding:0 12px;border-bottom:1px solid var(--line)}
+  .bars-labels{display:flex;gap:22px;padding:7px 12px 0;color:var(--muted);font-size:12px}
+  .bars-labels span{flex:1;text-align:center;line-height:1.3}
+  .bars-labels small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+  .bar-col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
+  .bar{width:100%;max-width:62px;min-height:3px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#5eead4,#2dd4bf);box-shadow:0 10px 24px rgba(45,212,191,.20);position:relative}
+  .bar.current{background:linear-gradient(180deg,#a5b4fc,#818cf8);box-shadow:0 10px 24px rgba(129,140,248,.20)}
+  .bar b{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:12px;color:#d1fae5;font-weight:800}
+  .bar.current b{color:#e0e7ff}
+  .target-line,.avg-line{position:absolute;left:0;right:0;pointer-events:none}
+  .target-line{border-top:1px dashed rgba(251,191,36,.70)}
+  .target-line span{position:absolute;right:0;top:-16px;background:var(--panel);padding:0 6px;color:#fde68a;font-size:10.5px;font-weight:700}
+  .avg-line{border-top:1px dotted rgba(94,234,212,.75)}
+  .avg-line span{position:absolute;left:0;top:-16px;background:var(--panel);padding:0 6px;color:#a7f3d0;font-size:10.5px;font-weight:700}
+  .chart-note{margin-top:10px;color:var(--muted);font-size:12px}
+  .chart-note strong{color:var(--text)}
+
+  /* Review */
+  .gauge{margin-bottom:18px}
+  .gauge-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+  .gauge-head span{color:var(--muted);font-size:13px;font-weight:600}
+  .gauge-head strong{font-size:22px;font-variant-numeric:tabular-nums}
+  .track{height:10px;background:#1b2742;border-radius:999px;position:relative;overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fb7185,#f59e0b)}
+  .fill.ok{background:linear-gradient(90deg,#34d399,#5eead4)}
+  .marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fbbf24;left:70%}
+  .gauge-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+  .repo-cell{display:flex;flex-direction:column;gap:3px;min-width:110px}
+  .repo-rate{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+  .repo-cell small{color:var(--muted);font-size:10.5px}
+  .mini-track{height:6px;background:#1b2742;border-radius:999px;position:relative;overflow:hidden}
+  .mini-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fb7185,#f59e0b)}
+  .mini-fill.ok{background:linear-gradient(90deg,#34d399,#5eead4)}
+  .mini-mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fbbf24;left:70%}
+
+  /* Coverage */
+  .donut{--pct:100;width:176px;height:176px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--pct) * 1%), #1b2742 0);display:grid;place-items:center;margin:6px auto 12px;position:relative;box-shadow:0 12px 30px rgba(52,211,153,.12)}
+  .donut::before{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--panel)}
+  .donut>div{position:relative;text-align:center}
+  .donut strong{display:block;font-size:27px;letter-spacing:-.03em}
+  .donut span{color:var(--muted);font-size:12px}
+  .chip-id{display:inline-block;margin:3px 4px 0 0;padding:3px 8px;border-radius:999px;background:rgba(139,158,194,.10);border:1px solid rgba(139,158,194,.30);color:#c2d0ea;font-size:11px;font-weight:700}
+  .missing{display:inline-block;margin:3px 4px 0 0;padding:3px 8px;border-radius:999px;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);color:#fecdd3;font-size:11px;font-weight:700}
+
+  /* Cycle bars */
+  .cycle-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;margin-bottom:10px}
+  .cycle-legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+  .tick{width:2px;height:12px;background:rgba(251,191,36,.9);display:inline-block}
+  .hbar{display:grid;grid-template-columns:minmax(190px,1.35fr) 3fr 96px;gap:10px;align-items:center;padding:5px 0}
+  .hbar-head{display:flex;align-items:center;gap:8px;min-width:0}
+  .hbar-name{font-size:12px;color:#dbe6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .sp-pill{flex:0 0 auto;font-size:10px;font-weight:800;color:#c7d2fe;background:rgba(165,180,252,.12);border:1px solid rgba(165,180,252,.30);border-radius:999px;padding:2px 7px}
+  .hbar-track{height:8px;background:#1b2742;border-radius:999px;position:relative}
+  .hbar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#5eead4,#2dd4bf)}
+  .hbar-fill.bad{background:linear-gradient(90deg,#fb7185,#f59e0b)}
+  .hbar-mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(251,191,36,.9)}
+  .hbar-val{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hbar-val.bad{color:#fecdd3;font-weight:700}
+  @media(max-width:640px){
+    .hbar{grid-template-columns:1fr;gap:4px}
+    .hbar-head{justify-content:space-between}
+    .hbar-val{text-align:left}
+  }
+  .overdue{margin-top:14px;border:1px solid rgba(251,191,36,.30);background:rgba(251,191,36,.06);border-radius:12px;padding:12px 14px}
+  .overdue strong{color:#fde68a;font-size:12px}
+  .overdue ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.6}
+
+  /* Tables */
+  .table-wrap{overflow:auto}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{color:var(--muted);text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:8px 10px;border-bottom:1px solid rgba(34,48,77,.65);color:#dbe6ff;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .total-row td{background:rgba(94,234,212,.055);border-top:1px solid var(--line);font-weight:600}
+
+  /* Lead */
+  .lead-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+  .lead-top strong{font-size:24px;letter-spacing:-.02em}
+  .lead-track{height:7px;background:#1b2742;border-radius:999px;position:relative;overflow:hidden;min-width:100px}
+  .lead-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#34d399,#5eead4)}
+  .lead-fill.warn{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
+  .lead-fill.bad{background:linear-gradient(90deg,#fb7185,#f59e0b)}
+  .lead-fill.nodata{background:var(--nodata)}
+  .lead-mark{position:absolute;top:-2px;bottom:-2px;right:0;width:2px;background:rgba(251,191,36,.9)}
+
+  /* Metric info */
+  .metric-info{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+  .metric-info summary{cursor:pointer;color:var(--accent);font-size:12px;font-weight:700;list-style:none;display:flex;align-items:center;gap:6px}
+  .metric-info summary::-webkit-details-marker{display:none}
+  .metric-info summary::before{content:"▸";transition:transform .15s;font-size:10px}
+  .metric-info[open] summary::before{transform:rotate(90deg)}
+  .metric-info p{color:var(--muted);font-size:12.5px;line-height:1.6;margin:8px 0}
+  .metric-info ul{color:var(--muted);font-size:12.5px;line-height:1.6;margin:6px 0;padding-left:18px}
+  .metric-info .ids{margin-top:6px}
+  .metric-info .ids summary{font-size:11.5px;color:#c2d0ea}
+  .manual{color:var(--muted);font-size:12.5px;line-height:1.65}
+  .manual p{margin:0 0 10px}
+  .manual p:last-child{margin-bottom:0}
+  .manual strong{color:#dbe6ff}
+
+  /* Categories */
+  .cat-card{display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+  .cat-card:hover{text-decoration:none;transform:translateY(-2px);border-color:rgba(94,234,212,.4)}
+  .cat-card strong{font-size:19px;letter-spacing:-.02em;line-height:1.15}
+  .cat-card .cat-sub{color:var(--muted);font-size:11.5px;line-height:1.5}
+  .cat-card .badge{align-self:flex-start;margin-top:4px}
+  .cat-link{color:var(--accent);font-size:11.5px;font-weight:700;margin-top:2px}
+
+  /* Notes */
+  .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .notes li{position:relative;padding-left:18px;line-height:1.5;font-size:13px;color:#dbe6ff}
+  .notes li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--nodata)}
+  .notes li.bad::before{background:var(--bad)}
+  .notes li.warn::before{background:var(--warn)}
+  .notes li.ok::before{background:var(--ok)}
+  .notes li.muted{color:var(--muted)}
+  .info-dot{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(139,158,194,.16);color:#c2d0ea;font-size:9px;font-weight:800;cursor:help;vertical-align:middle;margin-left:3px}
 </style>
 </head>
 <body>
@@ -226,12 +310,9 @@
     </div>
   </aside>
 
-  <div class="main">
+  <main class="main">
     <header class="topbar">
-      <div>
-        <div class="eyebrow">Estado del MVP</div>
-        <div class="sub" id="subtitle"></div>
-      </div>
+      <div class="sub" id="subtitle"></div>
       <div class="meta" id="meta"></div>
     </header>
 
@@ -243,9 +324,9 @@
           <p class="sub">Vista general de las métricas de proceso, producto y proyecto.</p>
         </div>
         <section class="kpis" id="kpis-resumen"></section>
-        <section class="totals-wrap">
-          <div class="section-title">Totales del proyecto</div>
-          <div class="totals" id="totals"></div>
+        <section>
+          <div class="section-title">Volumen y contexto del proyecto</div>
+          <div class="volume-grid" id="volume"></div>
         </section>
         <div class="grid three" id="categories"></div>
       </section>
@@ -256,15 +337,40 @@
           <h1>Flujo de trabajo</h1>
           <p class="sub">Cycle Time promedio por HU (1.1) y tasa de revisión colaborativa de PRs (1.2).</p>
         </div>
-        <section class="kpis" id="kpis-proceso"></section>
         <div class="grid">
           <article class="card wide">
-            <h2>Cycle Time por HU<span class="hint">marca = umbral de la HU</span></h2>
-            <div id="cycle"></div>
+            <div class="metric-head" id="head-cycle"></div>
+            <div class="chart-controls">
+              <div class="control-group" role="group" aria-label="Filtrar Cycle Time">
+                <button type="button" class="chip active" data-cycle-filter="all">Todas</button>
+                <button type="button" class="chip" data-cycle-filter="exceeded">Excedidas</button>
+                <button type="button" class="chip" data-cycle-filter="within">En umbral</button>
+              </div>
+              <label class="control-select" for="cycle-sort">Orden
+                <select id="cycle-sort">
+                  <option value="duration">Mayor duración</option>
+                  <option value="number">N° de HU</option>
+                  <option value="points">Story Points</option>
+                </select>
+              </label>
+            </div>
+            <div id="cycle-chart"></div>
+            <div id="cycle-overdue"></div>
+            <details class="metric-info">
+              <summary>Cómo se mide y alcance</summary>
+              <p>Días transcurridos desde el primer snapshot diario en curso hasta la finalización de la HU (precisión ±1 día). Umbral por estimación: <strong>≤ 4 d (≤ 3 SP) · ≤ 7 d (≥ 5 SP)</strong>. Muestra: <span id="cycle-sample"></span> HUs completadas con fecha de inicio registrada.</p>
+              <p>El inicio se reconstruye por diferencia entre snapshots diarios. Si una HU no pasó por <em>In Progress</em> en ninguna corrida, se usa el primer commit de su PR/rama como inicio de respaldo (aproximación; incluye planificación y análisis). Las fuentes están en <code>config/hu-starts.json</code>.</p>
+            </details>
           </article>
+
           <article class="card wide">
-            <h2>Tasa de revisión<span class="hint">semana vs. proyecto</span></h2>
+            <div class="metric-head" id="head-review"></div>
             <div id="review"></div>
+            <details class="metric-info">
+              <summary>Cómo se mide y alcance</summary>
+              <p>Porcentaje de PRs mergeadas a <code>develop</code> con al menos <strong>2 revisiones colaborativas</strong> de personas distintas (se excluye al autor y a los bots).</p>
+              <p><strong>Semana</strong> mide solo las PRs mergeadas en la semana del reporte; <strong>Proyecto</strong> acumula todas las PRs integradas a <code>develop</code> hasta el cierre. El denominador excluye PRs cerradas sin merge y PRs mergeadas a otras ramas.</p>
+            </details>
           </article>
         </div>
       </section>
@@ -275,19 +381,30 @@
           <h1>Calidad del dominio</h1>
           <p class="sub">Cobertura de reglas de negocio (2.1). La eficiencia operativa UX (2.2) se mide manualmente.</p>
         </div>
-        <section class="kpis" id="kpis-producto"></section>
         <div class="grid">
           <article class="card">
-            <h2>Cobertura de reglas<span class="hint">reglas vigentes del MVP</span></h2>
+            <div class="metric-head" id="head-coverage"></div>
             <div id="coverage"></div>
+            <details class="metric-info">
+              <summary>Cómo se mide y alcance</summary>
+              <p>Porcentaje de reglas de negocio vigentes (<code>RN-xx</code>) cubiertas por al menos un test automatizado que pasa en Vitest. Es <strong>trazabilidad funcional de dominio</strong>, no cobertura de líneas.</p>
+              <p id="coverage-dup-count"></p>
+              <div id="coverage-ids"></div>
+            </details>
           </article>
+
           <article class="card">
-            <h2>2.2 Eficiencia operativa<span class="hint">manual</span></h2>
+            <div class="metric-head" id="head-2-2"></div>
             <div class="manual">
-              <p><strong>Qué mide:</strong> el tiempo real de los 5 flujos críticos contra el tiempo meta, con 5 ejecuciones E2E por flujo.</p>
-              <p><strong>Umbral:</strong> índice promedio menor al 120 % del tiempo meta. Una prueba aislada por encima del 100 % es una advertencia.</p>
-              <p><strong>Por qué no está acá:</strong> requiere cronometraje manual en el entorno desplegado; no forma parte de la corrida automática.</p>
+              <p>Medición manual E2E sobre el entorno desplegado. El detalle de fórmula y criterio está en “Cómo se mide y alcance”.</p>
             </div>
+            <details class="metric-info">
+              <summary>Cómo se mide y alcance</summary>
+              <p><strong>Qué mide:</strong> el tiempo real de los 5 flujos críticos contra el tiempo meta, con 5 ejecuciones E2E por flujo.</p>
+              <p><strong>Fórmula:</strong> <code>(tiempo real / tiempo meta) × 100 %</code>.</p>
+              <p><strong>Criterio:</strong> promedio &lt; 120 % del tiempo meta; una prueba aislada &gt; 100 % es una advertencia.</p>
+              <p><strong>Por qué no está acá:</strong> requiere cronometraje manual en el entorno desplegado; queda fuera de la corrida automática.</p>
+            </details>
           </article>
         </div>
       </section>
@@ -296,25 +413,39 @@
         <div class="page-head">
           <div class="eyebrow">Métricas de proyecto</div>
           <h1>Cadencia y entrega</h1>
-          <p class="sub">Throughput semanal (3.1) y Lead Time hasta develop (3.2). El cumplimiento de SP (3.3) es manual.</p>
+          <p class="sub">Throughput semanal (3.1), Lead Time hasta develop (3.2) y cumplimiento de SP planificados (3.3).</p>
         </div>
-        <section class="kpis" id="kpis-proyecto"></section>
         <div class="grid">
           <article class="card">
-            <h2>Throughput<span class="hint">HUs por semana de desarrollo</span></h2>
+            <div class="metric-head" id="head-throughput"></div>
             <div id="throughput"></div>
+            <details class="metric-info">
+              <summary>Cómo se mide y alcance</summary>
+              <p>Promedio de HUs completadas por <strong>semana activa de desarrollo</strong> (solo semanas con <code>desarrollo: true</code> en el cronograma; excluye planificación y pausas).</p>
+              <p>El umbral <strong>&gt; 9 HUs/sem</strong> evalúa el <strong>promedio</strong>, no cada semana aislada. La semana en curso se informa pero no se promedia.</p>
+            </details>
           </article>
+
           <article class="card">
-            <h2>Lead Time<span class="hint">días activos hasta develop</span></h2>
+            <div class="metric-head" id="head-lead"></div>
             <div id="lead"></div>
+            <details class="metric-info">
+              <summary>Cómo se mide y alcance</summary>
+              <p>Días activos desde el ingreso a <em>Ready to do</em> en ClickUp hasta el merge a <code>develop</code> de un PR que declare <code>HU: &lt;n&gt;</code>, descontando semanas inactivas.</p>
+              <p>Muestra: <span id="lead-sample"></span> HUs completadas con trazabilidad completa entre ClickUp y GitHub.</p>
+            </details>
           </article>
+
           <article class="card wide">
-            <h2>3.3 Cumplimiento de SP<span class="hint">manual</span></h2>
-            <div class="manual">
+            <div class="metric-head" id="head-3-3"></div>
+            <div id="sp"></div>
+            <details class="metric-info">
+              <summary>Cómo se mide y alcance</summary>
               <p><strong>Qué mide:</strong> SP completados sobre SP planificados al inicio de la semana.</p>
-              <p><strong>Umbral:</strong> mayor o igual al 80 %. Por debajo, se revisan las causas y se ajustan estimaciones o el trabajo comprometido.</p>
-              <p><strong>Por qué no está acá:</strong> requiere registrar los SP planificados antes de empezar cada semana; ClickUp no guarda ese corte.</p>
-            </div>
+              <p><strong>Fórmula:</strong> <code>(SP completados / SP planificados) × 100 %</code>.</p>
+              <p><strong>Planificación:</strong> las HU esperadas por semana salen de <code>config/hu-plan.json</code>. Si el plan enumera las historias, se suman sus SP; si solo indica la cantidad, el SP del backlog se reparte en proporción a esas HU.</p>
+              <p><strong>Umbral:</strong> ≥ 80 % en cada semana de desarrollo cerrada. Por debajo, se revisan las causas y se ajustan estimaciones o el trabajo comprometido.</p>
+            </details>
           </article>
         </div>
       </section>
@@ -334,24 +465,46 @@
         <div class="page-head">
           <div class="eyebrow">Análisis</div>
           <h1>Alertas y limitaciones</h1>
-          <p class="sub">Indicadores fuera de umbral y límites de la medición.</p>
+          <p class="sub">Indicadores fuera de umbral, advertencias y límites de la medición.</p>
         </div>
-        <article class="card">
-          <div id="notes"></div>
-        </article>
+        <div class="grid">
+          <article class="card">
+            <h2>Alertas y advertencias activas</h2>
+            <div id="alerts-active"></div>
+          </article>
+          <article class="card">
+            <h2>Limitaciones de la medición</h2>
+            <div id="limitations"></div>
+          </article>
+        </div>
       </section>
     </div>
-  </div>
+  </main>
 </div>
 
 <script>
 const DATA = /*__DATA__*/ null;
 
-const $ = (selector) => document.querySelector(selector);
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const fmt = (value, suffix = '') => (value === null || value === undefined || Number.isNaN(value)) ? 'sin datos' : value + suffix;
+const clamp = (value) => Math.max(0, Math.min(100, Number(value) || 0));
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 const fmtDate = (value) => new Date(value).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', dateStyle: 'short', timeStyle: 'short' }) + ' ART';
-const TH = { cycleSmall: 4, cycleLarge: 7, review: 70, coverage: 100, throughput: 9, lead: 14 };
+function fmtShortDate(value, withYear = false) {
+  if (!value) return '—';
+  const [year, month, day] = String(value).slice(0, 10).split('-').map(Number);
+  if (!year || !month || !day) return String(value);
+  const dd = String(day).padStart(2, '0');
+  const mm = String(month).padStart(2, '0');
+  return withYear ? `${dd}/${mm}/${year}` : `${dd}/${mm}`;
+}
+const rate = (reviewed, merged) => merged > 0 ? Math.round((reviewed / merged) * 1000) / 10 : null;
+const TH = { cycleSmall: 4, cycleLarge: 7, review: 70, coverage: 100, throughput: 9, lead: 14, sp: 80 };
+const statusText = { ok: 'OK', warn: 'ATENCIÓN', bad: 'ALERTA', manual: 'MANUAL', nodata: 'SIN DATOS' };
+const navText = { ok: 'OK', warn: 'ATENCIÓN', bad: 'ALERTA', manual: 'MANUAL', nodata: '—' };
+const rank = { ok: 0, warn: 1, bad: 2 };
 
 const cur = DATA.current;
 const ct = cur.cycleTime || {};
@@ -359,173 +512,532 @@ const th = cur.throughput || {};
 const lt = cur.leadTime || {};
 const rr = cur.reviewRate || null;
 const rc = cur.ruleCoverage || null;
+const sp = cur.spCompliance || null;
+const warnings = cur.warnings || [];
+const calendarWeeks = Object.fromEntries((DATA.weeks || []).map((week) => [week.n, week]));
+const devWeekNumbers = new Set((DATA.weeks || []).filter((week) => week.desarrollo).map((week) => week.n));
+const devWeekLabel = [...devWeekNumbers].map((n) => 'S' + n).join(' + ');
 
-const exceeded = (ct.items || []).filter((item) => item.exceeded);
-const reviewWeekOk = rr && rr.rate !== null && rr.rate !== undefined ? rr.meetsTarget : null;
-const reviewProjectOk = rr && rr.project && rr.project.rate !== null && rr.project.rate !== undefined ? rr.project.meetsTarget : null;
-const reviewChecks = [reviewWeekOk, reviewProjectOk].filter((value) => value !== null);
-const reviewOk = reviewChecks.length > 0 ? reviewChecks.every(Boolean) : null;
-const coverageOk = rc ? rc.percentage >= TH.coverage : null;
-const throughputOk = th.evaluated ? th.meetsTarget : null;
-const leadOk = lt.averageActiveDays !== null && lt.averageActiveDays !== undefined ? lt.averageActiveDays < TH.lead : null;
-const cycleOk = ct.averageDays !== null && ct.averageDays !== undefined ? ct.averageDays <= TH.cycleLarge : null;
+function worst(...states) {
+  const ranked = states.filter((state) => state && state !== 'nodata' && state !== 'manual');
+  if (!ranked.length) return states.includes('manual') ? 'manual' : 'nodata';
+  return ranked.sort((a, b) => rank[b] - rank[a])[0];
+}
 
-const statusClass = (ok) => ok === null || ok === undefined ? 'nodata' : ok ? 'ok' : 'bad';
-const statusText = (ok) => ok === null || ok === undefined ? 'sin datos' : ok ? 'OK' : 'ALERTA';
+const cycleItems = ct.items || [];
+const openOverdue = ct.openOverdue || [];
+const exceeded = cycleItems.filter((item) => item.exceeded);
+const reviewProject = rr && rr.project ? rr.project : null;
+const reviewRepos = (rr && rr.repositories) || [];
+const coverageMissing = (rc && rc.missing) || [];
+const coverageDuplicated = (rc && rc.duplicated) || [];
+const leadItems = lt.items || [];
+const leadExceeded = lt.exceeded || [];
 
-const alerts = [];
-if (exceeded.length > 0) alerts.push('cycle');
-if (reviewOk === false) alerts.push('review');
-if (coverageOk === false) alerts.push('coverage');
-if (throughputOk === false) alerts.push('throughput');
-if (leadOk === false) alerts.push('lead');
+const cycleState = (() => {
+  if (ct.averageDays === null || ct.averageDays === undefined) return 'nodata';
+  if (ct.averageDays > TH.cycleLarge) return 'bad';
+  if (exceeded.length > 0 || openOverdue.length > 0) return 'warn';
+  return 'ok';
+})();
+
+const reviewState = (() => {
+  if (!rr) return 'nodata';
+  const checks = [];
+  if (rr.rate !== null && rr.rate !== undefined) checks.push(rr.rate >= TH.review);
+  if (reviewProject && reviewProject.rate !== null && reviewProject.rate !== undefined) checks.push(reviewProject.rate >= TH.review);
+  if (!checks.length) return 'nodata';
+  return checks.every(Boolean) ? 'ok' : 'bad';
+})();
+
+const coverageState = rc ? (rc.percentage >= TH.coverage ? 'ok' : 'bad') : 'nodata';
+const spState = sp && sp.evaluated ? (sp.meetsTarget ? 'ok' : 'bad') : 'nodata';
+const throughputState = th.evaluated ? (th.meetsTarget ? 'ok' : 'bad') : 'nodata';
+const leadState = (() => {
+  if (lt.averageActiveDays === null || lt.averageActiveDays === undefined) return 'nodata';
+  if (lt.averageActiveDays >= TH.lead) return 'bad';
+  if (leadExceeded.length > 0) return 'warn';
+  return 'ok';
+})();
+
+const processState = worst(cycleState, reviewState);
+const productState = worst(coverageState);
+const projectState = worst(throughputState, leadState, spState);
+const metricStates = [cycleState, reviewState, coverageState, throughputState, leadState, spState];
+const badStates = metricStates.filter((state) => state === 'bad');
+const warnStates = metricStates.filter((state) => state === 'warn');
+const allNodata = metricStates.every((state) => state === 'nodata');
+const globalState = badStates.length ? 'bad' : warnStates.length ? 'warn' : allNodata ? 'nodata' : 'ok';
+const globalText = badStates.length
+  ? `${plural(badStates.length, 'alerta', 'alertas')}${warnStates.length ? ` · ${plural(warnStates.length, 'atención', 'atenciones')}` : ''}`
+  : warnStates.length
+    ? plural(warnStates.length, 'atención', 'atenciones')
+    : allNodata ? 'Sin datos' : 'Todo OK';
 
 // Latest observation for each calendar week: the closing report has the final
 // counts for weeks 8 and 9, while older reports carry the early weeks.
 const weekCounts = {};
-for (const report of DATA.history) {
-  const weeks = report.throughput && report.throughput.weeks ? report.throughput.weeks : [];
-  for (const week of weeks) weekCounts[week.n] = week.count;
+for (const report of DATA.history || []) {
+  const reportWeeks = report.throughput && report.throughput.weeks ? report.throughput.weeks : [];
+  for (const week of reportWeeks) weekCounts[week.n] = week.count;
   const current = report.throughput ? report.throughput.current : null;
-  if (current && report.week && weekCounts[report.week.n] === undefined) {
-    weekCounts[report.week.n] = current.count;
-  }
+  if (current && report.week && weekCounts[report.week.n] === undefined) weekCounts[report.week.n] = current.count;
 }
-const devWeekNumbers = new Set((DATA.weeks || []).filter((week) => week.desarrollo).map((week) => week.n));
-const calendarWeeks = Object.fromEntries((DATA.weeks || []).map((week) => [week.n, week]));
-const devWeekLabel = [...devWeekNumbers].map((n) => 'S' + n).join(' + ');
-const totalHus = [...devWeekNumbers].reduce((sum, n) => sum + (weekCounts[n] ?? 0), 0);
+const devWeeks = (th.weeks || []).filter((week) => devWeekNumbers.has(week.n));
+const devCounts = devWeeks.length ? devWeeks : [...devWeekNumbers].map((n) => ({ n, count: weekCounts[n] ?? 0 }));
+const totalHus = devCounts.reduce((sum, week) => sum + week.count, 0);
+const husBreakdown = devCounts.map((week) => `S${week.n}: ${week.count}`).join(' · ');
+const prTotals = rr && rr.totals ? rr.totals : null;
+const otherBranch = prTotals ? Math.max((prTotals.merged || 0) - (prTotals.mergedToBranch || 0), 0) : null;
+const planningCount = (DATA.weeks || []).filter((week) => week.activa !== false && !week.desarrollo).length;
+const pauseCount = (DATA.weeks || []).filter((week) => week.activa === false).length;
+const devCount = (DATA.weeks || []).filter((week) => week.desarrollo).length;
 
-function reportStatus(report) {
-  const checks = [];
-  const week = report.week ? calendarWeeks[report.week.n] : null;
-  if (report.cycleTime && report.cycleTime.averageDays !== null && report.cycleTime.averageDays !== undefined) {
-    checks.push(report.cycleTime.averageDays <= TH.cycleLarge);
-  }
-  if (report.reviewRate) {
-    if (report.reviewRate.rate !== null && report.reviewRate.rate !== undefined) checks.push(report.reviewRate.meetsTarget);
-    if (report.reviewRate.project && report.reviewRate.project.rate !== null && report.reviewRate.project.rate !== undefined) {
-      checks.push(report.reviewRate.project.meetsTarget);
-    }
-  }
-  if (report.ruleCoverage) checks.push(report.ruleCoverage.percentage >= TH.coverage);
-  if (report.throughput && report.throughput.evaluated && week && week.desarrollo) {
-    checks.push(report.throughput.meetsTarget);
-  }
-  if (report.leadTime && report.leadTime.averageActiveDays !== null && report.leadTime.averageActiveDays !== undefined) {
-    checks.push(report.leadTime.averageActiveDays < TH.lead);
-  }
-  return checks.length === 0 ? null : checks.every(Boolean);
+function setMetricHead(selector, code, title, value, target, state) {
+  const el = $(selector);
+  if (!el) return;
+  el.innerHTML = `<div class="metric-title"><span class="metric-code">${code}</span><h2>${title}</h2></div>
+    <div class="metric-summary"><strong>${value}</strong><span class="metric-target">${target}</span><span class="badge ${state}">${statusText[state]}</span></div>`;
 }
 
-function kpi(label, value, target, ok, sub) {
-  const cls = statusClass(ok);
-  return `<article class="kpi" data-status="${cls}">
-    <div class="kpi-top"><span class="label">${label}</span><span class="badge ${cls}">${statusText(ok)}</span></div>
+const reviewHeadValue = rr
+  ? `${fmt(rr.rate, ' %')} <small>sem.</small> · ${fmt(reviewProject ? reviewProject.rate : null, ' %')} <small>proy.</small>`
+  : 'sin datos';
+
+setMetricHead('#head-cycle', '1.1', 'Cycle Time', fmt(ct.averageDays, ' d'), '≤ 4 d (≤ 3 SP) · ≤ 7 d (≥ 5 SP)', cycleState);
+setMetricHead('#head-review', '1.2', 'Tasa de revisión de PRs', reviewHeadValue, '≥ 70 %', reviewState);
+setMetricHead('#head-coverage', '2.1', 'Cobertura de reglas', rc ? `${rc.covered}/${rc.total} (${rc.percentage} %)` : 'sin datos', '100 %', coverageState);
+setMetricHead('#head-2-2', '2.2', 'Eficiencia operativa UX', 'Manual', 'promedio < 120 %', 'manual');
+setMetricHead('#head-throughput', '3.1', 'Throughput', fmt(th.average, ' HUs/sem'), '> 9 HUs/semana', throughputState);
+setMetricHead('#head-lead', '3.2', 'Lead Time', fmt(lt.averageActiveDays, ' d'), '< 14 d activos', leadState);
+const spHeadValue = sp && sp.evaluated
+  ? sp.weeks.map((week) => `S${week.n} ${fmt(week.percentage, ' %')}`).join(' · ')
+  : 'sin datos';
+setMetricHead('#head-3-3', '3.3', 'Cumplimiento de SP', spHeadValue, '≥ 80 % semanal', spState);
+
+$('#cycle-sample').textContent = `${ct.sample ?? 0} de ${totalHus}`;
+$('#lead-sample').textContent = `${lt.sample ?? 0} de ${totalHus}`;
+
+function kpi(label, value, target, state, sub) {
+  return `<article class="kpi" data-status="${state}">
+    <div class="kpi-top"><span class="label">${label}</span><span class="badge ${state}">${statusText[state]}</span></div>
     <div class="value">${value}</div>
     <div class="target">${target}</div>
     <div class="sub">${sub}</div>
   </article>`;
 }
 
-$('#subtitle').textContent = cur.week
-  ? `Semana ${cur.week.n} · ${cur.week.desde} al ${cur.week.hasta}${cur.week.foco ? ' · ' + cur.week.foco : ''}`
-  : 'Fuera del cronograma del proyecto';
-
-$('#meta').innerHTML = `
-  <div>Actualizado <strong>${esc(fmtDate(DATA.generatedAt))}</strong></div>
-  <div>Reporte <a href="../reports/${esc(cur.name)}.md">${esc(cur.name)}.md</a></div>
-  <div style="margin-top:8px"><span class="badge ${alerts.length ? 'bad' : 'ok'}">${alerts.length ? alerts.length + ' alerta' + (alerts.length > 1 ? 's' : '') : 'todo OK'}</span></div>`;
-
 const reviewValue = rr
-  ? `<span class="dual-value"><span>${fmt(rr.rate, ' %')}<small>semana</small></span><span>${fmt(rr.project ? rr.project.rate : null, ' %')}<small>proyecto</small></span></span>`
+  ? `<span class="dual-value"><span>${fmt(rr.rate, ' %')}<small>semana</small></span><span>${fmt(reviewProject ? reviewProject.rate : null, ' %')}<small>proyecto</small></span></span>`
   : 'sin datos';
 const coverageValue = rc ? `${rc.covered}/${rc.total} <small>${rc.percentage} %</small>` : 'sin datos';
 const throughputValue = th.average !== null && th.average !== undefined ? `${th.average} <small>HUs/sem</small>` : 'sin datos';
 const leadValue = lt.averageActiveDays !== null && lt.averageActiveDays !== undefined ? `${lt.averageActiveDays} <small>d activos</small>` : 'sin datos';
 const cycleValue = ct.averageDays !== null && ct.averageDays !== undefined ? `${ct.averageDays} <small>d</small>` : 'sin datos';
+const spValue = sp && sp.evaluated && sp.weeks.length
+  ? (() => {
+      const worst = [...sp.weeks].sort((a, b) => (a.percentage ?? 999) - (b.percentage ?? 999))[0];
+      return `${worst.percentage ?? 'sin datos'} <small>% S${worst.n}</small>`;
+    })()
+  : 'sin datos';
+const spSub = sp && sp.evaluated
+  ? `${sp.weeks.map((week) => `S${week.n}: ${fmt(week.percentage, ' %')}`).join(' · ')} · total ${fmt(sp.total.percentage, ' %')}`
+  : 'sin datos';
 
-const kpiCards = {
-  cycle: kpi('Cycle Time', cycleValue, '4 d (1-2 SP) · 7 d (5 SP)', cycleOk, `${ct.sample || 0} HUs · ${exceeded.length} sobre umbral`),
-  review: kpi('Revisión PRs', reviewValue, '≥ 70 %', reviewOk, rr ? `${rr.merged} PRs semana · ${rr.project ? rr.project.merged : 0} proyecto` : 'sin datos'),
-  coverage: kpi('Cobertura de reglas', coverageValue, '100 %', coverageOk, rc ? `${rc.total} reglas vigentes` : 'sin datos'),
-  throughput: kpi('Throughput', throughputValue, '> 9 HUs/semana', throughputOk, th.evaluated ? `${th.weeks.length} semanas cerradas` : 'sin semanas cerradas'),
-  lead: kpi('Lead Time', leadValue, '< 14 d activos', leadOk, `${lt.sample || 0} HUs medibles`),
-};
+$('#kpis-resumen').innerHTML = [
+  kpi('Cycle Time', cycleValue, '≤ 4 d (≤ 3 SP) · ≤ 7 d (≥ 5 SP)', cycleState, `${ct.sample || 0} HUs · ${exceeded.length} sobre umbral`),
+  kpi('Revisión PRs', reviewValue, '≥ 70 %', reviewState, rr ? `${rr.merged} PRs semana · ${reviewProject ? reviewProject.merged : 0} proyecto` : 'sin datos'),
+  kpi('Cobertura de reglas', coverageValue, '100 %', coverageState, rc ? `${rc.total} reglas vigentes` : 'sin datos'),
+  kpi('Throughput', throughputValue, '> 9 HUs/semana', throughputState, th.evaluated ? `${th.weeks.length} semanas cerradas` : 'sin semanas cerradas'),
+  kpi('Lead Time', leadValue, '< 14 d activos', leadState, `${lt.sample || 0} HUs medibles`),
+  kpi('Cumplimiento de SP', spValue, '≥ 80 % semanal', spState, spSub),
+].join('');
 
-function renderKpis(selector, keys) {
-  const el = $(selector);
-  if (el) el.innerHTML = keys.map((key) => kpiCards[key]).join('');
-}
-renderKpis('#kpis-resumen', ['cycle', 'review', 'coverage', 'throughput', 'lead']);
-renderKpis('#kpis-proceso', ['cycle', 'review']);
-renderKpis('#kpis-producto', ['coverage']);
-renderKpis('#kpis-proyecto', ['throughput', 'lead']);
+$('#volume').innerHTML = `
+  <div class="volume-tile"><span class="label">HUs completadas</span><strong>${totalHus}</strong><span class="volume-sub">${husBreakdown || 'sin semanas cerradas'}</span></div>
+  <div class="volume-tile"><span class="label">Pull Requests</span><strong>${prTotals ? prTotals.closed : '—'}</strong><span class="volume-sub">${prTotals ? `${prTotals.mergedToBranch} a develop · ${otherBranch} otra rama · ${prTotals.unmerged} sin merge` : 'sin datos'}</span></div>
+  <div class="volume-tile"><span class="label">Cronograma</span><strong>${devCount} de ${(DATA.weeks || []).length}</strong><span class="volume-sub">${planningCount} planificación · ${pauseCount} pausas</span></div>
+  <div class="volume-tile"><span class="label">Reglas con validación múltiple</span><strong>${rc ? `${coverageDuplicated.length} / ${rc.total}` : '—'}</strong><span class="volume-sub">${rc ? 'reglas cubiertas por más de un test en Vitest' : 'sin datos'}</span></div>`;
 
-function renderCategories() {
-  const processAlerts = alerts.filter((key) => key === 'cycle' || key === 'review').length;
-  const productAlerts = coverageOk === false ? 1 : 0;
-  const projectAlerts = [throughputOk, leadOk].filter((value) => value === false).length;
-  const processOk = processAlerts ? false : reviewOk !== null || cycleOk !== null ? true : null;
-  const projectOk = projectAlerts ? false : throughputOk !== null || leadOk !== null ? true : null;
-  const card = (href, label, title, sub, kind, note) => `<a class="cat-card" href="#${href}">
+function catCard(href, label, title, sub, state) {
+  return `<a class="cat-card" href="#${href}">
     <span class="label">${label}</span>
     <strong>${title}</strong>
     <span class="cat-sub">${sub}</span>
-    <span class="badge ${kind}">${note}</span>
+    <span class="badge ${state}">${statusText[state]}</span>
+    <span class="cat-link">Ver detalle →</span>
   </a>`;
-  $('#categories').innerHTML = [
-    card(
-      'proceso',
-      'Proceso',
-      '1.1 · 1.2',
-      'Cycle Time y revisión de PRs',
-      statusClass(processOk),
-      processAlerts ? `${processAlerts} alertas` : processOk === null ? 'sin datos' : 'OK',
-    ),
-    card(
-      'producto',
-      'Producto',
-      '2.1',
-      'Cobertura de reglas de negocio',
-      statusClass(coverageOk),
-      coverageOk === false ? '1 alerta' : coverageOk === true ? 'OK' : 'sin datos',
-    ),
-    card(
-      'proyecto',
-      'Proyecto',
-      '3.1 · 3.2',
-      'Throughput y Lead Time',
-      statusClass(projectOk),
-      projectAlerts ? `${projectAlerts} alertas` : projectOk === null ? 'sin datos' : 'OK',
-    ),
-  ].join('');
 }
+$('#categories').innerHTML = [
+  catCard('proceso', 'Proceso', '1.1 · 1.2', 'Cycle Time y revisión de PRs', processState),
+  catCard('producto', 'Producto', '2.1 · 2.2 manual', 'Cobertura de reglas y eficiencia UX', productState),
+  catCard('proyecto', 'Proyecto', '3.1 · 3.2 · 3.3', 'Throughput, Lead Time y SP', projectState),
+].join('');
 
-function setNavBadge(id, count, ok) {
+function setNavBadge(id, state, text = navText[state]) {
   const el = document.getElementById(id);
   if (!el) return;
-  if (count > 0) {
-    el.textContent = String(count);
-    el.className = 'count bad';
-  } else if (ok === null) {
-    el.textContent = '—';
-    el.className = 'count';
-  } else {
-    el.textContent = 'OK';
-    el.className = 'count ok';
+  el.textContent = text;
+  el.className = 'count ' + (state === 'nodata' ? '' : state);
+}
+setNavBadge('badge-proceso', processState);
+setNavBadge('badge-producto', productState);
+setNavBadge('badge-proyecto', projectState);
+const alertBadgeState = badStates.length ? 'bad' : warnStates.length ? 'warn' : 'ok';
+const alertBadgeText = badStates.length ? String(badStates.length + warnStates.length) : warnStates.length ? String(warnStates.length) : 'OK';
+setNavBadge('badge-alertas', alertBadgeState, alertBadgeText);
+
+$('#subtitle').textContent = cur.week
+  ? `Semana ${cur.week.n} · ${fmtShortDate(cur.week.desde)} – ${fmtShortDate(cur.week.hasta)}${cur.week.foco ? ' · ' + cur.week.foco : ''}`
+  : 'Fuera del cronograma del proyecto';
+
+$('#meta').innerHTML = `
+  <div>Actualizado <strong>${esc(fmtDate(DATA.generatedAt))}</strong></div>
+  <div>Reporte <a href="../reports/${esc(cur.name)}.md">${esc(cur.name)}.md</a></div>
+  <div style="margin-top:6px"><span class="badge ${globalState}">${globalText}</span></div>`;
+
+let cycleFilter = 'all';
+let cycleSort = 'duration';
+
+function renderCycleChart() {
+  const el = $('#cycle-chart');
+  let items = [...cycleItems];
+  if (cycleFilter === 'exceeded') items = items.filter((item) => item.exceeded);
+  if (cycleFilter === 'within') items = items.filter((item) => !item.exceeded);
+  const storyNumber = (name) => {
+    const match = String(name).match(/HU\s*(\d+)/i);
+    return match ? Number(match[1]) : 0;
+  };
+  if (cycleSort === 'duration') items.sort((a, b) => b.days - a.days);
+  if (cycleSort === 'number') items.sort((a, b) => storyNumber(a.name) - storyNumber(b.name));
+  if (cycleSort === 'points') items.sort((a, b) => (b.points ?? 0) - (a.points ?? 0) || b.days - a.days);
+
+  if (!items.length) {
+    el.innerHTML = '<p class="muted">Sin HUs para el filtro seleccionado.</p>';
+    return;
   }
+  const max = Math.max(...items.map((item) => item.days), TH.cycleLarge, 1);
+  el.innerHTML = `<div class="cycle-legend muted"><span><i class="dot ok"></i>dentro del umbral</span><span><i class="dot bad"></i>excede</span><span><i class="tick"></i>umbral de la HU</span></div>` +
+    items.map((item) => `<div class="hbar">
+      <div class="hbar-head">
+        <span class="hbar-name" title="${esc(item.name)}">${esc(item.name)}</span>
+        <span class="sp-pill">${item.points !== null && item.points !== undefined ? item.points + ' SP' : 'sin SP'}</span>
+      </div>
+      <div class="hbar-track"><div class="hbar-fill ${item.exceeded ? 'bad' : 'ok'}" style="width:${(item.days / max) * 100}%"></div><div class="hbar-mark" style="left:${(item.threshold / max) * 100}%" title="Umbral ${item.threshold} d"></div></div>
+      <div class="hbar-val ${item.exceeded ? 'bad' : ''}">${item.days} d / ${item.threshold} d</div>
+    </div>`).join('');
 }
 
-function renderNavBadges() {
-  const processAlerts = alerts.filter((key) => key === 'cycle' || key === 'review').length;
-  const productAlerts = coverageOk === false ? 1 : 0;
-  const projectAlerts = [throughputOk, leadOk].filter((value) => value === false).length;
-  setNavBadge('badge-proceso', processAlerts, reviewOk !== null || cycleOk !== null ? processAlerts === 0 : null);
-  setNavBadge('badge-producto', productAlerts, coverageOk);
-  setNavBadge('badge-proyecto', projectAlerts, throughputOk !== null || leadOk !== null ? projectAlerts === 0 : null);
-  setNavBadge('badge-alertas', alerts.length, alerts.length ? false : true);
+function renderCycleOverdue() {
+  const el = $('#cycle-overdue');
+  if (!openOverdue.length) {
+    el.innerHTML = '';
+    return;
+  }
+  el.innerHTML = `<div class="overdue"><strong>En curso por encima del umbral</strong><ul>${openOverdue
+    .map((item) => `<li>${esc(item.name)}: ${item.days} d en progreso (umbral ${item.threshold} d)</li>`)
+    .join('')}</ul></div>`;
 }
+
+$$('[data-cycle-filter]').forEach((button) => {
+  button.addEventListener('click', () => {
+    cycleFilter = button.dataset.cycleFilter;
+    $$('[data-cycle-filter]').forEach((candidate) => candidate.classList.toggle('active', candidate === button));
+    renderCycleChart();
+  });
+});
+$('#cycle-sort').addEventListener('change', (event) => {
+  cycleSort = event.target.value;
+  renderCycleChart();
+});
+
+function renderReview() {
+  const el = $('#review');
+  if (!rr) {
+    el.innerHTML = '<p class="muted">No se ejecutó: falta GH_PAT.</p>';
+    return;
+  }
+  const week = { merged: rr.merged ?? 0, reviewed: rr.reviewed ?? 0, rate: rr.rate ?? rate(rr.reviewed, rr.merged) };
+  const project = reviewProject
+    ? { merged: reviewProject.merged ?? 0, reviewed: reviewProject.reviewed ?? 0, rate: reviewProject.rate ?? rate(reviewProject.reviewed, reviewProject.merged) }
+    : null;
+
+  const gauge = (label, sample) => {
+    const sampleRate = sample && sample.rate !== null && sample.rate !== undefined ? sample.rate : null;
+    return `<div class="gauge">
+      <div class="gauge-head"><span>${label}</span><strong>${fmt(sampleRate, ' %')}</strong></div>
+      <div class="track"><div class="fill ${sampleRate !== null && sampleRate >= TH.review ? 'ok' : 'bad'}" style="width:${clamp(sampleRate ?? 0)}%"></div><div class="marker" style="left:${TH.review}%"></div></div>
+      <div class="gauge-foot"><span>${sample ? `${sample.reviewed}/${sample.merged} con ≥ 2` : 'sin datos'}</span><span>objetivo ${TH.review} %</span></div>
+    </div>`;
+  };
+
+  const repos = reviewRepos.map((repo) => {
+    const weekSample = repo.week || { merged: repo.merged ?? 0, reviewed: repo.reviewed ?? 0 };
+    const projectSample = repo.project || { merged: repo.merged ?? 0, reviewed: repo.reviewed ?? 0 };
+    return {
+      name: (repo.repo || '').split('/').pop(),
+      week: { ...weekSample, rate: rate(weekSample.reviewed, weekSample.merged) },
+      project: { ...projectSample, rate: rate(projectSample.reviewed, projectSample.merged) },
+    };
+  });
+
+  const repoCell = (sample) => `<div class="repo-cell">
+    <span class="repo-rate">${fmt(sample.rate, ' %')}</span>
+    <div class="mini-track"><div class="mini-fill ${sample.rate !== null && sample.rate >= TH.review ? 'ok' : 'bad'}" style="width:${clamp(sample.rate ?? 0)}%"></div><div class="mini-mark" style="left:${TH.review}%"></div></div>
+    <small>${sample.reviewed}/${sample.merged}</small>
+  </div>`;
+
+  el.innerHTML = gauge(`Semana ${cur.week ? cur.week.n : ''}`, week) + gauge('Proyecto', project) +
+    `<div class="table-wrap" style="margin-top:6px"><table><thead><tr><th>Repositorio</th><th>Semana</th><th>Proyecto</th></tr></thead><tbody>${repos
+      .map((repo) => `<tr><td>${esc(repo.name)}</td><td>${repoCell(repo.week)}</td><td>${repoCell(repo.project)}</td></tr>`)
+      .join('')}</tbody></table></div>`;
+}
+
+function renderCoverage() {
+  const el = $('#coverage');
+  if (!rc) {
+    el.innerHTML = '<p class="muted">No se ejecutó: falta el reporte JSON de Vitest.</p>';
+    $('#coverage-dup-count').textContent = '';
+    $('#coverage-ids').innerHTML = '';
+    return;
+  }
+  el.innerHTML = `<div class="donut" style="--pct:${rc.percentage}"><div><strong>${rc.covered}/${rc.total}</strong><span>${rc.percentage} %</span></div></div>
+    <div class="center muted">${coverageMissing.length ? 'Sin test: ' + coverageMissing.map((id) => `<span class="missing">${esc(id)}</span>`).join(' ') : 'Todas las reglas vigentes tienen test.'}</div>
+    <div class="center muted" style="margin-top:8px">${coverageDuplicated.length} reglas con más de un test</div>`;
+  $('#coverage-dup-count').textContent = `${coverageDuplicated.length} de ${rc.total} reglas tienen más de un test; es informativo/positivo (mayor validación, no un problema).`;
+  $('#coverage-ids').innerHTML = coverageDuplicated.length
+    ? `<details class="ids"><summary>Ver ${coverageDuplicated.length} IDs RN-xx</summary><div>${coverageDuplicated.map((id) => `<span class="chip-id">${esc(id)}</span>`).join('')}</div></details>`
+    : '';
+}
+
+function renderThroughput() {
+  const el = $('#throughput');
+  const list = [...(th.weeks || [])];
+  if (th.current && th.current.development !== false) {
+    list.push({ n: 'en curso', count: th.current.count, start: th.current.start, end: th.current.end, current: true });
+  }
+  if (!list.length) {
+    el.innerHTML = '<p class="muted">Sin semanas de desarrollo cerradas todavía.</p>';
+    return;
+  }
+  const target = TH.throughput;
+  const average = th.average;
+  const max = Math.max(...list.map((week) => week.count), target, average ?? 0, 1);
+  const targetPct = (target / max) * 100;
+  const averagePct = average !== null && average !== undefined ? (average / max) * 100 : null;
+  el.innerHTML = `<div class="bars">
+    <div class="bars-area">
+      <div class="target-line" style="bottom:${targetPct}%"><span>objetivo ${target}</span></div>
+      ${averagePct !== null ? `<div class="avg-line" style="bottom:${averagePct}%"><span>promedio ${average}</span></div>` : ''}
+      ${list.map((week) => `<div class="bar-col" title="Semana ${esc(week.n)}: ${week.count} HUs"><div class="bar ${week.current ? 'current' : ''}" style="height:${Math.max((week.count / max) * 100, 2)}%"><b>${week.count}</b></div></div>`).join('')}
+    </div>
+    <div class="bars-labels">${list.map((week) => `<span>${week.current ? 'En curso' : 'S' + esc(week.n)}<small>${fmtShortDate(week.start)} – ${fmtShortDate(week.end)}</small></span>`).join('')}</div>
+  </div>
+  <div class="chart-note">Promedio: <strong>${fmt(average, ' HUs/sem')}</strong> · objetivo &gt; ${target}</div>`;
+}
+
+function renderLead() {  const el = $('#lead');
+  if (!leadItems.length) {
+    el.innerHTML = '<p class="muted">Sin historias medibles: falta un PR mergeado a develop que declare HU y un pase por Ready to do.</p>';
+    return;
+  }
+  const pending = leadItems.filter((item) => item.activeDays === null || item.activeDays === undefined).length;
+  const rows = leadItems.map((item) => {
+    const days = item.activeDays;
+    const width = days === null || days === undefined ? 0 : clamp((days / TH.lead) * 100);
+    const fillClass = days === null || days === undefined ? 'nodata' : days >= TH.lead ? 'bad' : days > TH.lead * 0.75 ? 'warn' : 'ok';
+    return `<tr>
+      <td>${esc(item.name)}</td>
+      <td>${item.readyAt ? fmtShortDate(item.readyAt) : '—'}</td>
+      <td>${item.integratedAt ? fmtShortDate(item.integratedAt) : '<span class="badge nodata">pendiente</span>'}</td>
+      <td class="num">${days !== null && days !== undefined ? days + ' d' : '—'}</td>
+      <td><div class="lead-track" title="${days !== null && days !== undefined ? `${days} d de ${TH.lead} d` : 'pendiente de integración'}"><div class="lead-fill ${fillClass}" style="width:${width}%"></div><div class="lead-mark"></div></div></td>
+    </tr>`;
+  }).join('');
+  el.innerHTML = `<div class="lead-top"><div><strong>${fmt(lt.averageActiveDays, ' d')}</strong><span class="muted"> promedio · ${lt.sample || 0} HUs medibles</span></div><span class="badge ${leadState}">${statusText[leadState]}</span></div>
+    ${pending ? `<p class="tiny">${plural(pending, 'HU pendiente', 'HUs pendientes')} de integración registrada.</p>` : ''}
+    <div class="table-wrap"><table><thead><tr><th>HU</th><th>Ready</th><th>Develop</th><th class="num">Días</th><th title="Progreso contra el umbral de 14 d activos">Progreso</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderSp() {
+  const el = $('#sp');
+  if (!sp || !sp.evaluated) {
+    el.innerHTML = '<p class="muted">Sin datos: falta config/hu-plan.json o no hay semanas de desarrollo cerradas.</p>';
+    return;
+  }
+  const rows = sp.weeks.map((week) => {
+    const state = week.meetsTarget === null ? 'nodata' : week.meetsTarget ? 'ok' : 'bad';
+    return `<tr>
+      <td>S${week.n}<div class="tiny">${fmtShortDate(week.start)} – ${fmtShortDate(week.end)}</div></td>
+      <td class="num">${week.expectedHus}</td>
+      <td class="num">${week.plannedSp}</td>
+      <td class="num">${week.completedHus}</td>
+      <td class="num">${week.completedSp}</td>
+      <td class="num">${fmt(week.percentage, ' %')}</td>
+      <td><span class="badge ${state}">${statusText[state]}</span></td>
+    </tr>`;
+  }).join('');
+  const totalState = sp.total.meetsTarget === null ? 'nodata' : sp.total.meetsTarget ? 'ok' : 'bad';
+  const total = `<tr class="total-row">
+    <td><strong>Total</strong><div class="tiny">semanas de desarrollo</div></td>
+    <td class="num">—</td>
+    <td class="num">${sp.total.plannedSp}</td>
+    <td class="num">—</td>
+    <td class="num">${sp.total.completedSp}</td>
+    <td class="num">${fmt(sp.total.percentage, ' %')}</td>
+    <td><span class="badge ${totalState}">${statusText[totalState]}</span></td>
+  </tr>`;
+  el.innerHTML = `<div class="table-wrap"><table><thead><tr>
+    <th>Semana</th><th class="num">HU esperadas</th><th class="num">SP plan.</th><th class="num">HU hechas</th><th class="num">SP hechos</th><th class="num">Cumplimiento</th><th>Estado</th>
+  </tr></thead><tbody>${rows}${total}</tbody></table></div>
+  <div class="chart-note">Objetivo: <strong>≥ ${sp.target} %</strong> en cada semana. Total: ${sp.total.completedSp}/${sp.total.plannedSp} SP (${fmt(sp.total.percentage, ' %')}) · ${sp.total.deliveredSp} entregados · ${sp.total.lateSp} fuera de su semana · ${sp.total.pendingSp} pendientes.</div>`;
+}
+
+function reportState(report) {
+  const checks = [];
+  const week = report.week ? calendarWeeks[report.week.n] : null;
+  if (report.cycleTime && report.cycleTime.averageDays !== null && report.cycleTime.averageDays !== undefined) {
+    if (report.cycleTime.averageDays > TH.cycleLarge) checks.push('bad');
+    else if ((report.cycleTime.items || []).some((item) => item.exceeded) || (report.cycleTime.openOverdue || []).length) checks.push('warn');
+    else checks.push('ok');
+  }
+  if (report.reviewRate) {
+    const rates = [report.reviewRate.rate, report.reviewRate.project ? report.reviewRate.project.rate : null].filter((value) => value !== null && value !== undefined);
+    if (rates.length) checks.push(rates.every((value) => value >= TH.review) ? 'ok' : 'bad');
+  }
+  if (report.ruleCoverage) checks.push(report.ruleCoverage.percentage >= TH.coverage ? 'ok' : 'bad');
+  if (report.throughput && report.throughput.evaluated && week && week.desarrollo) {
+    checks.push(report.throughput.meetsTarget ? 'ok' : 'bad');
+  }
+  if (report.leadTime && report.leadTime.averageActiveDays !== null && report.leadTime.averageActiveDays !== undefined) {
+    if (report.leadTime.averageActiveDays >= TH.lead) checks.push('bad');
+    else if ((report.leadTime.exceeded || []).length) checks.push('warn');
+    else checks.push('ok');
+  }
+  if (report.spCompliance && report.spCompliance.evaluated) {
+    checks.push(report.spCompliance.meetsTarget ? 'ok' : 'bad');
+  }
+  if (!checks.length) return 'nodata';
+  return checks.sort((a, b) => rank[b] - rank[a])[0];
+}
+
+function githubError(report) {
+  return (report.warnings || []).find((warning) => /GitHub|401|Bad credentials|No se pudo|revisi[oó]n|merges/i.test(warning)) || null;
+}
+
+function vitestError(report) {
+  return (report.warnings || []).find((warning) => /Vitest|Cobertura|reporte JSON/i.test(warning)) || null;
+}
+
+function missingCell(value, error) {
+  if (value !== null && value !== undefined) return value;
+  return error
+    ? `sin datos <span class="info-dot" title="Error de recolección: ${esc(error)}" aria-label="Error de recolección: ${esc(error)}">i</span>`
+    : 'sin datos';
+}
+
+function renderWeekly() {
+  const rows = (DATA.history || []).map((report) => {
+    const n = report.week ? report.week.n : null;
+    const calendarWeek = n !== null ? calendarWeeks[n] : null;
+    const type = calendarWeek
+      ? calendarWeek.desarrollo ? 'Desarrollo' : calendarWeek.activa === false ? 'Pausa' : 'Planificación'
+      : '—';
+    const hus = n !== null && weekCounts[n] !== undefined ? weekCounts[n] : '—';
+    const cycle = report.cycleTime ? report.cycleTime.averageDays : null;
+    const spWeek = n !== null && sp && sp.evaluated ? (sp.weeks || []).find((week) => week.n === n) : null;
+    const spPct = spWeek ? spWeek.percentage : null;
+    const weekReview = report.reviewRate ? report.reviewRate.rate : null;
+    const projectReview = report.reviewRate && report.reviewRate.project ? report.reviewRate.project.rate : null;
+    const coverage = report.ruleCoverage ? report.ruleCoverage.percentage : null;
+    const lead = report.leadTime ? report.leadTime.averageActiveDays : null;
+    const ghError = githubError(report);
+    const vError = vitestError(report);
+    const state = reportState(report);
+    return `<tr>
+      <td><strong>${esc(report.name)}</strong><div class="tiny">${report.week ? `S${n} · ${fmtShortDate(report.week.desde)} – ${fmtShortDate(report.week.hasta)}` : ''}</div></td>
+      <td>${type}</td>
+      <td class="num" title="HUs completadas en la semana">${hus}</td>
+      <td class="num" title="Cumplimiento de SP planificados">${fmt(spPct, ' %')}</td>
+      <td class="num" title="Cycle Time promedio del reporte">${fmt(cycle, ' d')}</td>
+      <td class="num" title="Tasa de revisión de la semana">${missingCell(weekReview, ghError)}</td>
+      <td class="num" title="Tasa de revisión acumulada del proyecto">${missingCell(projectReview, ghError)}</td>
+      <td class="num" title="Cobertura de reglas">${missingCell(coverage, vError)}</td>
+      <td class="num" title="Lead Time promedio">${missingCell(lead, ghError)}</td>
+      <td><span class="badge ${state}">${statusText[state]}</span></td>
+    </tr>`;
+  }).join('');
+
+  const totalRow = `<tr class="total-row">
+    <td><strong>Total</strong><div class="tiny">proyecto</div></td>
+    <td>—</td>
+    <td class="num" title="HUs completadas en semanas de desarrollo">${totalHus}</td>
+    <td class="num">${sp && sp.evaluated ? fmt(sp.total.percentage, ' %') : '—'}</td>
+    <td class="num">${fmt(ct.averageDays, ' d')}</td>
+    <td class="num">—</td>
+    <td class="num">${fmt(reviewProject ? reviewProject.rate : null, ' %')}</td>
+    <td class="num">${rc ? `${rc.covered}/${rc.total}` : '—'}</td>
+    <td class="num">${fmt(lt.averageActiveDays, ' d')}</td>
+    <td><span class="badge ${globalState}">${statusText[globalState]}</span></td>
+  </tr>`;
+
+  $('#weekly').innerHTML = `<div class="table-wrap"><table><thead><tr>
+    <th>Semana</th><th>Tipo</th>
+    <th class="num" title="HUs completadas en la semana">HUs</th>
+    <th class="num" title="Cumplimiento de SP planificados">SP</th>
+    <th class="num" title="Cycle Time promedio del reporte">Cycle</th>
+    <th class="num" title="Tasa de revisión de la semana">Rev. sem.</th>
+    <th class="num" title="Tasa de revisión acumulada del proyecto">Rev. proy.</th>
+    <th class="num" title="Cobertura de reglas">Cob.</th>
+    <th class="num" title="Lead Time promedio">Lead</th>
+    <th>Estado</th>
+  </tr></thead><tbody>${rows}${totalRow}</tbody></table></div>
+  <div class="tiny" style="margin-top:8px">W03-W08 son reportes históricos generados antes del ajuste de cronograma y umbral.</div>`;
+}
+
+function renderAlerts() {
+  const items = [];
+  if (cycleState === 'bad') items.push(['bad', `Cycle Time: promedio ${fmt(ct.averageDays, ' d')} por encima del umbral de ${TH.cycleLarge} d.`]);
+  if (cycleState === 'warn') items.push(['warn', `Cycle Time: ${plural(exceeded.length, 'HU excede', 'HUs exceden')} su umbral individual.`]);
+  if (openOverdue.length) {
+    items.push(['warn', `En curso por encima del umbral: ${openOverdue.map((item) => `${item.name} (${item.days} d / ${item.threshold} d)`).join(', ')}.`]);
+  }
+  if (reviewState === 'bad') {
+    items.push(['bad', `Revisión de PRs: ${fmt(rr ? rr.rate : null, ' %')} semana / ${fmt(reviewProject ? reviewProject.rate : null, ' %')} proyecto (objetivo ≥ ${TH.review} %).`]);
+  }
+  if (coverageState === 'bad') {
+    items.push(['bad', `Cobertura de reglas: ${rc ? rc.percentage : 'sin datos'} % (faltan ${coverageMissing.join(', ')}).`]);
+  }
+  if (throughputState === 'bad') {
+    items.push(['bad', `Throughput: ${fmt(th.average, ' HUs/sem')} (objetivo > ${TH.throughput}).`]);
+  }
+  if (leadState === 'bad') {
+    items.push(['bad', `Lead Time: ${fmt(lt.averageActiveDays, ' d')} (objetivo < ${TH.lead} d activos).`]);
+  }
+  if (leadState === 'warn' || leadExceeded.length) {
+    items.push(['warn', `Lead Time: ${plural(leadExceeded.length, 'HU supera', 'HUs superan')} los ${TH.lead} d activos.`]);
+  }
+  if (spState === 'bad') {
+    const failing = (sp && sp.weeks ? sp.weeks : []).filter((week) => week.meetsTarget === false);
+    items.push(['bad', `Cumplimiento de SP: ${failing.map((week) => `S${week.n} ${fmt(week.percentage, ' %')}`).join(' / ')} (objetivo ≥ ${TH.sp} % semanal).`]);
+  }
+  if (!items.length) items.push(['ok', 'Sin alertas ni advertencias activas.']);
+
+  $('#alerts-active').innerHTML = `<ul class="notes">${items.map(([level, text]) => `<li class="${level}">${esc(text)}</li>`).join('')}</ul>`;
+  const limitations = warnings.length ? warnings : ['Sin limitaciones registradas.'];
+  $('#limitations').innerHTML = `<ul class="notes">${limitations.map((text) => `<li class="muted">${esc(text)}</li>`).join('')}</ul>`;
+}
+
+renderCycleChart();
+renderCycleOverdue();
+renderReview();
+renderCoverage();
+renderThroughput();
+renderLead();
+renderSp();
+renderWeekly();
+renderAlerts();
+$('#footer').textContent = `Reporte generado ${fmtDate(cur.generatedAt)}`;
 
 const PAGES = ['resumen', 'proceso', 'producto', 'proyecto', 'semanal', 'alertas'];
 function showPage(raw) {
@@ -541,177 +1053,6 @@ function showPage(raw) {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
-
-function renderThroughput() {
-  const el = $('#throughput');
-  const weeks = [...(th.weeks || [])];
-  if (th.current && th.current.development !== false) {
-    weeks.push({ n: 'en curso', count: th.current.count, current: true });
-  }
-  if (!weeks.length) {
-    el.innerHTML = '<p class="muted">Sin semanas de desarrollo cerradas todavía.</p>';
-    return;
-  }
-  const target = TH.throughput;
-  const max = Math.max(...weeks.map((week) => week.count), target + 3, 1);
-  el.innerHTML = `<div class="bars">
-    <div class="bars-area">
-      <div class="target-line" style="bottom:${(target / max) * 100}%"><span>objetivo ${target}</span></div>
-      ${weeks.map((week) => `<div class="bar-col" title="Semana ${esc(week.n)}: ${week.count} HUs"><div class="bar ${week.current ? 'current' : ''}" style="height:${Math.max((week.count / max) * 100, 2)}%"><b>${week.count}</b></div></div>`).join('')}
-    </div>
-    <div class="bars-labels">${weeks.map((week) => `<span>${week.current ? 'En curso' : 'S' + esc(week.n)}</span>`).join('')}</div>
-  </div>`;
-}
-
-function renderReview() {
-  const el = $('#review');
-  if (!rr) {
-    el.innerHTML = '<p class="muted">No se ejecutó: falta GH_PAT.</p>';
-    return;
-  }
-  const gauge = (label, sample) => {
-    const rate = sample && sample.rate !== null && sample.rate !== undefined ? sample.rate : null;
-    const filled = rate === null ? 0 : Math.min(rate, 100);
-    return `<div class="gauge">
-      <div class="gauge-head"><span>${label}</span><strong>${fmt(rate, ' %')}</strong></div>
-      <div class="track"><div class="fill ${rate !== null && rate >= TH.review ? 'ok' : 'bad'}" style="width:${filled}%"></div><div class="marker" style="left:${TH.review}%"></div></div>
-      <div class="gauge-foot"><span>${sample ? sample.reviewed + '/' + sample.merged + ' con ≥ 2' : 'sin datos'}</span><span>objetivo ${TH.review} %</span></div>
-    </div>`;
-  };
-  const rows = (rr.repositories || []).map((repo) => `<tr><td>${esc(repo.repo.split('/').pop())}</td><td class="num">${repo.week.reviewed}/${repo.week.merged}</td><td class="num">${repo.project.reviewed}/${repo.project.merged}</td></tr>`).join('');
-  el.innerHTML = gauge(`Semana ${cur.week ? cur.week.n : ''}`, rr) + gauge('Proyecto', rr.project) +
-    `<div class="table-wrap" style="margin-top:6px"><table><thead><tr><th>Repo</th><th class="num">Semana</th><th class="num">Proyecto</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-
-function renderCycle() {
-  const el = $('#cycle');
-  const items = [...(ct.items || [])].sort((a, b) => b.days - a.days);
-  if (!items.length) {
-    el.innerHTML = '<p class="muted">Sin historias completadas con inicio registrado.</p>';
-    return;
-  }
-  const max = Math.max(...items.map((item) => item.days), TH.cycleLarge, 1);
-  el.innerHTML = `<div class="cycle-legend muted"><span><i class="dot ok"></i>dentro del umbral</span><span><i class="dot bad"></i>excede</span><span><i class="tick"></i>umbral de la HU</span></div>` +
-    items.map((item) => `<div class="hbar">
-      <div class="hbar-name" title="${esc(item.name)} · ${item.points ?? '—'} SP">${esc(item.name)}</div>
-      <div class="hbar-track"><div class="hbar-fill ${item.exceeded ? 'bad' : 'ok'}" style="width:${(item.days / max) * 100}%"></div><div class="hbar-mark" style="left:${(item.threshold / max) * 100}%" title="Umbral ${item.threshold} d"></div></div>
-      <div class="hbar-val">${item.days} d</div>
-    </div>`).join('');
-}
-
-function renderCoverage() {
-  const el = $('#coverage');
-  if (!rc) {
-    el.innerHTML = '<p class="muted">No se ejecutó: falta el reporte JSON de Vitest.</p>';
-    return;
-  }
-  const missing = rc.missing || [];
-  el.innerHTML = `<div class="donut" style="--pct:${rc.percentage}"><div><strong>${rc.covered}/${rc.total}</strong><span>${rc.percentage} %</span></div></div>
-    <div class="center muted">${missing.length ? 'Sin test: ' + missing.map((id) => `<span class="chip">${esc(id)}</span>`).join(' ') : 'Todas las reglas vigentes tienen test.'}</div>
-    <div class="center muted" style="margin-top:8px">${rc.total} reglas vigentes · ${rc.duplicated.length} con más de un test</div>`;
-}
-
-function renderLead() {
-  const el = $('#lead');
-  const items = (lt.items || []).filter((item) => item.activeDays !== null && item.activeDays !== undefined);
-  if (!items.length) {
-    el.innerHTML = '<p class="muted">Sin historias medibles: falta un PR mergeado a develop que declare HU y un pase por Ready to do.</p>';
-    return;
-  }
-  const rows = items.map((item) => `<tr><td>${esc(item.name)}</td><td class="num">${item.readyAt ?? '—'}</td><td class="num">${item.integratedAt ?? '—'}</td><td class="num">${item.activeDays} d</td></tr>`).join('');
-  el.innerHTML = `<div class="lead-top"><div><strong>${fmt(lt.averageActiveDays, ' d')}</strong><span class="muted"> promedio · ${lt.sample} HUs medibles</span></div><span class="badge ${statusClass(leadOk)}">${statusText(leadOk)}</span></div>
-    <div class="table-wrap"><table><thead><tr><th>HU</th><th class="num">Ready</th><th class="num">Develop</th><th class="num">Días</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-
-function renderTotals() {
-  const prTotals = rr && rr.totals ? rr.totals : null;
-  $('#totals').innerHTML = `
-    <div class="total"><span class="label">HUs completadas</span><strong>${totalHus}</strong><span class="total-sub">${devWeekLabel} · ${devWeekNumbers.size} semanas de desarrollo</span></div>
-    <div class="total"><span class="label">PRs</span><strong>${prTotals ? prTotals.closed : '—'}</strong><span class="total-sub">${prTotals ? `${prTotals.merged} mergeadas · ${prTotals.mergedToBranch} a develop · ${prTotals.unmerged} sin merge` : 'sin datos'}</span></div>
-    <div class="total"><span class="label">Revisión proyecto</span><strong>${fmt(rr && rr.project ? rr.project.rate : null, ' %')}</strong><span class="total-sub">${rr && rr.project ? `${rr.project.reviewed}/${rr.project.merged} · semana ${fmt(rr.rate, ' %')}` : 'sin datos'}</span></div>
-    <div class="total"><span class="label">Cobertura</span><strong>${rc ? `${rc.covered}/${rc.total}` : '—'}</strong><span class="total-sub">${rc ? `${rc.percentage} %` : 'sin datos'}</span></div>
-    <div class="total"><span class="label">Throughput</span><strong>${th.average !== null && th.average !== undefined ? th.average : '—'}</strong><span class="total-sub">${th.weeks ? th.weeks.length : 0} semanas de desarrollo</span></div>
-    <div class="total"><span class="label">Lead Time</span><strong>${fmt(lt.averageActiveDays, ' d')}</strong><span class="total-sub">${lt.sample || 0} HUs medibles</span></div>`;
-}
-
-function renderWeekly() {
-  const rows = DATA.history.map((report) => {
-    const n = report.week ? report.week.n : null;
-    const calendarWeek = n !== null ? calendarWeeks[n] : null;
-    const type = calendarWeek
-      ? calendarWeek.desarrollo
-        ? 'Desarrollo'
-        : calendarWeek.activa === false
-          ? 'Pausa'
-          : 'Planificación'
-      : '—';
-    const hus = n !== null && weekCounts[n] !== undefined ? weekCounts[n] : '—';
-    const cycle = report.cycleTime ? report.cycleTime.averageDays : null;
-    const weekReview = report.reviewRate ? report.reviewRate.rate : null;
-    const projectReview = report.reviewRate && report.reviewRate.project ? report.reviewRate.project.rate : null;
-    const coverage = report.ruleCoverage ? report.ruleCoverage.percentage : null;
-    const lead = report.leadTime ? report.leadTime.averageActiveDays : null;
-    const ok = reportStatus(report);
-    return `<tr>
-      <td><strong>${esc(report.name)}</strong><div class="tiny">${report.week ? `S${n} · ${esc(report.week.desde)} al ${esc(report.week.hasta)}` : ''}</div></td>
-      <td>${type}</td>
-      <td class="num">${hus}</td>
-      <td class="num">${fmt(cycle, ' d')}</td>
-      <td class="num">${fmt(weekReview, ' %')}</td>
-      <td class="num">${fmt(projectReview, ' %')}</td>
-      <td class="num">${fmt(coverage, ' %')}</td>
-      <td class="num">${fmt(lead, ' d')}</td>
-      <td><span class="badge ${statusClass(ok)}">${statusText(ok)}</span></td>
-    </tr>`;
-  }).join('');
-  const totalRow = `<tr class="total-row">
-    <td><strong>Total</strong><div class="tiny">proyecto</div></td>
-    <td>—</td>
-    <td class="num">${totalHus}</td>
-    <td class="num">${fmt(ct.averageDays, ' d')}</td>
-    <td class="num">—</td>
-    <td class="num">${fmt(rr && rr.project ? rr.project.rate : null, ' %')}</td>
-    <td class="num">${rc ? `${rc.covered}/${rc.total}` : '—'}</td>
-    <td class="num">${fmt(lt.averageActiveDays, ' d')}</td>
-    <td><span class="badge ${statusClass(alerts.length ? false : true)}">${alerts.length ? 'ALERTA' : 'OK'}</span></td>
-  </tr>`;
-  $('#weekly').innerHTML = `<div class="table-wrap"><table><thead><tr><th>Semana</th><th>Tipo</th><th class="num">HUs</th><th class="num">Cycle</th><th class="num">Rev. sem.</th><th class="num">Rev. proy.</th><th class="num">Cob.</th><th class="num">Lead</th><th>Estado</th></tr></thead><tbody>${rows}${totalRow}</tbody></table></div><div class="tiny" style="margin-top:8px">W03-W08 son reportes históricos generados antes del ajuste de cronograma y umbral.</div>`;
-}
-
-function renderNotes() {
-  const notes = [];
-  if (exceeded.length > 0) {
-    const names = exceeded.map((item) => item.name.split(' - ')[0]).join(', ');
-    notes.push(['warn', `Cycle Time: ${exceeded.length} HUs superan su umbral individual (${names}).`]);
-  }
-  if (reviewOk === false) {
-    notes.push(['bad', `Revisión de PRs: ${fmt(rr.rate, ' %')} en la semana y ${fmt(rr.project ? rr.project.rate : null, ' %')} en el proyecto (objetivo ≥ ${TH.review} %).`]);
-  }
-  if (coverageOk === false) {
-    notes.push(['warn', `Cobertura de reglas: ${rc.percentage} % (faltan ${(rc.missing || []).join(', ')}).`]);
-  }
-  if (throughputOk === false) {
-    notes.push(['warn', `Throughput: ${th.average} HUs/semana (objetivo > ${TH.throughput}).`]);
-  }
-  if (leadOk === false) {
-    notes.push(['warn', `Lead Time: ${lt.averageActiveDays} d activos (objetivo < ${TH.lead}).`]);
-  }
-  for (const warning of cur.warnings || []) notes.push(['muted', warning]);
-  if (!notes.length) notes.push(['ok', 'Sin alertas: todos los indicadores están dentro de sus umbrales.']);
-  $('#notes').innerHTML = `<ul class="notes">${notes.map(([level, text]) => `<li class="${level}">${esc(text)}</li>`).join('')}</ul>`;
-}
-
-renderThroughput();
-renderReview();
-renderCycle();
-renderCoverage();
-renderLead();
-renderTotals();
-renderWeekly();
-renderCategories();
-renderNavBadges();
-renderNotes();
-$('#footer').textContent = `Reporte generado ${fmtDate(cur.generatedAt)}`;
 showPage(location.hash.slice(1));
 </script>
 </body>
