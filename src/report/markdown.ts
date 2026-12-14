@@ -2,7 +2,6 @@ import { settings } from '../config.js';
 import type { WeekWindow } from '../config.js';
 import type {
   CycleTimeResult,
-  LeadTimeResult,
   ReviewRateResult,
   RuleCoverageResult,
   SpComplianceResult,
@@ -14,7 +13,6 @@ export interface ReportInput {
   generatedAt: string;
   cycleTime: CycleTimeResult;
   throughput: ThroughputResult;
-  leadTime: LeadTimeResult;
   spCompliance: SpComplianceResult;
   reviewRate: ReviewRateResult | null;
   ruleCoverage: RuleCoverageResult | null;
@@ -101,14 +99,7 @@ export function renderMarkdown(input: ReportInput): string {
     } |`,
   );
   lines.push(
-    `| 3.2 Lead Time | ${number(input.leadTime.averageActiveDays, ' d activos')} | < ${thresholds.leadTime} d activos | ${mark(
-      input.leadTime.averageActiveDays === null
-        ? null
-        : input.leadTime.averageActiveDays < thresholds.leadTime,
-    )} |`,
-  );
-  lines.push(
-    `| 3.3 Cumplimiento de SP | ${spValue(input.spCompliance)} | >= ${thresholds.spCompliance} % | ${mark(
+    `| 3.2 Cumplimiento de SP | ${spValue(input.spCompliance)} | >= ${thresholds.spCompliance} % | ${mark(
       input.spCompliance.evaluated ? input.spCompliance.meetsTarget : null,
     )} |`,
   );
@@ -202,32 +193,7 @@ export function renderMarkdown(input: ReportInput): string {
   }
   lines.push('');
 
-  lines.push('## 3.2 Lead Time');
-  lines.push('');
-  lines.push('Dias activos entre el pase a "Ready to do" y la integracion en develop. Las semanas sin actividad del cronograma no cuentan.');
-  lines.push('');
-  if (input.leadTime.sample === 0) {
-    lines.push('Sin historias medibles todavia: hace falta un PR mergeado a develop que declare "HU: <n>".');
-  } else {
-    lines.push('| HU | Ready to do | Integrada en develop | Dias activos |');
-    lines.push('| --- | --- | --- | --- |');
-    for (const item of input.leadTime.items) {
-      lines.push(
-        `| ${item.name} | ${item.readyAt ?? '-'} | ${item.integratedAt ?? '-'} | ${item.activeDays ?? '-'} |`,
-      );
-    }
-  }
-  if (input.leadTime.exceeded.length > 0) {
-    lines.push('');
-    lines.push('**Por encima de 14 dias activos (requiere refinamiento y revision del WIP):**');
-    lines.push('');
-    for (const item of input.leadTime.exceeded) {
-      lines.push(`- ${item.name}: ${item.activeDays} d`);
-    }
-  }
-  lines.push('');
-
-  lines.push('## 3.3 Cumplimiento de SP');
+  lines.push('## 3.2 Cumplimiento de SP');
   lines.push('');
   lines.push(
     'SP planificados segun las HU esperadas por semana contra los SP de las HUs completadas en esa semana. Solo cuenta semanas de desarrollo cerradas.',

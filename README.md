@@ -15,8 +15,7 @@ El documento normativo de las métricas vive en [`docs/Metricas.md`](docs/Metric
 | 2.1 Cobertura de reglas de negocio | Reporte JSON de Vitest | Completa |
 | 2.2 Eficiencia operativa (UX) | Medición manual E2E | Manual por decisión del SPMP |
 | 3.1 Throughput semanal | ClickUp | Completa |
-| 3.2 Lead Time | GitHub | Completa, con merge a `develop` |
-| 3.3 Cumplimiento de SP | ClickUp + plan de proyecto | Completa, con HU esperadas por semana |
+| 3.2 Cumplimiento de SP | ClickUp + plan de proyecto | Completa, con HU esperadas por semana |
 
 ## Cómo se obtiene cada dato
 
@@ -26,20 +25,6 @@ estado de cada tarjeta en `state/snapshots/`. La transición a `in progress` se 
 diferencia entre snapshots; la finalización usa el `date_closed` exacto de ClickUp. Si una HU no
 tiene un snapshot en `in progress`, se usa el primer commit de su PR/rama como inicio de respaldo
 (`config/hu-starts.json`); es una aproximación que incluye planificación y análisis.
-
-**Lead Time.** Arranca en el pase a `ready to do` y termina cuando la historia se integra en
-`develop`. La fecha sale del Pull Request mergeado a esa rama que declara la historia en su cuerpo:
-
-```
-HU: 8
-Reglas: RN-17, RN-22
-```
-
-Si un PR integra varias historias, las declara en la misma línea: `HU: 20, 21`.
-
-Si una historia toca los dos repositorios, la integración se completa con el merge más tardío.
-Los días se cuentan **activos**, según `config/calendario.json`: las semanas 4 a 7 del cronograma son
-pausas programadas por indisponibilidad del equipo y no suman.
 
 **Throughput.** Es un promedio, no una cuota semanal: se promedian las HUs completadas en las
 semanas de desarrollo ya cerradas y el resultado debe ser **mayor a 9**. Las semanas de
@@ -60,8 +45,8 @@ it('[RN-09] no permite planes con fechas solapadas', () => { ... });
 ```
 
 El colector lee el reporte JSON de Vitest, extrae los tags de los tests que pasaron y los cruza
-contra `rules/reglas.json` (36 reglas vigentes; RN-13, RN-19 y RN-20 fueron retiradas del documento
-normativo, y RN-36, RN-37 y RN-38 quedaron fuera del alcance del MVP).
+contra `rules/reglas.json` (32 reglas vigentes; RN-11, RN-13, RN-19, RN-20, RN-33, RN-34, RN-36,
+RN-37, RN-38 y RN-39 quedaron fuera del documento normativo vigente).
 
 **Tasa de revisión.** Cuenta como revisada una PR mergeada a `develop` con al menos **dos aprobaciones de
 personas distintas**, excluyendo al autor y a los bots. Se usa el último estado de cada revisor:
@@ -106,7 +91,7 @@ Para que eso sea usable durante el desarrollo, el gate corre **por historia**:
 1. `rules/implemented.json` declara qué reglas implementa cada HU.
 2. En CI, el paso de la PR ejecuta `yarn rules -- <reporte> --story <HU> --map rules/implemented.json`.
    Si alguna regla declarada no tiene test que pase, el build falla.
-3. Antes del despliegue final se ejecuta `--all`, que exige el 100 % de las 36 reglas vigentes.
+3. Antes del despliegue final se ejecuta `--all`, que exige el 100 % de las 32 reglas vigentes.
 
 ## Dashboard
 
@@ -121,7 +106,6 @@ Publicado en GitHub Pages: <https://prog-avanzada-e-ing-de-software-2026.github.
 ## Limitaciones conocidas
 
 - El inicio del Cycle Time tiene precisión de un día, porque se observa por snapshot diario. Si una HU no pasó por `In Progress` en ninguna corrida, se usa el primer commit de su PR/rama como respaldo (`config/hu-starts.json`); esa fecha es una aproximación e incluye planificación/análisis.
-- El Lead Time requiere que el Pull Request declare las historias (`HU: <n>` o `HU: 20, 21`) y que se integren a `develop`. Sin esa declaración la historia no es medible. Además, el pase a `Ready to do` se observa por snapshot diario: una historia que no pasó por ese estado en ninguna corrida tampoco es medible.
 - Los snapshots se versionan en el repositorio: sin ellos se pierde el historial de transiciones.
 - El Cumplimiento de SP reparte el SP planificado en proporción a las HU esperadas cuando el plan no enumera las historias de cada semana (`config/hu-plan.json`). Si el plan asigna historias concretas, conviene declararlas con `historias` para usar sus SP reales.
 - El colector no publica reportes nuevos desde `calendar.fin`: el reporte de cierre se genera con `yarn report --as-of <fecha de fin>`.

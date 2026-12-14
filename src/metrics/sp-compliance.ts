@@ -1,6 +1,6 @@
 import { settings } from '../config.js';
 import type { HuPlanWeek, WeekWindow } from '../config.js';
-import { storyNumberOf } from '../github/merges.js';
+import { storyNumberOf } from '../github/story.js';
 import { round } from './cycle-time.js';
 import type { SpComplianceResult, SpComplianceWeek, StoryTrace } from '../types.js';
 
@@ -41,7 +41,7 @@ function plannedSpFor(
 }
 
 /**
- * 3.3 Story Point compliance: planned SP from the project plan against the SP
+ * 3.2 Story Point compliance: planned SP from the project plan against the SP
  * of the planned stories that reached Done during the same week. A week may
  * re-plan the stories that slipped from an earlier week. Only closed
  * development weeks with a plan entry are evaluated.

@@ -6,10 +6,8 @@ import { fetchListTasks } from './clickup/client.js';
 import { applyStartFallbacks, buildTraces, readSnapshots, writeSnapshot } from './snapshot.js';
 import { cycleTime } from './metrics/cycle-time.js';
 import { throughput } from './metrics/throughput.js';
-import { leadTime } from './metrics/lead-time.js';
 import { spCompliance } from './metrics/sp-compliance.js';
 import { reviewRate } from './github/review-rate.js';
-import { fetchDevelopMerges } from './github/merges.js';
 import { ruleCoverage } from './rules/coverage.js';
 import { renderMarkdown } from './report/markdown.js';
 import type { ReportInput } from './report/markdown.js';
@@ -81,23 +79,6 @@ async function main(): Promise<void> {
     );
   }
 
-  let merges = new Map<number, string>();
-  if (settings.github.token) {
-    try {
-      merges = await fetchDevelopMerges();
-      console.log(`Historias integradas en ${settings.github.integrationBranch}: ${merges.size}.`);
-    } catch (error) {
-      warnings.push(`No se pudieron leer los merges a ${settings.github.integrationBranch}: ${(error as Error).message}`);
-    }
-  }
-  if (merges.size === 0) {
-    warnings.push(
-      `Sin merges a ${settings.github.integrationBranch} con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea "HU: <n>".`,
-    );
-  }
-
-  const lead = leadTime(tracesWithStarts, merges);
-
   let review = null;
   if (settings.github.token) {
     try {
@@ -122,7 +103,6 @@ async function main(): Promise<void> {
     generatedAt: new Date().toISOString(),
     cycleTime: cycle,
     throughput: flow,
-    leadTime: lead,
     spCompliance: compliance,
     reviewRate: review,
     ruleCoverage: rules,

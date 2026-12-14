@@ -77,7 +77,7 @@ function loadHuPlan(): Map<number, HuPlanWeek> {
   }
 }
 
-/** Stories the plan expected per development week, used by metric 3.3. */
+/** Stories the plan expected per development week, used by metric 3.2. */
 export const huPlan = loadHuPlan();
 
 export const settings = {
@@ -111,9 +111,7 @@ export const settings = {
     reviewRate: 70,
     // 3.1 Throughput: the weekly average must be greater than this value.
     throughput: { min: 9 },
-    // 3.2 Lead Time, active development days.
-    leadTime: 14,
-    // 3.3 Story Point compliance, percentage.
+    // 3.2 Story Point compliance, percentage.
     spCompliance: 80,
     // 2.1 Rule coverage, percentage.
     ruleCoverage: 100,

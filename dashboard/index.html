@@ -7,258 +7,597 @@
 <style>
   *{box-sizing:border-box}
   :root{
-    --bg:#080d1a;--panel:#111a2e;--panel-2:#0d1526;--line:#22304d;
-    --text:#e8eefc;--muted:#a7b6d4;--accent:#5eead4;--ok:#34d399;--warn:#fbbf24;--bad:#fb7185;--nodata:#8b9ec2;--manual:#a5b4fc;
-    --shadow:0 18px 45px rgba(0,0,0,.35);
+    --bg:#060b16;
+    --panel:#10192d;
+    --panel-2:#0b1222;
+    --panel-hover:#15223c;
+    --line:#27385a;
+    --line-soft:rgba(39,56,90,.65);
+    --text:#f1f5ff;
+    --muted:#b8c7e2;
+    --dim:#8da0c4;
+    /* Semántica estricta: cyan solo interacción; verde/amarillo/rojo solo estado */
+    --accent:#5eead4;
+    --ok:#34d399;
+    --warn:#fbbf24;
+    --bad:#fb7185;
+    --nodata:#94a3b8;
+    --info:#a5b4fc;
+    --shadow:0 18px 42px rgba(0,0,0,.42);
   }
-  html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  body{min-height:100vh;background:
-    radial-gradient(900px 520px at 8% -10%, rgba(94,234,212,.13), transparent 60%),
-    radial-gradient(760px 440px at 95% 0%, rgba(129,140,248,.16), transparent 62%),
-    var(--bg);}
+  html,body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(920px 520px at 8% -10%, rgba(94,234,212,.11), transparent 60%),
+      radial-gradient(760px 440px at 95% 0%, rgba(129,140,248,.14), transparent 62%),
+      var(--bg);
+  }
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
-  a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,.cat-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+  a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:10px;
+  }
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;color:#dbe6ff;background:rgba(148,163,184,.12);padding:1px 5px;border-radius:5px}
 
   /* App shell */
-  .app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
-  .sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:14px;padding:24px 16px;border-right:1px solid var(--line);background:linear-gradient(180deg,rgba(13,21,38,.97),rgba(8,13,26,.97));overflow:auto}
-  .brand{display:flex;align-items:center;gap:10px;padding:0 6px}
-  .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#5eead4,#818cf8);color:#07101f;display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 8px 20px rgba(94,234,212,.20)}
-  .brand strong{display:block;font-size:16px;letter-spacing:-.02em}
-  .brand span{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
-  .brand-sub{color:#8b9ec2;font-size:10.5px;line-height:1.5;padding:0 6px;margin-top:-4px}
-  .nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
-  .nav-group{display:flex;flex-direction:column;gap:2px}
-  .nav-title{color:#8b9ec2;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:12px 8px 4px}
-  .nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;color:#c2d0ea;font-size:12.5px;font-weight:600;border:1px solid transparent}
-  .nav a:hover{background:rgba(148,163,184,.08);text-decoration:none}
-  .nav a.active{background:rgba(94,234,212,.10);color:#eafffb;border-color:rgba(94,234,212,.28);box-shadow:inset 2px 0 0 var(--accent)}
-  .nav .icon{width:16px;height:16px;display:inline-flex;color:currentColor;opacity:.9;flex:0 0 auto}
-  .nav .icon svg{width:16px;height:16px}
-  .nav .count{margin-left:auto;font-size:9px;padding:2px 6px;border-radius:999px;background:rgba(148,163,184,.12);color:var(--muted);font-weight:800;line-height:1.2;white-space:nowrap}
-  .nav .count.ok{background:rgba(52,211,153,.12);color:#a7f3d0}
-  .nav .count.warn{background:rgba(251,191,36,.12);color:#fde68a}
-  .nav .count.bad{background:rgba(251,113,133,.14);color:#fecdd3}
-  .side-footer{margin-top:auto;border-top:1px solid var(--line);padding:14px 6px 0;display:flex;flex-direction:column;gap:5px}
-  .side-note{color:#8b9ec2;font-size:10.5px;line-height:1.5}
+  .app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+  .sidebar{
+    position:sticky;top:0;height:100vh;
+    display:flex;flex-direction:column;gap:14px;
+    padding:24px 16px;
+    border-right:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(11,18,34,.98),rgba(6,11,22,.98));
+    overflow:auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;padding:0 6px}
+  .brand-mark{
+    width:42px;height:42px;border-radius:12px;
+    background:linear-gradient(135deg,#5eead4,#818cf8);
+    color:#06101f;display:grid;place-items:center;
+    font-weight:900;font-size:20px;
+    box-shadow:0 8px 22px rgba(94,234,212,.22);
+    flex:0 0 auto;
+  }
+  .brand strong{display:block;font-size:18px;letter-spacing:-.02em}
+  .brand span{display:block;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+  .brand-sub{color:var(--dim);font-size:12px;line-height:1.45;padding:0 6px}
 
+  .nav{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+  .nav-group{display:flex;flex-direction:column;gap:3px}
+  .nav-title{color:var(--dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;margin:14px 10px 4px}
+  .nav a{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border-radius:11px;
+    color:#d4e0f7;font-size:14px;font-weight:600;
+    border:1px solid transparent;
+    transition:background .15s,border-color .15s;
+  }
+  .nav a:hover{background:rgba(148,163,184,.10);text-decoration:none}
+  .nav a.active{
+    background:rgba(94,234,212,.12);
+    color:#f0fffd;
+    border-color:rgba(94,234,212,.38);
+    box-shadow:inset 3px 0 0 var(--accent);
+  }
+  .nav .icon{width:18px;height:18px;display:inline-flex;color:currentColor;opacity:.92;flex:0 0 auto}
+  .nav .icon svg{width:18px;height:18px}
+  .nav .count{
+    margin-left:auto;font-size:12px;padding:2px 8px;border-radius:999px;
+    background:rgba(148,163,184,.14);color:var(--muted);
+    font-weight:800;line-height:1.25;white-space:nowrap;
+  }
+  .nav .count.ok{background:rgba(52,211,153,.16);color:#a7f3d0}
+  .nav .count.warn{background:rgba(251,191,36,.16);color:#fde68a}
+  .nav .count.bad{background:rgba(251,113,133,.18);color:#fecdd3}
+
+  .side-footer{
+    margin-top:auto;border-top:1px solid var(--line);
+    padding:14px 8px 0;display:flex;flex-direction:column;gap:8px;
+  }
+  .side-note{color:var(--dim);font-size:12px;line-height:1.45}
+  .kbd-hint{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--dim);font-size:12px}
+  kbd{
+    background:rgba(148,163,184,.14);border:1px solid var(--line);
+    border-radius:6px;padding:1px 6px;font-size:12px;color:var(--text);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+
+  /* Main layout */
   .main{display:flex;flex-direction:column;min-width:0}
-  .topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:26px 32px 6px;width:min(1180px,100%);margin:0 auto}
-  .topbar .sub{margin-top:0}
-  .topbar .meta{text-align:right}
-  .content{width:min(1180px,100%);margin:0 auto;padding:12px 32px 44px;display:flex;flex-direction:column;gap:16px}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:18px 34px 12px;
+    width:min(1260px,100%);margin:0 auto;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .topbar-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .topbar-meta strong{color:var(--text)}
+
+  .content{width:min(1260px,100%);margin:0 auto;padding:20px 34px 52px;display:flex;flex-direction:column;gap:20px}
   .page{display:none}
-  .page.active{display:flex;flex-direction:column;gap:16px;animation:rise .18s ease}
-  @keyframes rise{from{transform:translateY(4px)}to{transform:none}}
-  .page-head{display:flex;flex-direction:column;gap:2px;padding:2px 0}
-  .page-head h1{font-size:clamp(25px,2.8vw,34px);margin:2px 0 4px;letter-spacing:-.035em;line-height:1.1}
-  .page-head .sub{max-width:820px;font-size:13.5px}
-  .eyebrow{color:var(--accent);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
-  .sub{color:var(--muted);margin:0;line-height:1.55;font-size:14px}
-  .meta{color:var(--muted);font-size:12px;line-height:1.8}
-  .meta strong{color:var(--text);font-weight:600}
+  .page.active{display:flex;flex-direction:column;gap:20px;animation:rise .18s ease}
+  @keyframes rise{from{opacity:.7;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .page-head{display:flex;flex-direction:column;gap:4px}
+  .page-head h1{font-size:clamp(28px,3vw,36px);margin:2px 0 4px;letter-spacing:-.03em;line-height:1.12}
+  .page-head .sub{max-width:860px;font-size:15px}
+  .eyebrow{color:var(--accent);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+  .sub{color:var(--muted);margin:0;line-height:1.55;font-size:14.5px}
   .muted{color:var(--muted)}
+  .dim{color:var(--dim)}
   .center{text-align:center}
-  .tiny{font-size:10.5px;color:var(--muted);margin-top:2px;letter-spacing:.01em}
-  .section-title{color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin:2px 0}
+  .tiny{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .section-title{
+    color:var(--muted);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:800;margin:4px 0 10px;display:flex;align-items:center;gap:10px;
+  }
+  .section-title::after{content:"";flex:1;height:1px;background:var(--line-soft)}
 
   /* Badges */
-  .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;font-weight:800;font-size:10.5px;letter-spacing:.04em;border:1px solid;white-space:nowrap}
-  .badge.ok{color:#a7f3d0;background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.38)}
-  .badge.warn{color:#fde68a;background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.42)}
-  .badge.bad{color:#fecdd3;background:rgba(251,113,133,.12);border-color:rgba(251,113,133,.42)}
-  .badge.manual{color:#c7d2fe;background:rgba(165,180,252,.12);border-color:rgba(165,180,252,.38)}
-  .badge.nodata{color:#c2d0ea;background:rgba(139,158,194,.10);border-color:rgba(139,158,194,.30)}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:4px 11px;border-radius:999px;
+    font-weight:800;font-size:12px;letter-spacing:.04em;
+    border:1px solid;white-space:nowrap;
+  }
+  .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+  .badge.ok{color:#a7f3d0;background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.45)}
+  .badge.warn{color:#fde68a;background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.48)}
+  .badge.bad{color:#fecdd3;background:rgba(251,113,133,.16);border-color:rgba(251,113,133,.50)}
+  .badge.nodata{color:#cbd5e1;background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.36)}
+  .badge.info{color:#c7d2fe;background:rgba(165,180,252,.14);border-color:rgba(165,180,252,.42)}
 
-  /* KPI cards */
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px}
-  .kpi{background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-  .kpi::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--accent)}
+  /* Semáforo Ejecutivo */
+  .exec-card{
+    background:linear-gradient(180deg,#121d35,#0c1426);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:22px 24px;
+    box-shadow:var(--shadow);
+    position:relative;
+    overflow:hidden;
+  }
+  .exec-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--ok)}
+  .exec-card[data-status="warn"]::before{background:var(--warn)}
+  .exec-card[data-status="bad"]::before{background:var(--bad)}
+  .exec-card[data-status="nodata"]::before{background:var(--nodata)}
+  .exec-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .exec-headline h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em;color:var(--text)}
+  .exec-headline p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .traffic-lights{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tl-pill{
+    display:flex;align-items:center;gap:8px;
+    padding:8px 14px;border-radius:14px;
+    border:1px solid var(--line);background:rgba(6,11,22,.55);
+    font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;
+  }
+  .tl-dot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 12px currentColor}
+  .tl-pill.ok{color:#a7f3d0;border-color:rgba(52,211,153,.38)}
+  .tl-pill.ok .tl-dot{background:var(--ok)}
+  .tl-pill.warn{color:#fde68a;border-color:rgba(251,191,36,.42)}
+  .tl-pill.warn .tl-dot{background:var(--warn)}
+  .tl-pill.bad{color:#fecdd3;border-color:rgba(251,113,133,.45)}
+  .tl-pill.bad .tl-dot{background:var(--bad)}
+
+  .exec-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .exec-col{
+    background:rgba(6,11,22,.48);
+    border:1px solid var(--line-soft);
+    border-radius:14px;
+    padding:14px 16px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .exec-col.bad{border-color:rgba(251,113,133,.35)}
+  .exec-col.warn{border-color:rgba(251,191,36,.35)}
+  .exec-col.ok{border-color:rgba(52,211,153,.32)}
+  .exec-col-title{
+    display:flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .exec-col.bad .exec-col-title{color:#fecdd3}
+  .exec-col.warn .exec-col-title{color:#fde68a}
+  .exec-col.ok .exec-col-title{color:#a7f3d0}
+
+  .exec-item{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+    padding:10px 12px;border-radius:10px;
+    background:rgba(16,25,45,.72);
+    border:1px solid transparent;
+    color:var(--text);
+    transition:background .15s,border-color .15s,transform .15s;
+  }
+  .exec-item:hover{background:var(--panel-hover);border-color:rgba(94,234,212,.4);text-decoration:none;transform:translateX(2px)}
+  .exec-item strong{display:block;font-size:14px;color:var(--text);line-height:1.3}
+  .exec-item span{display:block;font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .exec-arrow{color:var(--accent);font-weight:800;font-size:15px;flex:0 0 auto;margin-top:2px}
+  .exec-empty{color:var(--dim);font-size:13.5px;padding:6px 2px}
+
+  /* KPI Grid por Categoría (2 + 2 + 2) */
+  .kpi-groups{display:flex;flex-direction:column;gap:18px}
+  .kpi-row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .kpi{
+    display:flex;flex-direction:column;
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line);border-radius:18px;
+    padding:18px 20px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+    color:var(--text);
+    transition:transform .15s,border-color .15s,background .15s;
+  }
+  .kpi:hover{text-decoration:none;transform:translateY(-2px);border-color:rgba(94,234,212,.48);background:linear-gradient(180deg,#14203a,#0e172c)}
+  .kpi::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--ok)}
   .kpi[data-status="bad"]::before{background:var(--bad)}
   .kpi[data-status="warn"]::before{background:var(--warn)}
   .kpi[data-status="nodata"]::before{background:var(--nodata)}
-  .kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .label{color:var(--muted);font-size:10.5px;letter-spacing:.10em;text-transform:uppercase;font-weight:800}
-  .value{font-size:29px;font-weight:800;margin:10px 0 2px;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
-  .value small{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:0}
-  .dual-value{display:flex;flex-direction:column;gap:1px;font-size:23px}
-  .dual-value>span{display:flex;align-items:baseline;gap:6px;line-height:1.15}
-  .target{color:var(--muted);font-size:11.5px}
-  .kpi .sub{font-size:12px;color:var(--muted);margin-top:7px}
+  .kpi-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .label{color:var(--muted);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+  .kpi-code{color:var(--accent);margin-right:6px}
+  .value{
+    font-size:32px;font-weight:800;margin:12px 0 4px;
+    letter-spacing:-.03em;line-height:1.1;
+    font-variant-numeric:tabular-nums;
+  }
+  .value small{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .target{color:var(--muted);font-size:13px;font-weight:600}
+  .kpi-sub{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+  .kpi-foot{
+    margin-top:auto;padding-top:12px;
+    display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  }
+  .kpi-cta{color:var(--accent);font-size:13px;font-weight:700}
 
   /* Volume tiles */
-  .volume-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .volume-tile{background:linear-gradient(180deg,rgba(17,26,46,.88),rgba(13,21,38,.88));border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);min-width:0}
-  .volume-tile strong{display:block;font-size:24px;letter-spacing:-.02em;margin:8px 0 2px;font-variant-numeric:tabular-nums}
-  .volume-sub{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
-
-  /* Cards */
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .grid .wide{grid-column:span 2}
-  .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-  @media(max-width:1080px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.volume-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:980px){
-    .app{grid-template-columns:1fr}
-    .sidebar{position:static;height:auto;padding:16px 18px;border-right:none;border-bottom:1px solid var(--line)}
-    .brand-sub{display:none}
-    .nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:4px;margin-top:0;padding-bottom:2px}
-    .nav-group{display:contents}
-    .nav-title{display:none}
-    .nav a{white-space:nowrap;padding:7px 9px;font-size:12px}
-    .side-footer{display:none}
-    .topbar{padding:16px 20px 2px}
-    .content{padding:10px 20px 32px}
-    .grid,.grid.three{grid-template-columns:1fr}
-    .grid .wide{grid-column:auto}
+  .volume-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .volume-tile{
+    background:linear-gradient(180deg,rgba(16,25,45,.92),rgba(11,18,34,.92));
+    border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;box-shadow:var(--shadow);min-width:0;
   }
-  @media(max-width:700px){.volume-grid{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);min-width:0}
-  .card h2{margin:0 0 14px;font-size:15px;letter-spacing:.01em;color:#e0e9ff;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .card h2 .hint{color:var(--muted);font-size:12px;font-weight:500}
+  .volume-tile strong{display:block;font-size:26px;letter-spacing:-.02em;margin:8px 0 4px;font-variant-numeric:tabular-nums}
+  .volume-sub{display:block;font-size:13px;color:var(--muted);line-height:1.45}
+
+  /* Cards & Grids */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .grid-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+  .span-4{grid-column:span 4}
+  .span-5{grid-column:span 5}
+  .span-7{grid-column:span 7}
+  .span-8{grid-column:span 8}
+  .span-12,.grid .wide{grid-column:1 / -1}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:22px;box-shadow:var(--shadow);min-width:0;
+    transition:border-color .25s,box-shadow .25s;
+  }
+  .card.pulse{
+    border-color:var(--accent);
+    box-shadow:0 0 0 2px rgba(94,234,212,.30),var(--shadow);
+  }
+  .card h2{
+    margin:0 0 14px;font-size:17px;letter-spacing:-.01em;color:var(--text);
+    display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  }
 
   /* Metric header */
-  .metric-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:12px}
-  .metric-title{display:flex;align-items:baseline;gap:8px;min-width:0}
-  .metric-code{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.08em}
-  .metric-title h2{font-size:16px;margin:0;color:#e0e9ff;letter-spacing:-.01em}
-  .metric-summary{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
-  .metric-summary strong{font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-  .metric-summary small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0}
-  .metric-target{color:var(--muted);font-size:11px;max-width:240px;text-align:right}
-  @media(max-width:640px){.metric-summary{justify-content:flex-start}.metric-target{text-align:left;max-width:none}}
+  .metric-head{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:16px;flex-wrap:wrap;margin-bottom:16px;
+    padding-bottom:14px;border-bottom:1px solid var(--line-soft);
+  }
+  .metric-title{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .metric-code{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.08em}
+  .metric-title h2{font-size:19px;margin:0;color:var(--text);letter-spacing:-.015em}
+  .metric-summary{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+  .metric-summary strong{font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .metric-summary small{font-size:13px;color:var(--muted);font-weight:700}
+  .metric-target{color:var(--muted);font-size:13px;font-weight:600}
+
+  /* Callouts */
+  .callout{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:12px 14px;border-radius:12px;margin-bottom:14px;
+    font-size:13.5px;line-height:1.45;border:1px solid;
+  }
+  .callout.warn{background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.38);color:#fef3c7}
+  .callout.bad{background:rgba(251,113,133,.11);border-color:rgba(251,113,133,.40);color:#ffe4e6}
+  .callout.info{background:rgba(165,180,252,.10);border-color:rgba(165,180,252,.36);color:#e0e7ff}
+  .callout strong{color:#fff}
 
   /* Chart controls */
-  .chart-controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:10px}
-  .control-group{display:flex;gap:4px;flex-wrap:wrap}
-  .chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
-  .chip.active{background:rgba(94,234,212,.12);color:#eafffb;border-color:rgba(94,234,212,.35)}
-  .control-select{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:700}
-  select{background:var(--panel-2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;font-family:inherit}
+  .chart-controls{
+    display:flex;flex-wrap:wrap;gap:12px;
+    justify-content:space-between;align-items:center;
+    margin-bottom:14px;
+  }
+  .control-group{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .chip{
+    border:1px solid var(--line);background:rgba(6,11,22,.45);
+    color:var(--muted);border-radius:999px;
+    padding:6px 13px;font-size:13px;font-weight:700;
+    cursor:pointer;font-family:inherit;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  .chip:hover{border-color:rgba(94,234,212,.4);color:var(--text)}
+  .chip.active{background:rgba(94,234,212,.14);color:#f0fffd;border-color:rgba(94,234,212,.5)}
+  .control-select{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;font-weight:700}
+  select{
+    background:var(--panel-2);color:var(--text);
+    border:1px solid var(--line);border-radius:10px;
+    padding:6px 10px;font-size:13.5px;font-family:inherit;
+  }
+
+  /* Cycle bars */
+  .stat-strip{
+    display:flex;flex-wrap:wrap;gap:18px;
+    padding:10px 14px;border-radius:12px;
+    background:rgba(6,11,22,.48);border:1px solid var(--line-soft);
+    margin-bottom:14px;font-size:13.5px;color:var(--muted);
+  }
+  .stat-strip strong{color:var(--text)}
+  .cycle-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;margin-bottom:12px;color:var(--muted)}
+  .cycle-legend span{display:inline-flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.warn{background:var(--warn)}
+  .tick{width:3px;height:13px;background:var(--warn);display:inline-block;border-radius:2px}
+  .hbar{display:grid;grid-template-columns:minmax(240px,1.5fr) 3fr 142px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(39,56,90,.35)}
+  .hbar:last-child{border-bottom:none}
+  .hbar-head{display:flex;align-items:center;gap:8px;min-width:0}
+  .hbar-name{font-size:13.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .sp-pill{
+    flex:0 0 auto;font-size:12px;font-weight:800;color:#c7d2fe;
+    background:rgba(165,180,252,.14);border:1px solid rgba(165,180,252,.35);
+    border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums;
+  }
+  .hbar-track{height:10px;background:#1b2844;border-radius:999px;position:relative}
+  .hbar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#34d399)}
+  .hbar-fill.bad{background:linear-gradient(90deg,#fb7185,#f43f5e)}
+  .hbar-fill.capped{
+    background:repeating-linear-gradient(135deg,#fb7185,#fb7185 8px,#e11d48 8px,#e11d48 16px);
+  }
+  .hbar-mark{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--warn);border-radius:2px;box-shadow:0 0 6px rgba(251,191,36,.6)}
+  .hbar-val{font-size:13.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hbar-val.bad{color:#fecdd3;font-weight:800}
+  .outlier-tag{
+    display:inline-block;margin-left:5px;padding:1px 6px;border-radius:6px;
+    background:rgba(251,113,133,.22);color:#fecdd3;font-size:11.5px;font-weight:800;
+  }
+
+  /* Review */
+  .review-gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+  .gauge{
+    background:rgba(6,11,22,.45);border:1px solid var(--line-soft);
+    border-radius:14px;padding:16px 18px;
+  }
+  .gauge-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+  .gauge-head span{color:var(--muted);font-size:14px;font-weight:700}
+  .gauge-head strong{font-size:26px;font-variant-numeric:tabular-nums}
+  .track{height:12px;background:#1b2844;border-radius:999px;position:relative;overflow:visible}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fb7185,#f59e0b)}
+  .fill.ok{background:linear-gradient(90deg,#10b981,#34d399)}
+  .marker{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--warn);border-radius:2px;left:70%;box-shadow:0 0 8px rgba(251,191,36,.6)}
+  .gauge-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:10px}
+  .gap-text{color:#fecdd3;font-weight:700}
+  .gap-text.ok{color:#a7f3d0}
+
+  .repo-cell{display:flex;flex-direction:column;gap:5px;min-width:150px}
+  .repo-rate-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .repo-rate{font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+  .repo-cell small{color:var(--muted);font-size:12.5px}
+  .mini-track{height:8px;background:#1b2844;border-radius:999px;position:relative}
+  .mini-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fb7185,#f59e0b)}
+  .mini-fill.ok{background:linear-gradient(90deg,#10b981,#34d399)}
+  .mini-mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn);left:70%}
+
+  /* Coverage */
+  .coverage-layout{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .donut{
+    --pct:100;width:188px;height:188px;border-radius:50%;
+    background:conic-gradient(var(--ok) calc(var(--pct) * 1%), #1b2844 0);
+    display:grid;place-items:center;margin:6px auto;position:relative;
+    box-shadow:0 12px 32px rgba(52,211,153,.14);
+  }
+  .donut::before{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--panel)}
+  .donut>div{position:relative;text-align:center}
+  .donut strong{display:block;font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .donut span{color:#a7f3d0;font-size:14px;font-weight:700}
+  .chip-id{
+    display:inline-block;margin:4px 5px 0 0;padding:3px 9px;border-radius:999px;
+    background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.32);
+    color:#dbe6ff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;
+  }
+  .missing{
+    display:inline-block;margin:4px 5px 0 0;padding:3px 9px;border-radius:999px;
+    background:rgba(251,113,133,.16);border:1px solid rgba(251,113,133,.45);
+    color:#fecdd3;font-size:12px;font-weight:800;
+  }
+
+  /* UX Efficiency (2.2) */
+  .ux-list{display:flex;flex-direction:column;gap:12px}
+  .ux-flow{
+    padding:14px 16px;border-radius:14px;
+    background:rgba(6,11,22,.46);border:1px solid var(--line-soft);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .ux-flow.bad{border-color:rgba(251,113,133,.42)}
+  .ux-flow.warn{border-color:rgba(251,191,36,.38)}
+  .ux-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .ux-name{font-size:14.5px;font-weight:700;color:var(--text);line-height:1.35}
+  .ux-meta-line{font-size:13px;color:var(--muted);margin-top:2px}
+  .ux-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .ux-pct{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+  .ux-pct.ok{color:#a7f3d0}.ux-pct.warn{color:#fde68a}.ux-pct.bad{color:#fecdd3}
+  .ux-bar-wrap{position:relative;height:10px;background:#1b2844;border-radius:999px}
+  .ux-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#34d399)}
+  .ux-bar-fill.warn{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+  .ux-bar-fill.bad{background:linear-gradient(90deg,#fb7185,#f43f5e)}
+  .ux-mark-100,.ux-mark-120{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px}
+  .ux-mark-100{background:#cbd5e1}
+  .ux-mark-120{background:var(--bad);width:3px}
+  .ux-runs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ux-runs-label{font-size:12.5px;color:var(--dim);margin-right:2px;font-weight:700}
+  .run-pill{
+    padding:3px 9px;border-radius:8px;font-size:12.5px;font-weight:700;
+    font-variant-numeric:tabular-nums;
+    background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.32);color:#a7f3d0;
+  }
+  .run-pill.over{
+    background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.48);color:#fde68a;
+  }
+  .run-pill.over-bad{
+    background:rgba(251,113,133,.18);border-color:rgba(251,113,133,.50);color:#fecdd3;
+  }
 
   /* Throughput bars */
   .bars{display:flex;flex-direction:column;gap:0}
-  .bars-area{position:relative;height:170px;display:flex;align-items:flex-end;gap:22px;padding:0 12px;border-bottom:1px solid var(--line)}
-  .bars-labels{display:flex;gap:22px;padding:7px 12px 0;color:var(--muted);font-size:12px}
-  .bars-labels span{flex:1;text-align:center;line-height:1.3}
-  .bars-labels small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
-  .bar-col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
-  .bar{width:100%;max-width:62px;min-height:3px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,#5eead4,#2dd4bf);box-shadow:0 10px 24px rgba(45,212,191,.20);position:relative}
-  .bar.current{background:linear-gradient(180deg,#a5b4fc,#818cf8);box-shadow:0 10px 24px rgba(129,140,248,.20)}
-  .bar b{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:12px;color:#d1fae5;font-weight:800}
-  .bar.current b{color:#e0e7ff}
-  .target-line,.avg-line{position:absolute;left:0;right:0;pointer-events:none}
-  .target-line{border-top:1px dashed rgba(251,191,36,.70)}
-  .target-line span{position:absolute;right:0;top:-16px;background:var(--panel);padding:0 6px;color:#fde68a;font-size:10.5px;font-weight:700}
-  .avg-line{border-top:1px dotted rgba(94,234,212,.75)}
-  .avg-line span{position:absolute;left:0;top:-16px;background:var(--panel);padding:0 6px;color:#a7f3d0;font-size:10.5px;font-weight:700}
-  .chart-note{margin-top:10px;color:var(--muted);font-size:12px}
-  .chart-note strong{color:var(--text)}
-
-  /* Review */
-  .gauge{margin-bottom:18px}
-  .gauge-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
-  .gauge-head span{color:var(--muted);font-size:13px;font-weight:600}
-  .gauge-head strong{font-size:22px;font-variant-numeric:tabular-nums}
-  .track{height:10px;background:#1b2742;border-radius:999px;position:relative;overflow:hidden}
-  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fb7185,#f59e0b)}
-  .fill.ok{background:linear-gradient(90deg,#34d399,#5eead4)}
-  .marker{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fbbf24;left:70%}
-  .gauge-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
-  .repo-cell{display:flex;flex-direction:column;gap:3px;min-width:110px}
-  .repo-rate{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
-  .repo-cell small{color:var(--muted);font-size:10.5px}
-  .mini-track{height:6px;background:#1b2742;border-radius:999px;position:relative;overflow:hidden}
-  .mini-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#fb7185,#f59e0b)}
-  .mini-fill.ok{background:linear-gradient(90deg,#34d399,#5eead4)}
-  .mini-mark{position:absolute;top:-2px;bottom:-2px;width:2px;background:#fbbf24;left:70%}
-
-  /* Coverage */
-  .donut{--pct:100;width:176px;height:176px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--pct) * 1%), #1b2742 0);display:grid;place-items:center;margin:6px auto 12px;position:relative;box-shadow:0 12px 30px rgba(52,211,153,.12)}
-  .donut::before{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--panel)}
-  .donut>div{position:relative;text-align:center}
-  .donut strong{display:block;font-size:27px;letter-spacing:-.03em}
-  .donut span{color:var(--muted);font-size:12px}
-  .chip-id{display:inline-block;margin:3px 4px 0 0;padding:3px 8px;border-radius:999px;background:rgba(139,158,194,.10);border:1px solid rgba(139,158,194,.30);color:#c2d0ea;font-size:11px;font-weight:700}
-  .missing{display:inline-block;margin:3px 4px 0 0;padding:3px 8px;border-radius:999px;background:rgba(251,113,133,.12);border:1px solid rgba(251,113,133,.35);color:#fecdd3;font-size:11px;font-weight:700}
-
-  /* Cycle bars */
-  .cycle-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;margin-bottom:10px}
-  .cycle-legend span{display:inline-flex;align-items:center;gap:6px}
-  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-  .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
-  .tick{width:2px;height:12px;background:rgba(251,191,36,.9);display:inline-block}
-  .hbar{display:grid;grid-template-columns:minmax(190px,1.35fr) 3fr 96px;gap:10px;align-items:center;padding:5px 0}
-  .hbar-head{display:flex;align-items:center;gap:8px;min-width:0}
-  .hbar-name{font-size:12px;color:#dbe6ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .sp-pill{flex:0 0 auto;font-size:10px;font-weight:800;color:#c7d2fe;background:rgba(165,180,252,.12);border:1px solid rgba(165,180,252,.30);border-radius:999px;padding:2px 7px}
-  .hbar-track{height:8px;background:#1b2742;border-radius:999px;position:relative}
-  .hbar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#5eead4,#2dd4bf)}
-  .hbar-fill.bad{background:linear-gradient(90deg,#fb7185,#f59e0b)}
-  .hbar-mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(251,191,36,.9)}
-  .hbar-val{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .hbar-val.bad{color:#fecdd3;font-weight:700}
-  @media(max-width:640px){
-    .hbar{grid-template-columns:1fr;gap:4px}
-    .hbar-head{justify-content:space-between}
-    .hbar-val{text-align:left}
+  .bars-area{
+    position:relative;height:215px;
+    display:flex;align-items:flex-end;gap:28px;
+    padding:34px 16px 0;
+    border-bottom:1px solid var(--line);
   }
-  .overdue{margin-top:14px;border:1px solid rgba(251,191,36,.30);background:rgba(251,191,36,.06);border-radius:12px;padding:12px 14px}
-  .overdue strong{color:#fde68a;font-size:12px}
-  .overdue ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.6}
+  .bars-labels{display:flex;gap:28px;padding:10px 16px 0;color:var(--muted);font-size:13.5px}
+  .bars-labels span{flex:1;text-align:center;line-height:1.35;font-weight:700;color:var(--text)}
+  .bars-labels small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:2px}
+  .bar-col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center}
+  .bar{
+    width:100%;max-width:78px;min-height:4px;
+    border-radius:10px 10px 4px 4px;
+    background:linear-gradient(180deg,#34d399,#059669);
+    box-shadow:0 10px 24px rgba(52,211,153,.20);
+    position:relative;
+  }
+  .bar.below{
+    background:linear-gradient(180deg,#fbbf24,#d97706);
+    box-shadow:0 10px 24px rgba(251,191,36,.18);
+  }
+  .bar.current{
+    background:linear-gradient(180deg,#a5b4fc,#6366f1);
+    box-shadow:0 10px 24px rgba(129,140,248,.22);
+  }
+  .bar b{
+    position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+    font-size:15px;color:var(--text);font-weight:800;font-variant-numeric:tabular-nums;
+  }
+  .target-line,.avg-line{position:absolute;left:0;right:0;pointer-events:none}
+  .target-line{border-top:2px dashed rgba(251,191,36,.85)}
+  .target-line span{
+    position:absolute;right:0;top:-22px;background:var(--panel);
+    padding:1px 8px;border-radius:6px;color:#fde68a;font-size:12px;font-weight:800;
+  }
+  .avg-line{border-top:2px dotted rgba(52,211,153,.88)}
+  .avg-line span{
+    position:absolute;left:0;top:-22px;background:var(--panel);
+    padding:1px 8px;border-radius:6px;color:#a7f3d0;font-size:12px;font-weight:800;
+  }
+  .chart-note{margin-top:12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .chart-note strong{color:var(--text)}
 
   /* Tables */
   .table-wrap{overflow:auto}
-  table{width:100%;border-collapse:collapse;font-size:12.5px}
-  th{color:var(--muted);text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-  td{padding:8px 10px;border-bottom:1px solid rgba(34,48,77,.65);color:#dbe6ff;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{
+    color:var(--muted);text-align:left;font-size:12px;
+    text-transform:uppercase;letter-spacing:.07em;
+    padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  td{
+    padding:10px 12px;border-bottom:1px solid rgba(39,56,90,.55);
+    color:var(--text);vertical-align:middle;
+  }
   tr:last-child td{border-bottom:none}
-  .num{text-align:right;font-variant-numeric:tabular-nums}
-  .total-row td{background:rgba(94,234,212,.055);border-top:1px solid var(--line);font-weight:600}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .nowrap{white-space:nowrap}
+  .total-row td{background:rgba(94,234,212,.07);border-top:1px solid var(--line);font-weight:700}
+  .row-dev td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+  .row-dim td{color:var(--dim)}
+  .row-dim strong{color:var(--muted)}
+  .err-tag{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:2px 8px;border-radius:6px;
+    background:rgba(251,113,133,.14);border:1px solid rgba(251,113,133,.36);
+    color:#fecdd3;font-size:12px;font-weight:700;white-space:nowrap;
+  }
+  .sp-track{height:8px;background:#1b2844;border-radius:999px;position:relative;min-width:96px}
+  .sp-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#34d399)}
+  .sp-fill.bad{background:linear-gradient(90deg,#fb7185,#f43f5e)}
+  .sp-mark{position:absolute;top:-3px;bottom:-3px;left:80%;width:2px;background:var(--warn)}
 
-  /* Lead */
-  .lead-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-  .lead-top strong{font-size:24px;letter-spacing:-.02em}
-  .lead-track{height:7px;background:#1b2742;border-radius:999px;position:relative;overflow:hidden;min-width:100px}
-  .lead-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#34d399,#5eead4)}
-  .lead-fill.warn{background:linear-gradient(90deg,#fbbf24,#f59e0b)}
-  .lead-fill.bad{background:linear-gradient(90deg,#fb7185,#f59e0b)}
-  .lead-fill.nodata{background:var(--nodata)}
-  .lead-mark{position:absolute;top:-2px;bottom:-2px;right:0;width:2px;background:rgba(251,191,36,.9)}
-
-  /* Metric info */
-  .metric-info{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-  .metric-info summary{cursor:pointer;color:var(--accent);font-size:12px;font-weight:700;list-style:none;display:flex;align-items:center;gap:6px}
+  /* Metric info details */
+  .metric-info{margin-top:16px;border-top:1px solid var(--line-soft);padding-top:12px}
+  .metric-info summary{
+    cursor:pointer;color:var(--accent);font-size:13.5px;font-weight:700;
+    list-style:none;display:inline-flex;align-items:center;gap:7px;
+  }
   .metric-info summary::-webkit-details-marker{display:none}
-  .metric-info summary::before{content:"▸";transition:transform .15s;font-size:10px}
+  .metric-info summary::before{content:"▸";transition:transform .15s;font-size:12px}
   .metric-info[open] summary::before{transform:rotate(90deg)}
-  .metric-info p{color:var(--muted);font-size:12.5px;line-height:1.6;margin:8px 0}
-  .metric-info ul{color:var(--muted);font-size:12.5px;line-height:1.6;margin:6px 0;padding-left:18px}
-  .metric-info .ids{margin-top:6px}
-  .metric-info .ids summary{font-size:11.5px;color:#c2d0ea}
-  .manual{color:var(--muted);font-size:12.5px;line-height:1.65}
-  .manual p{margin:0 0 10px}
-  .manual p:last-child{margin-bottom:0}
-  .manual strong{color:#dbe6ff}
+  .metric-info p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:8px 0}
+  .metric-info .ids{margin-top:8px}
+  .metric-info .ids summary{font-size:13px;color:#dbe6ff}
 
-  /* Categories */
-  .cat-card{display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--text);box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
-  .cat-card:hover{text-decoration:none;transform:translateY(-2px);border-color:rgba(94,234,212,.4)}
-  .cat-card strong{font-size:19px;letter-spacing:-.02em;line-height:1.15}
-  .cat-card .cat-sub{color:var(--muted);font-size:11.5px;line-height:1.5}
-  .cat-card .badge{align-self:flex-start;margin-top:4px}
-  .cat-link{color:var(--accent);font-size:11.5px;font-weight:700;margin-top:2px}
+  /* Alerts page */
+  .alert-list{display:flex;flex-direction:column;gap:10px}
+  .alert-row{
+    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:14px 16px;border-radius:14px;
+    background:rgba(6,11,22,.48);border:1px solid var(--line-soft);
+    border-left:4px solid var(--nodata);
+  }
+  .alert-row.bad{border-left-color:var(--bad)}
+  .alert-row.warn{border-left-color:var(--warn)}
+  .alert-row.ok{border-left-color:var(--ok)}
+  .alert-body strong{display:block;font-size:14.5px;color:var(--text);margin-bottom:2px}
+  .alert-body span{display:block;font-size:13.5px;color:var(--muted)}
+  .btn-jump{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 13px;border-radius:10px;
+    background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.38);
+    color:#f0fffd;font-size:13px;font-weight:700;white-space:nowrap;
+  }
+  .btn-jump:hover{background:rgba(94,234,212,.20);text-decoration:none}
 
-  /* Notes */
-  .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .notes li{position:relative;padding-left:18px;line-height:1.5;font-size:13px;color:#dbe6ff}
-  .notes li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--nodata)}
-  .notes li.bad::before{background:var(--bad)}
-  .notes li.warn::before{background:var(--warn)}
-  .notes li.ok::before{background:var(--ok)}
-  .notes li.muted{color:var(--muted)}
-  .info-dot{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:rgba(139,158,194,.16);color:#c2d0ea;font-size:9px;font-weight:800;cursor:help;vertical-align:middle;margin-left:3px}
+  .notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .notes li{position:relative;padding-left:18px;line-height:1.55;font-size:14px;color:var(--muted)}
+  .notes li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--info)}
+
+  .overdue{margin-top:14px;border:1px solid rgba(251,191,36,.38);background:rgba(251,191,36,.08);border-radius:12px;padding:12px 14px}
+  .overdue strong{color:#fde68a;font-size:13.5px}
+  .overdue ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+  /* Responsive */
+  @media(max-width:1120px){
+    .exec-columns{grid-template-columns:1fr}
+    .volume-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .span-4,.span-5,.span-7,.span-8{grid-column:1 / -1}
+  }
+  @media(max-width:980px){
+    .app{grid-template-columns:1fr}
+    .sidebar{position:static;height:auto;padding:16px 18px;border-right:none;border-bottom:1px solid var(--line)}
+    .brand-sub,.side-footer,.nav-title{display:none}
+    .nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-top:0;padding-bottom:4px}
+    .nav-group{display:contents}
+    .nav a{white-space:nowrap;padding:8px 11px;font-size:13.5px}
+    .topbar{padding:14px 20px}
+    .content{padding:16px 20px 36px}
+    .kpi-row-2,.grid,.review-gauges{grid-template-columns:1fr}
+  }
+  @media(max-width:680px){
+    .volume-grid{grid-template-columns:1fr}
+    .hbar{grid-template-columns:1fr;gap:6px}
+    .hbar-val{text-align:left}
+  }
 </style>
 </head>
 <body>
@@ -305,174 +644,169 @@
     </nav>
 
     <div class="side-footer">
-      <div class="side-note">Generado desde <code>reports/W*.json</code>.</div>
-      <div id="footer" class="side-note"></div>
+      <div class="kbd-hint">Teclas <kbd>1</kbd>–<kbd>6</kbd> para navegar</div>
+      <div class="side-note">Fuente: <code>reports/W*.json</code></div>
     </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
-      <div class="sub" id="subtitle"></div>
-      <div class="meta" id="meta"></div>
+      <div class="topbar-meta" id="topbar-meta"></div>
     </header>
 
     <div class="content">
+      <!-- RESUMEN -->
       <section class="page" id="page-resumen">
         <div class="page-head">
-          <div class="eyebrow">Resumen</div>
+          <div class="eyebrow">Resumen ejecutivo</div>
           <h1>Estado general del MVP</h1>
-          <p class="sub">Vista general de las métricas de proceso, producto y proyecto.</p>
         </div>
-        <section class="kpis" id="kpis-resumen"></section>
+
+        <section class="exec-card" id="exec-summary"></section>
+
+        <section class="kpi-groups" id="kpis-resumen"></section>
+
         <section>
           <div class="section-title">Volumen y contexto del proyecto</div>
           <div class="volume-grid" id="volume"></div>
         </section>
-        <div class="grid three" id="categories"></div>
       </section>
 
+      <!-- PROCESO -->
       <section class="page" id="page-proceso">
         <div class="page-head">
           <div class="eyebrow">Métricas de proceso</div>
           <h1>Flujo de trabajo</h1>
-          <p class="sub">Cycle Time promedio por HU (1.1) y tasa de revisión colaborativa de PRs (1.2).</p>
+          <p class="sub">Cycle Time por historia de usuario (1.1) y revisión colaborativa de Pull Requests (1.2).</p>
         </div>
         <div class="grid">
-          <article class="card wide">
+          <article class="card wide" id="card-cycle">
             <div class="metric-head" id="head-cycle"></div>
+            <div class="stat-strip" id="cycle-stats"></div>
             <div class="chart-controls">
               <div class="control-group" role="group" aria-label="Filtrar Cycle Time">
-                <button type="button" class="chip active" data-cycle-filter="all">Todas</button>
-                <button type="button" class="chip" data-cycle-filter="exceeded">Excedidas</button>
-                <button type="button" class="chip" data-cycle-filter="within">En umbral</button>
+                <button type="button" class="chip active" data-cycle-filter="all" id="chip-cycle-all">Todas</button>
+                <button type="button" class="chip" data-cycle-filter="exceeded" id="chip-cycle-exceeded">Excedidas</button>
+                <button type="button" class="chip" data-cycle-filter="within" id="chip-cycle-within">En umbral</button>
               </div>
-              <label class="control-select" for="cycle-sort">Orden
-                <select id="cycle-sort">
-                  <option value="duration">Mayor duración</option>
-                  <option value="number">N° de HU</option>
-                  <option value="points">Story Points</option>
-                </select>
-              </label>
+              <div class="control-group">
+                <button type="button" class="chip active" id="cycle-scale-toggle" title="Ajusta el eje a 10 días para que el outlier no aplaste al resto">Escala ajustada (0–10 d)</button>
+                <label class="control-select" for="cycle-sort">Orden
+                  <select id="cycle-sort">
+                    <option value="duration">Mayor duración</option>
+                    <option value="number">N° de HU</option>
+                    <option value="points">Story Points</option>
+                  </select>
+                </label>
+              </div>
             </div>
             <div id="cycle-chart"></div>
             <div id="cycle-overdue"></div>
             <details class="metric-info">
               <summary>Cómo se mide y alcance</summary>
               <p>Días transcurridos desde el primer snapshot diario en curso hasta la finalización de la HU (precisión ±1 día). Umbral por estimación: <strong>≤ 4 d (≤ 3 SP) · ≤ 7 d (≥ 5 SP)</strong>. Muestra: <span id="cycle-sample"></span> HUs completadas con fecha de inicio registrada.</p>
-              <p>El inicio se reconstruye por diferencia entre snapshots diarios. Si una HU no pasó por <em>In Progress</em> en ninguna corrida, se usa el primer commit de su PR/rama como inicio de respaldo (aproximación; incluye planificación y análisis). Las fuentes están en <code>config/hu-starts.json</code>.</p>
+              <p>Si una HU no pasó por <em>In Progress</em> en ningún snapshot, se usa el primer commit de su PR/rama como respaldo (<code>config/hu-starts.json</code>).</p>
             </details>
           </article>
 
-          <article class="card wide">
+          <article class="card wide" id="card-review">
             <div class="metric-head" id="head-review"></div>
             <div id="review"></div>
             <details class="metric-info">
               <summary>Cómo se mide y alcance</summary>
-              <p>Porcentaje de PRs mergeadas a <code>develop</code> con al menos <strong>2 revisiones colaborativas</strong> de personas distintas (se excluye al autor y a los bots).</p>
-              <p><strong>Semana</strong> mide solo las PRs mergeadas en la semana del reporte; <strong>Proyecto</strong> acumula todas las PRs integradas a <code>develop</code> hasta el cierre. El denominador excluye PRs cerradas sin merge y PRs mergeadas a otras ramas.</p>
+              <p>Porcentaje de PRs mergeadas a <code>develop</code> con al menos <strong>2 revisiones colaborativas</strong> de personas distintas (excluye al autor y a los bots).</p>
+              <p><strong>Semana</strong> mide solo las PRs integradas en la semana del reporte; <strong>Proyecto</strong> acumula todas las PRs mergeadas a <code>develop</code> hasta el cierre.</p>
             </details>
           </article>
         </div>
       </section>
 
+      <!-- PRODUCTO -->
       <section class="page" id="page-producto">
         <div class="page-head">
           <div class="eyebrow">Métricas de producto</div>
-          <h1>Calidad del dominio</h1>
-          <p class="sub">Cobertura de reglas de negocio (2.1). La eficiencia operativa UX (2.2) se mide manualmente.</p>
+          <h1>Calidad del dominio y UX</h1>
+          <p class="sub">Trazabilidad automatizada de reglas de negocio (2.1) y tiempos E2E en flujos críticos (2.2).</p>
         </div>
-        <div class="grid">
-          <article class="card">
+        <div class="grid-12">
+          <article class="card span-4" id="card-coverage">
             <div class="metric-head" id="head-coverage"></div>
             <div id="coverage"></div>
             <details class="metric-info">
               <summary>Cómo se mide y alcance</summary>
-              <p>Porcentaje de reglas de negocio vigentes (<code>RN-xx</code>) cubiertas por al menos un test automatizado que pasa en Vitest. Es <strong>trazabilidad funcional de dominio</strong>, no cobertura de líneas.</p>
+              <p>Porcentaje de reglas de negocio vigentes (<code>RN-xx</code>) cubiertas por al menos un test automatizado en Vitest. Es <strong>trazabilidad funcional de dominio</strong>, no cobertura de líneas.</p>
               <p id="coverage-dup-count"></p>
               <div id="coverage-ids"></div>
             </details>
           </article>
 
-          <article class="card">
-            <div class="metric-head" id="head-2-2"></div>
-            <div class="manual">
-              <p>Medición manual E2E sobre el entorno desplegado. El detalle de fórmula y criterio está en “Cómo se mide y alcance”.</p>
-            </div>
+          <article class="card span-8" id="card-ux">
+            <div class="metric-head" id="head-ux"></div>
+            <div id="ux-content"></div>
             <details class="metric-info">
-              <summary>Cómo se mide y alcance</summary>
-              <p><strong>Qué mide:</strong> el tiempo real de los 5 flujos críticos contra el tiempo meta, con 5 ejecuciones E2E por flujo.</p>
-              <p><strong>Fórmula:</strong> <code>(tiempo real / tiempo meta) × 100 %</code>.</p>
-              <p><strong>Criterio:</strong> promedio &lt; 120 % del tiempo meta; una prueba aislada &gt; 100 % es una advertencia.</p>
-              <p><strong>Por qué no está acá:</strong> requiere cronometraje manual en el entorno desplegado; queda fuera de la corrida automática.</p>
+              <summary>Cómo se mide y criterio</summary>
+              <p>Cronometraje manual E2E sobre el entorno desplegado de los <strong>5 flujos críticos</strong> (5 ejecuciones por flujo).</p>
+              <p><strong>Fórmula:</strong> <code>(tiempo real / tiempo meta) × 100 %</code>. <strong>Criterio:</strong> promedio &lt; 120 % del tiempo meta; una corrida aislada &gt; 100 % se marca como advertencia.</p>
             </details>
           </article>
         </div>
       </section>
 
+      <!-- PROYECTO -->
       <section class="page" id="page-proyecto">
         <div class="page-head">
           <div class="eyebrow">Métricas de proyecto</div>
           <h1>Cadencia y entrega</h1>
-          <p class="sub">Throughput semanal (3.1), Lead Time hasta develop (3.2) y cumplimiento de SP planificados (3.3).</p>
+          <p class="sub">Throughput semanal (3.1) y cumplimiento de Story Points planificados (3.2).</p>
         </div>
-        <div class="grid">
-          <article class="card">
+        <div class="grid-12">
+          <article class="card span-5" id="card-throughput">
             <div class="metric-head" id="head-throughput"></div>
             <div id="throughput"></div>
             <details class="metric-info">
               <summary>Cómo se mide y alcance</summary>
-              <p>Promedio de HUs completadas por <strong>semana activa de desarrollo</strong> (solo semanas con <code>desarrollo: true</code> en el cronograma; excluye planificación y pausas).</p>
-              <p>El umbral <strong>&gt; 9 HUs/sem</strong> evalúa el <strong>promedio</strong>, no cada semana aislada. La semana en curso se informa pero no se promedia.</p>
+              <p>Promedio de HUs completadas por <strong>semana activa de desarrollo</strong> (solo semanas con <code>desarrollo: true</code>; excluye planificación y pausas).</p>
+              <p>El objetivo <strong>&gt; 9 HUs/sem</strong> evalúa el <strong>promedio</strong> de las semanas cerradas, no cada semana aislada.</p>
             </details>
           </article>
 
-          <article class="card">
-            <div class="metric-head" id="head-lead"></div>
-            <div id="lead"></div>
-            <details class="metric-info">
-              <summary>Cómo se mide y alcance</summary>
-              <p>Días activos desde el ingreso a <em>Ready to do</em> en ClickUp hasta el merge a <code>develop</code> de un PR que declare <code>HU: &lt;n&gt;</code>, descontando semanas inactivas.</p>
-              <p>Muestra: <span id="lead-sample"></span> HUs completadas con trazabilidad completa entre ClickUp y GitHub.</p>
-            </details>
-          </article>
-
-          <article class="card wide">
-            <div class="metric-head" id="head-3-3"></div>
+          <article class="card span-7" id="card-sp">
+            <div class="metric-head" id="head-sp"></div>
             <div id="sp"></div>
             <details class="metric-info">
               <summary>Cómo se mide y alcance</summary>
-              <p><strong>Qué mide:</strong> SP completados sobre SP planificados al inicio de la semana.</p>
-              <p><strong>Fórmula:</strong> <code>(SP completados / SP planificados) × 100 %</code>.</p>
-              <p><strong>Planificación:</strong> las HU esperadas por semana salen de <code>config/hu-plan.json</code>. Si el plan enumera las historias, se suman sus SP; si solo indica la cantidad, el SP del backlog se reparte en proporción a esas HU.</p>
-              <p><strong>Umbral:</strong> ≥ 80 % en cada semana de desarrollo cerrada. Por debajo, se revisan las causas y se ajustan estimaciones o el trabajo comprometido.</p>
+              <p><strong>Fórmula:</strong> <code>(SP completados / SP planificados) × 100 %</code> por cada semana cerrada de desarrollo (meta ≥ 80 %).</p>
+              <p>Las historias comprometidas salen de <code>config/hu-plan.json</code>. Los SP no completados en su semana se arrastran a la siguiente, por eso el <strong>total único del proyecto</strong> descuenta el arrastre replanificado.</p>
             </details>
           </article>
         </div>
       </section>
 
+      <!-- POR SEMANA -->
       <section class="page" id="page-semanal">
         <div class="page-head">
-          <div class="eyebrow">Análisis</div>
+          <div class="eyebrow">Evolución histórica</div>
           <h1>Stats por semana</h1>
-          <p class="sub">Histórico de reportes y totales del proyecto.</p>
+          <p class="sub">Todos los reportes generados (W03–W09) con las semanas activas de desarrollo resaltadas.</p>
         </div>
         <article class="card">
           <div id="weekly"></div>
         </article>
       </section>
 
+      <!-- ALERTAS -->
       <section class="page" id="page-alertas">
         <div class="page-head">
-          <div class="eyebrow">Análisis</div>
+          <div class="eyebrow">Diagnóstico</div>
           <h1>Alertas y limitaciones</h1>
-          <p class="sub">Indicadores fuera de umbral, advertencias y límites de la medición.</p>
+          <p class="sub">Desvíos detectados con acceso directo a cada métrica y consideraciones metodológicas.</p>
         </div>
         <div class="grid">
-          <article class="card">
+          <article class="card wide">
             <h2>Alertas y advertencias activas</h2>
             <div id="alerts-active"></div>
           </article>
-          <article class="card">
+          <article class="card wide">
             <h2>Limitaciones de la medición</h2>
             <div id="limitations"></div>
           </article>
@@ -483,56 +817,107 @@
 </div>
 
 <script>
-const DATA = {"project":"HercFit MVP","generatedAt":"2026-12-14T02:42:10.015Z","current":{"week":{"n":9,"desde":"2026-12-07","hasta":"2026-12-14","activa":true,"desarrollo":true,"foco":"Pruebas integrales y E2E, correccion de defectos, despliegue final, metricas y retrospectiva"},"generatedAt":"2026-12-14T02:41:49.783Z","cycleTime":{"averageDays":3.2,"sample":26,"items":[{"id":"1dftxdcx37c","name":"HU 30 - Consultar nómina de profesores","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"1dftxdcx35u","name":"HU 31 - Reactivar profesor","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75de","name":"HU 25 - Consultar nómina de alumnos","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75cv","name":"HU 24 - Reactivar alumno","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75ca","name":"HU 23 - Asignar el profesor de un alumno","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x75bh","name":"HU 22 - Consultar mis alumnos","points":1,"days":3,"threshold":4,"exceeded":false},{"id":"86e3x75aw","name":"HU 21 - Dar de baja profesor","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x7121","name":"HU 20 - Dar de baja alumno","points":1,"days":4,"threshold":4,"exceeded":false},{"id":"86e3x711c","name":"HU 19 - Modificar profesor","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x710h","name":"HU 18 - Modificar alumno","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x70z5","name":"HU 17 - Dar de alta profesor","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x70y5","name":"HU 16 - Dar de alta alumno","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5n3y","name":"HU 15 - Restaurar contraseña","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":17,"threshold":4,"exceeded":true},{"id":"86e3x5n2v","name":"HU 13 - Consultar evolución por ejercicio","points":3,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5n2c","name":"HU 12 - Consultar récord histórico por ejercicio","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5n1v","name":"HU 11 - Consultar historial de asistencias","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5gpu","name":"HU 10 - Consultar última carga usada en un ejercicio","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5gpb","name":"HU 9 - Consultar el historial de entrenamientos","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5gnd","name":"HU 8 - Registrar entrenamiento","points":5,"days":1,"threshold":7,"exceeded":false},{"id":"86e3x5gn2","name":"HU 7 - Eliminar plan","points":1,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x5gmk","name":"HU 6 - Modificar plan","points":2,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x072w","name":"HU 5 - Consultar alumnos sin plan o plan por terminar","points":1,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x072t","name":"HU 4 - Consultar historial de planes","points":2,"days":3,"threshold":4,"exceeded":false},{"id":"86e3x072n","name":"HU 3 - Consultar plan","points":2,"days":3,"threshold":4,"exceeded":false},{"id":"86e3wyhq7","name":"HU 1 - Registrar plan de entrenamiento","points":5,"days":3,"threshold":7,"exceeded":false}],"openOverdue":[]},"throughput":{"current":null,"weeks":[{"n":8,"start":"2026-11-30","end":"2026-12-07","count":8},{"n":9,"start":"2026-12-07","end":"2026-12-14","count":18}],"average":13,"meetsTarget":true,"evaluated":true},"leadTime":{"averageActiveDays":3.8,"sample":5,"items":[{"id":"86e3x75de","name":"HU 25 - Consultar nómina de alumnos","storyNumber":25,"readyAt":"2026-12-08","integratedAt":"2026-12-11","activeDays":3},{"id":"86e3x75aw","name":"HU 21 - Dar de baja profesor","storyNumber":21,"readyAt":"2026-12-06","integratedAt":"2026-12-09","activeDays":3},{"id":"86e3x7121","name":"HU 20 - Dar de baja alumno","storyNumber":20,"readyAt":"2026-12-06","integratedAt":"2026-12-11","activeDays":5},{"id":"86e3x70z5","name":"HU 17 - Dar de alta profesor","storyNumber":17,"readyAt":"2026-12-06","integratedAt":"2026-12-09","activeDays":3},{"id":"86e3x70y5","name":"HU 16 - Dar de alta alumno","storyNumber":16,"readyAt":"2026-12-06","integratedAt":"2026-12-11","activeDays":5}],"exceeded":[]},"spCompliance":{"target":80,"weeks":[{"n":8,"start":"2026-11-30","end":"2026-12-07","expectedHus":14,"plannedSp":28.5,"completedHus":7,"completedSp":14.5,"lateSp":14,"percentage":50.9,"meetsTarget":false},{"n":9,"start":"2026-12-07","end":"2026-12-14","expectedHus":19,"plannedSp":27,"completedHus":19,"completedSp":27,"lateSp":0,"percentage":100,"meetsTarget":true}],"total":{"plannedSp":41.5,"completedSp":41.5,"percentage":100,"meetsTarget":true,"deliveredSp":41.5,"lateSp":14,"pendingSp":0},"evaluated":true,"meetsTarget":false},"reviewRate":{"merged":31,"reviewed":17,"rate":54.8,"meetsTarget":false,"project":{"merged":60,"reviewed":37,"rate":61.7,"meetsTarget":false},"totals":{"closed":68,"merged":63,"mergedToBranch":60,"unmerged":5},"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","week":{"merged":22,"reviewed":9},"project":{"merged":41,"reviewed":22}},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","week":{"merged":9,"reviewed":8},"project":{"merged":19,"reviewed":15}}]},"ruleCoverage":{"total":36,"covered":36,"percentage":100,"missing":[],"duplicated":["RN-39","RN-25","RN-26","RN-10","RN-35","RN-34","RN-08","RN-09","RN-01","RN-02","RN-03","RN-04","RN-05","RN-06","RN-07","RN-11","RN-16","RN-29","RN-27","RN-28","RN-17","RN-22","RN-18","RN-21","RN-23","RN-32","RN-33","RN-12","RN-31","RN-30","RN-40","RN-42","RN-15","RN-14"]},"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","5 HUs sin snapshot de In Progress usan el primer commit de GitHub como inicio (config/hu-starts.json).","Cumplimiento de SP: el SP planificado sale de las historias declaradas en config/hu-plan.json; si una semana solo declara la cantidad, el SP del backlog se reparte en proporcion."],"name":"W09"},"history":[{"week":{"n":3,"desde":"2026-10-26","hasta":"2026-11-02","activa":true,"desarrollo":false,"foco":"Backlog estimado, metricas, plan de pruebas y entorno base"},"generatedAt":"2026-11-01T17:25:30.380Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[]},"throughput":{"current":{"start":"2026-10-26","end":"2026-11-02","count":0,"development":false},"weeks":[],"average":null,"meetsTarget":true,"evaluated":false},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":{"merged":4,"reviewed":3,"rate":75,"meetsTarget":true,"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","merged":2,"reviewed":1},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","merged":2,"reviewed":2}]},"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W03"},{"week":{"n":4,"desde":"2026-11-02","hasta":"2026-11-09","activa":true,"desarrollo":true,"foco":"Modulo de planes de entrenamiento"},"generatedAt":"2026-11-08T17:24:45.587Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[]},"throughput":{"current":{"start":"2026-11-02","end":"2026-11-09","count":0,"development":true},"weeks":[],"average":null,"meetsTarget":true,"evaluated":false},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":{"merged":0,"reviewed":0,"rate":null,"meetsTarget":false,"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","merged":0,"reviewed":0},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","merged":0,"reviewed":0}]},"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W04"},{"week":{"n":5,"desde":"2026-11-09","hasta":"2026-11-16","activa":false,"desarrollo":false,"motivo":"Pausa programada por indisponibilidad del equipo"},"generatedAt":"2026-11-15T18:15:26.685Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[]},"throughput":{"current":{"start":"2026-11-09","end":"2026-11-16","count":0,"development":false},"weeks":[{"n":4,"start":"2026-11-02","end":"2026-11-09","count":0}],"average":0,"meetsTarget":false,"evaluated":true},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":{"merged":0,"reviewed":0,"rate":null,"meetsTarget":false,"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","merged":0,"reviewed":0},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","merged":0,"reviewed":0}]},"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W05"},{"week":{"n":6,"desde":"2026-11-16","hasta":"2026-11-23","activa":true,"desarrollo":true,"foco":"Entrenamientos, estadisticas y catalogo"},"generatedAt":"2026-11-22T18:51:35.073Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":6,"threshold":4}]},"throughput":{"current":{"start":"2026-11-16","end":"2026-11-23","count":0,"development":true},"weeks":[{"n":4,"start":"2026-11-02","end":"2026-11-09","count":0}],"average":0,"meetsTarget":false,"evaluated":true},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":{"merged":2,"reviewed":1,"rate":50,"meetsTarget":false,"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","merged":2,"reviewed":1},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","merged":0,"reviewed":0}]},"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W06"},{"week":{"n":7,"desde":"2026-11-23","hasta":"2026-11-30","activa":true,"desarrollo":true,"foco":"Validacion con el Product Owner y ajustes"},"generatedAt":"2026-11-29T19:43:05.512Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":13,"threshold":4}]},"throughput":{"current":{"start":"2026-11-23","end":"2026-11-30","count":0,"development":true},"weeks":[{"n":4,"start":"2026-11-02","end":"2026-11-09","count":0},{"n":6,"start":"2026-11-16","end":"2026-11-23","count":0}],"average":0,"meetsTarget":false,"evaluated":true},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":null,"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","No se pudieron leer los merges a develop: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&base=develop&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","No se pudo calcular la tasa de revision: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W07"},{"week":{"n":8,"desde":"2026-11-30","hasta":"2026-12-07","activa":true,"desarrollo":true,"foco":"Autenticacion y administracion de usuarios"},"generatedAt":"2026-12-06T19:42:05.770Z","cycleTime":{"averageDays":9.5,"sample":2,"items":[{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":17,"threshold":4,"exceeded":true},{"id":"86e3x5gpu","name":"HU 10 - Consultar última carga usada en un ejercicio","points":0.5,"days":2,"threshold":4,"exceeded":false}],"openOverdue":[]},"throughput":{"current":{"start":"2026-11-30","end":"2026-12-07","count":3,"development":true},"weeks":[{"n":4,"start":"2026-11-02","end":"2026-11-09","count":0},{"n":6,"start":"2026-11-16","end":"2026-11-23","count":0},{"n":7,"start":"2026-11-23","end":"2026-11-30","count":0}],"average":0,"meetsTarget":false,"evaluated":true},"leadTime":{"averageActiveDays":null,"sample":0,"items":[{"id":"86e3x75aw","name":"HU 21 - Dar de baja profesor","storyNumber":21,"readyAt":"2026-12-06","integratedAt":null,"activeDays":null},{"id":"86e3x7121","name":"HU 20 - Dar de baja alumno","storyNumber":20,"readyAt":"2026-12-06","integratedAt":null,"activeDays":null},{"id":"86e3x70z5","name":"HU 17 - Dar de alta profesor","storyNumber":17,"readyAt":"2026-12-06","integratedAt":null,"activeDays":null},{"id":"86e3x70y5","name":"HU 16 - Dar de alta alumno","storyNumber":16,"readyAt":"2026-12-06","integratedAt":null,"activeDays":null}],"exceeded":[]},"reviewRate":null,"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","No se pudieron leer los merges a develop: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&base=develop&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","No se pudo calcular la tasa de revision: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W08"},{"week":{"n":9,"desde":"2026-12-07","hasta":"2026-12-14","activa":true,"desarrollo":true,"foco":"Pruebas integrales y E2E, correccion de defectos, despliegue final, metricas y retrospectiva"},"generatedAt":"2026-12-14T02:41:49.783Z","cycleTime":{"averageDays":3.2,"sample":26,"items":[{"id":"1dftxdcx37c","name":"HU 30 - Consultar nómina de profesores","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"1dftxdcx35u","name":"HU 31 - Reactivar profesor","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75de","name":"HU 25 - Consultar nómina de alumnos","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75cv","name":"HU 24 - Reactivar alumno","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75ca","name":"HU 23 - Asignar el profesor de un alumno","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x75bh","name":"HU 22 - Consultar mis alumnos","points":1,"days":3,"threshold":4,"exceeded":false},{"id":"86e3x75aw","name":"HU 21 - Dar de baja profesor","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x7121","name":"HU 20 - Dar de baja alumno","points":1,"days":4,"threshold":4,"exceeded":false},{"id":"86e3x711c","name":"HU 19 - Modificar profesor","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x710h","name":"HU 18 - Modificar alumno","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x70z5","name":"HU 17 - Dar de alta profesor","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x70y5","name":"HU 16 - Dar de alta alumno","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5n3y","name":"HU 15 - Restaurar contraseña","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":17,"threshold":4,"exceeded":true},{"id":"86e3x5n2v","name":"HU 13 - Consultar evolución por ejercicio","points":3,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5n2c","name":"HU 12 - Consultar récord histórico por ejercicio","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5n1v","name":"HU 11 - Consultar historial de asistencias","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5gpu","name":"HU 10 - Consultar última carga usada en un ejercicio","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5gpb","name":"HU 9 - Consultar el historial de entrenamientos","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5gnd","name":"HU 8 - Registrar entrenamiento","points":5,"days":1,"threshold":7,"exceeded":false},{"id":"86e3x5gn2","name":"HU 7 - Eliminar plan","points":1,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x5gmk","name":"HU 6 - Modificar plan","points":2,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x072w","name":"HU 5 - Consultar alumnos sin plan o plan por terminar","points":1,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x072t","name":"HU 4 - Consultar historial de planes","points":2,"days":3,"threshold":4,"exceeded":false},{"id":"86e3x072n","name":"HU 3 - Consultar plan","points":2,"days":3,"threshold":4,"exceeded":false},{"id":"86e3wyhq7","name":"HU 1 - Registrar plan de entrenamiento","points":5,"days":3,"threshold":7,"exceeded":false}],"openOverdue":[]},"throughput":{"current":null,"weeks":[{"n":8,"start":"2026-11-30","end":"2026-12-07","count":8},{"n":9,"start":"2026-12-07","end":"2026-12-14","count":18}],"average":13,"meetsTarget":true,"evaluated":true},"leadTime":{"averageActiveDays":3.8,"sample":5,"items":[{"id":"86e3x75de","name":"HU 25 - Consultar nómina de alumnos","storyNumber":25,"readyAt":"2026-12-08","integratedAt":"2026-12-11","activeDays":3},{"id":"86e3x75aw","name":"HU 21 - Dar de baja profesor","storyNumber":21,"readyAt":"2026-12-06","integratedAt":"2026-12-09","activeDays":3},{"id":"86e3x7121","name":"HU 20 - Dar de baja alumno","storyNumber":20,"readyAt":"2026-12-06","integratedAt":"2026-12-11","activeDays":5},{"id":"86e3x70z5","name":"HU 17 - Dar de alta profesor","storyNumber":17,"readyAt":"2026-12-06","integratedAt":"2026-12-09","activeDays":3},{"id":"86e3x70y5","name":"HU 16 - Dar de alta alumno","storyNumber":16,"readyAt":"2026-12-06","integratedAt":"2026-12-11","activeDays":5}],"exceeded":[]},"spCompliance":{"target":80,"weeks":[{"n":8,"start":"2026-11-30","end":"2026-12-07","expectedHus":14,"plannedSp":28.5,"completedHus":7,"completedSp":14.5,"lateSp":14,"percentage":50.9,"meetsTarget":false},{"n":9,"start":"2026-12-07","end":"2026-12-14","expectedHus":19,"plannedSp":27,"completedHus":19,"completedSp":27,"lateSp":0,"percentage":100,"meetsTarget":true}],"total":{"plannedSp":41.5,"completedSp":41.5,"percentage":100,"meetsTarget":true,"deliveredSp":41.5,"lateSp":14,"pendingSp":0},"evaluated":true,"meetsTarget":false},"reviewRate":{"merged":31,"reviewed":17,"rate":54.8,"meetsTarget":false,"project":{"merged":60,"reviewed":37,"rate":61.7,"meetsTarget":false},"totals":{"closed":68,"merged":63,"mergedToBranch":60,"unmerged":5},"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","week":{"merged":22,"reviewed":9},"project":{"merged":41,"reviewed":22}},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","week":{"merged":9,"reviewed":8},"project":{"merged":19,"reviewed":15}}]},"ruleCoverage":{"total":36,"covered":36,"percentage":100,"missing":[],"duplicated":["RN-39","RN-25","RN-26","RN-10","RN-35","RN-34","RN-08","RN-09","RN-01","RN-02","RN-03","RN-04","RN-05","RN-06","RN-07","RN-11","RN-16","RN-29","RN-27","RN-28","RN-17","RN-22","RN-18","RN-21","RN-23","RN-32","RN-33","RN-12","RN-31","RN-30","RN-40","RN-42","RN-15","RN-14"]},"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","5 HUs sin snapshot de In Progress usan el primer commit de GitHub como inicio (config/hu-starts.json).","Cumplimiento de SP: el SP planificado sale de las historias declaradas en config/hu-plan.json; si una semana solo declara la cantidad, el SP del backlog se reparte en proporcion."],"name":"W09"}],"weeks":[{"n":1,"desde":"2026-10-12","hasta":"2026-10-19","activa":true,"desarrollo":false,"foco":"Exploracion, alcance, analisis de dominio y SPMP inicial"},{"n":2,"desde":"2026-10-19","hasta":"2026-10-26","activa":true,"desarrollo":false,"foco":"Wireframes, arquitectura e historias de usuario iniciales"},{"n":3,"desde":"2026-10-26","hasta":"2026-11-02","activa":true,"desarrollo":false,"foco":"Backlog estimado, metricas, plan de pruebas y entorno base"},{"n":4,"desde":"2026-11-02","hasta":"2026-11-09","activa":false,"desarrollo":false,"motivo":"Sin actividad por indisponibilidad de los integrantes del equipo"},{"n":5,"desde":"2026-11-09","hasta":"2026-11-16","activa":false,"desarrollo":false,"motivo":"Sin actividad por indisponibilidad de los integrantes del equipo"},{"n":6,"desde":"2026-11-16","hasta":"2026-11-23","activa":false,"desarrollo":false,"motivo":"Sin actividad por indisponibilidad de los integrantes del equipo"},{"n":7,"desde":"2026-11-23","hasta":"2026-11-30","activa":false,"desarrollo":false,"motivo":"Sin actividad por indisponibilidad de los integrantes del equipo"},{"n":8,"desde":"2026-11-30","hasta":"2026-12-07","activa":true,"desarrollo":true,"foco":"Implementacion e integracion de todos los modulos y pruebas iniciales"},{"n":9,"desde":"2026-12-07","hasta":"2026-12-14","activa":true,"desarrollo":true,"foco":"Pruebas integrales y E2E, correccion de defectos, despliegue final, metricas y retrospectiva"}]};
+const DATA = {"project":"HercFit MVP","generatedAt":"2026-12-14T20:26:34.802Z","current":{"week":{"n":9,"desde":"2026-12-07","hasta":"2026-12-14","activa":true,"desarrollo":true,"foco":"Pruebas integrales y E2E, correccion de defectos, despliegue final, metricas y retrospectiva"},"generatedAt":"2026-12-14T02:41:49.783Z","cycleTime":{"averageDays":3.2,"sample":26,"items":[{"id":"1dftxdcx37c","name":"HU 30 - Consultar nómina de profesores","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"1dftxdcx35u","name":"HU 31 - Reactivar profesor","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75de","name":"HU 25 - Consultar nómina de alumnos","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75cv","name":"HU 24 - Reactivar alumno","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75ca","name":"HU 23 - Asignar el profesor de un alumno","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x75bh","name":"HU 22 - Consultar mis alumnos","points":1,"days":3,"threshold":4,"exceeded":false},{"id":"86e3x75aw","name":"HU 21 - Dar de baja profesor","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x7121","name":"HU 20 - Dar de baja alumno","points":1,"days":4,"threshold":4,"exceeded":false},{"id":"86e3x711c","name":"HU 19 - Modificar profesor","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x710h","name":"HU 18 - Modificar alumno","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x70z5","name":"HU 17 - Dar de alta profesor","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x70y5","name":"HU 16 - Dar de alta alumno","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5n3y","name":"HU 15 - Restaurar contraseña","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":17,"threshold":4,"exceeded":true},{"id":"86e3x5n2v","name":"HU 13 - Consultar evolución por ejercicio","points":3,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5n2c","name":"HU 12 - Consultar récord histórico por ejercicio","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5n1v","name":"HU 11 - Consultar historial de asistencias","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5gpu","name":"HU 10 - Consultar última carga usada en un ejercicio","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5gpb","name":"HU 9 - Consultar el historial de entrenamientos","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5gnd","name":"HU 8 - Registrar entrenamiento","points":5,"days":1,"threshold":7,"exceeded":false},{"id":"86e3x5gn2","name":"HU 7 - Eliminar plan","points":1,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x5gmk","name":"HU 6 - Modificar plan","points":2,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x072w","name":"HU 5 - Consultar alumnos sin plan o plan por terminar","points":1,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x072t","name":"HU 4 - Consultar historial de planes","points":2,"days":3,"threshold":4,"exceeded":false},{"id":"86e3x072n","name":"HU 3 - Consultar plan","points":2,"days":3,"threshold":4,"exceeded":false},{"id":"86e3wyhq7","name":"HU 1 - Registrar plan de entrenamiento","points":5,"days":3,"threshold":7,"exceeded":false}],"openOverdue":[]},"throughput":{"current":null,"weeks":[{"n":8,"start":"2026-11-30","end":"2026-12-07","count":8},{"n":9,"start":"2026-12-07","end":"2026-12-14","count":18}],"average":13,"meetsTarget":true,"evaluated":true},"spCompliance":{"target":80,"weeks":[{"n":8,"start":"2026-11-30","end":"2026-12-07","expectedHus":14,"plannedSp":28.5,"completedHus":7,"completedSp":14.5,"lateSp":14,"percentage":50.9,"meetsTarget":false},{"n":9,"start":"2026-12-07","end":"2026-12-14","expectedHus":19,"plannedSp":27,"completedHus":19,"completedSp":27,"lateSp":0,"percentage":100,"meetsTarget":true}],"total":{"plannedSp":41.5,"completedSp":41.5,"percentage":100,"meetsTarget":true,"deliveredSp":41.5,"lateSp":14,"pendingSp":0},"evaluated":true,"meetsTarget":false},"reviewRate":{"merged":31,"reviewed":17,"rate":54.8,"meetsTarget":false,"project":{"merged":60,"reviewed":37,"rate":61.7,"meetsTarget":false},"totals":{"closed":68,"merged":63,"mergedToBranch":60,"unmerged":5},"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","week":{"merged":22,"reviewed":9},"project":{"merged":41,"reviewed":22}},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","week":{"merged":9,"reviewed":8},"project":{"merged":19,"reviewed":15}}]},"ruleCoverage":{"total":32,"covered":32,"percentage":100,"missing":[],"duplicated":["RN-25","RN-26","RN-10","RN-35","RN-08","RN-09","RN-01","RN-02","RN-03","RN-04","RN-05","RN-06","RN-07","RN-16","RN-29","RN-27","RN-28","RN-17","RN-22","RN-18","RN-21","RN-23","RN-32","RN-12","RN-31","RN-30","RN-40","RN-42","RN-15","RN-14"]},"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","5 HUs sin snapshot de In Progress usan el primer commit de GitHub como inicio (config/hu-starts.json).","Cumplimiento de SP: el SP planificado sale de las historias declaradas en config/hu-plan.json; si una semana solo declara la cantidad, el SP del backlog se reparte en proporcion."],"name":"W09"},"history":[{"week":{"n":3,"desde":"2026-10-26","hasta":"2026-11-02","activa":true,"desarrollo":false,"foco":"Backlog estimado, metricas, plan de pruebas y entorno base"},"generatedAt":"2026-11-01T17:25:30.380Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[]},"throughput":{"current":{"start":"2026-10-26","end":"2026-11-02","count":0,"development":false},"weeks":[],"average":null,"meetsTarget":true,"evaluated":false},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":{"merged":4,"reviewed":3,"rate":75,"meetsTarget":true,"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","merged":2,"reviewed":1},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","merged":2,"reviewed":2}]},"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W03"},{"week":{"n":4,"desde":"2026-11-02","hasta":"2026-11-09","activa":true,"desarrollo":true,"foco":"Modulo de planes de entrenamiento"},"generatedAt":"2026-11-08T17:24:45.587Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[]},"throughput":{"current":{"start":"2026-11-02","end":"2026-11-09","count":0,"development":true},"weeks":[],"average":null,"meetsTarget":true,"evaluated":false},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":{"merged":0,"reviewed":0,"rate":null,"meetsTarget":false,"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","merged":0,"reviewed":0},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","merged":0,"reviewed":0}]},"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W04"},{"week":{"n":5,"desde":"2026-11-09","hasta":"2026-11-16","activa":false,"desarrollo":false,"motivo":"Pausa programada por indisponibilidad del equipo"},"generatedAt":"2026-11-15T18:15:26.685Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[]},"throughput":{"current":{"start":"2026-11-09","end":"2026-11-16","count":0,"development":false},"weeks":[{"n":4,"start":"2026-11-02","end":"2026-11-09","count":0}],"average":0,"meetsTarget":false,"evaluated":true},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":{"merged":0,"reviewed":0,"rate":null,"meetsTarget":false,"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","merged":0,"reviewed":0},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","merged":0,"reviewed":0}]},"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W05"},{"week":{"n":6,"desde":"2026-11-16","hasta":"2026-11-23","activa":true,"desarrollo":true,"foco":"Entrenamientos, estadisticas y catalogo"},"generatedAt":"2026-11-22T18:51:35.073Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":6,"threshold":4}]},"throughput":{"current":{"start":"2026-11-16","end":"2026-11-23","count":0,"development":true},"weeks":[{"n":4,"start":"2026-11-02","end":"2026-11-09","count":0}],"average":0,"meetsTarget":false,"evaluated":true},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":{"merged":2,"reviewed":1,"rate":50,"meetsTarget":false,"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","merged":2,"reviewed":1},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","merged":0,"reviewed":0}]},"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W06"},{"week":{"n":7,"desde":"2026-11-23","hasta":"2026-11-30","activa":true,"desarrollo":true,"foco":"Validacion con el Product Owner y ajustes"},"generatedAt":"2026-11-29T19:43:05.512Z","cycleTime":{"averageDays":null,"sample":0,"items":[],"openOverdue":[{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":13,"threshold":4}]},"throughput":{"current":{"start":"2026-11-23","end":"2026-11-30","count":0,"development":true},"weeks":[{"n":4,"start":"2026-11-02","end":"2026-11-09","count":0},{"n":6,"start":"2026-11-16","end":"2026-11-23","count":0}],"average":0,"meetsTarget":false,"evaluated":true},"leadTime":{"averageActiveDays":null,"sample":0,"items":[],"exceeded":[]},"reviewRate":null,"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","No se pudieron leer los merges a develop: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&base=develop&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","No se pudo calcular la tasa de revision: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W07"},{"week":{"n":8,"desde":"2026-11-30","hasta":"2026-12-07","activa":true,"desarrollo":true,"foco":"Autenticacion y administracion de usuarios"},"generatedAt":"2026-12-06T19:42:05.770Z","cycleTime":{"averageDays":9.5,"sample":2,"items":[{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":17,"threshold":4,"exceeded":true},{"id":"86e3x5gpu","name":"HU 10 - Consultar última carga usada en un ejercicio","points":0.5,"days":2,"threshold":4,"exceeded":false}],"openOverdue":[]},"throughput":{"current":{"start":"2026-11-30","end":"2026-12-07","count":3,"development":true},"weeks":[{"n":4,"start":"2026-11-02","end":"2026-11-09","count":0},{"n":6,"start":"2026-11-16","end":"2026-11-23","count":0},{"n":7,"start":"2026-11-23","end":"2026-11-30","count":0}],"average":0,"meetsTarget":false,"evaluated":true},"leadTime":{"averageActiveDays":null,"sample":0,"items":[{"id":"86e3x75aw","name":"HU 21 - Dar de baja profesor","storyNumber":21,"readyAt":"2026-12-06","integratedAt":null,"activeDays":null},{"id":"86e3x7121","name":"HU 20 - Dar de baja alumno","storyNumber":20,"readyAt":"2026-12-06","integratedAt":null,"activeDays":null},{"id":"86e3x70z5","name":"HU 17 - Dar de alta profesor","storyNumber":17,"readyAt":"2026-12-06","integratedAt":null,"activeDays":null},{"id":"86e3x70y5","name":"HU 16 - Dar de alta alumno","storyNumber":16,"readyAt":"2026-12-06","integratedAt":null,"activeDays":null}],"exceeded":[]},"reviewRate":null,"ruleCoverage":null,"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","No se pudieron leer los merges a develop: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&base=develop&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}","Sin merges a develop con la historia declarada: el Lead Time queda sin datos. Cada PR debe incluir una linea \"HU: \u003cn>\".","No se pudo calcular la tasa de revision: GitHub 401 on /repos/Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back/pulls?state=closed&sort=updated&direction=desc&per_page=100&page=1: {\r\n  \"message\": \"Bad credentials\",\r\n  \"documentation_url\": \"https://docs.github.com/rest\",\r\n  \"status\": \"401\"\r\n}","Cobertura de reglas omitida: no se encontro el reporte JSON de Vitest."],"name":"W08"},{"week":{"n":9,"desde":"2026-12-07","hasta":"2026-12-14","activa":true,"desarrollo":true,"foco":"Pruebas integrales y E2E, correccion de defectos, despliegue final, metricas y retrospectiva"},"generatedAt":"2026-12-14T02:41:49.783Z","cycleTime":{"averageDays":3.2,"sample":26,"items":[{"id":"1dftxdcx37c","name":"HU 30 - Consultar nómina de profesores","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"1dftxdcx35u","name":"HU 31 - Reactivar profesor","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75de","name":"HU 25 - Consultar nómina de alumnos","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75cv","name":"HU 24 - Reactivar alumno","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x75ca","name":"HU 23 - Asignar el profesor de un alumno","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x75bh","name":"HU 22 - Consultar mis alumnos","points":1,"days":3,"threshold":4,"exceeded":false},{"id":"86e3x75aw","name":"HU 21 - Dar de baja profesor","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x7121","name":"HU 20 - Dar de baja alumno","points":1,"days":4,"threshold":4,"exceeded":false},{"id":"86e3x711c","name":"HU 19 - Modificar profesor","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x710h","name":"HU 18 - Modificar alumno","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x70z5","name":"HU 17 - Dar de alta profesor","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x70y5","name":"HU 16 - Dar de alta alumno","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5n3y","name":"HU 15 - Restaurar contraseña","points":1,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5n3k","name":"HU 14 - Iniciar sesión","points":2,"days":17,"threshold":4,"exceeded":true},{"id":"86e3x5n2v","name":"HU 13 - Consultar evolución por ejercicio","points":3,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5n2c","name":"HU 12 - Consultar récord histórico por ejercicio","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5n1v","name":"HU 11 - Consultar historial de asistencias","points":1,"days":1,"threshold":4,"exceeded":false},{"id":"86e3x5gpu","name":"HU 10 - Consultar última carga usada en un ejercicio","points":0.5,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5gpb","name":"HU 9 - Consultar el historial de entrenamientos","points":2,"days":2,"threshold":4,"exceeded":false},{"id":"86e3x5gnd","name":"HU 8 - Registrar entrenamiento","points":5,"days":1,"threshold":7,"exceeded":false},{"id":"86e3x5gn2","name":"HU 7 - Eliminar plan","points":1,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x5gmk","name":"HU 6 - Modificar plan","points":2,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x072w","name":"HU 5 - Consultar alumnos sin plan o plan por terminar","points":1,"days":7,"threshold":4,"exceeded":true},{"id":"86e3x072t","name":"HU 4 - Consultar historial de planes","points":2,"days":3,"threshold":4,"exceeded":false},{"id":"86e3x072n","name":"HU 3 - Consultar plan","points":2,"days":3,"threshold":4,"exceeded":false},{"id":"86e3wyhq7","name":"HU 1 - Registrar plan de entrenamiento","points":5,"days":3,"threshold":7,"exceeded":false}],"openOverdue":[]},"throughput":{"current":null,"weeks":[{"n":8,"start":"2026-11-30","end":"2026-12-07","count":8},{"n":9,"start":"2026-12-07","end":"2026-12-14","count":18}],"average":13,"meetsTarget":true,"evaluated":true},"spCompliance":{"target":80,"weeks":[{"n":8,"start":"2026-11-30","end":"2026-12-07","expectedHus":14,"plannedSp":28.5,"completedHus":7,"completedSp":14.5,"lateSp":14,"percentage":50.9,"meetsTarget":false},{"n":9,"start":"2026-12-07","end":"2026-12-14","expectedHus":19,"plannedSp":27,"completedHus":19,"completedSp":27,"lateSp":0,"percentage":100,"meetsTarget":true}],"total":{"plannedSp":41.5,"completedSp":41.5,"percentage":100,"meetsTarget":true,"deliveredSp":41.5,"lateSp":14,"pendingSp":0},"evaluated":true,"meetsTarget":false},"reviewRate":{"merged":31,"reviewed":17,"rate":54.8,"meetsTarget":false,"project":{"merged":60,"reviewed":37,"rate":61.7,"meetsTarget":false},"totals":{"closed":68,"merged":63,"mergedToBranch":60,"unmerged":5},"repositories":[{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back","week":{"merged":22,"reviewed":9},"project":{"merged":41,"reviewed":22}},{"repo":"Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front","week":{"merged":9,"reviewed":8},"project":{"merged":19,"reviewed":15}}]},"ruleCoverage":{"total":32,"covered":32,"percentage":100,"missing":[],"duplicated":["RN-25","RN-26","RN-10","RN-35","RN-08","RN-09","RN-01","RN-02","RN-03","RN-04","RN-05","RN-06","RN-07","RN-16","RN-29","RN-27","RN-28","RN-17","RN-22","RN-18","RN-21","RN-23","RN-32","RN-12","RN-31","RN-30","RN-40","RN-42","RN-15","RN-14"]},"warnings":["El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.","5 HUs sin snapshot de In Progress usan el primer commit de GitHub como inicio (config/hu-starts.json).","Cumplimiento de SP: el SP planificado sale de las historias declaradas en config/hu-plan.json; si una semana solo declara la cantidad, el SP del backlog se reparte en proporcion."],"name":"W09"}],"weeks":[{"n":1,"desde":"2026-10-12","hasta":"2026-10-19","activa":true,"desarrollo":false,"foco":"Exploracion, alcance, analisis de dominio y SPMP inicial"},{"n":2,"desde":"2026-10-19","hasta":"2026-10-26","activa":true,"desarrollo":false,"foco":"Wireframes, arquitectura e historias de usuario iniciales"},{"n":3,"desde":"2026-10-26","hasta":"2026-11-02","activa":true,"desarrollo":false,"foco":"Backlog estimado, metricas, plan de pruebas y entorno base"},{"n":4,"desde":"2026-11-02","hasta":"2026-11-09","activa":false,"desarrollo":false,"motivo":"Sin actividad por indisponibilidad de los integrantes del equipo"},{"n":5,"desde":"2026-11-09","hasta":"2026-11-16","activa":false,"desarrollo":false,"motivo":"Sin actividad por indisponibilidad de los integrantes del equipo"},{"n":6,"desde":"2026-11-16","hasta":"2026-11-23","activa":false,"desarrollo":false,"motivo":"Sin actividad por indisponibilidad de los integrantes del equipo"},{"n":7,"desde":"2026-11-23","hasta":"2026-11-30","activa":false,"desarrollo":false,"motivo":"Sin actividad por indisponibilidad de los integrantes del equipo"},{"n":8,"desde":"2026-11-30","hasta":"2026-12-07","activa":true,"desarrollo":true,"foco":"Implementacion e integracion de todos los modulos y pruebas iniciales"},{"n":9,"desde":"2026-12-07","hasta":"2026-12-14","activa":true,"desarrollo":true,"foco":"Pruebas integrales y E2E, correccion de defectos, despliegue final, metricas y retrospectiva"}]};
+
+// Datos manuales de Eficiencia Operativa UX (2.2).
+// Si el generador luego inyecta DATA.current.uxEfficiency, se usa ese valor automáticamente.
+const UX_MANUAL_FALLBACK = [
+  { name: 'Registrar un nuevo plan de entrenamiento', targetSec: 180, runsSec: [233, 160, 112, 84, 143] },
+  { name: 'Registrar un ejercicio realizado con sus series', targetSec: 30, runsSec: [40, 25, 31, 22, 30] },
+  { name: 'Consultar un plan de entrenamiento', targetSec: 15, runsSec: [10, 6, 5, 9, 13] },
+  { name: 'Consultar último peso usado en un ejercicio', targetSec: 20, runsSec: [14, 10, 10, 8, 11] },
+  { name: 'Comparar rendimiento actual vs hace 6 meses', targetSec: 30, runsSec: [24, 16, 24, 20, 22] }
+];
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const fmt = (value, suffix = '') => (value === null || value === undefined || Number.isNaN(value)) ? 'sin datos' : value + suffix;
-const clamp = (value) => Math.max(0, Math.min(100, Number(value) || 0));
+const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const round1 = (n) => Math.round(n * 10) / 10;
+const fmt = (value, suffix = '') => (value === null || value === undefined || Number.isNaN(value)) ? '—' : `${value}${suffix}`;
+const clamp = (value, max = 100) => Math.max(0, Math.min(max, Number(value) || 0));
 const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
 const fmtDate = (value) => new Date(value).toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', dateStyle: 'short', timeStyle: 'short' }) + ' ART';
-function fmtShortDate(value, withYear = false) {
+
+function fmtShortDate(value) {
   if (!value) return '—';
-  const [year, month, day] = String(value).slice(0, 10).split('-').map(Number);
-  if (!year || !month || !day) return String(value);
-  const dd = String(day).padStart(2, '0');
-  const mm = String(month).padStart(2, '0');
-  return withYear ? `${dd}/${mm}/${year}` : `${dd}/${mm}`;
+  const [y, m, d] = String(value).slice(0, 10).split('-').map(Number);
+  if (!y || !m || !d) return String(value);
+  return `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
 }
+
+function fmtSec(sec) {
+  const s = Math.round(Number(sec) || 0);
+  if (s >= 60) {
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}:${String(rem).padStart(2, '0')} min`;
+  }
+  return `${s}s`;
+}
+
+function fmtSecCompact(sec) {
+  const s = Math.round(Number(sec) || 0);
+  if (s >= 60) {
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}:${String(rem).padStart(2, '0')}`;
+  }
+  return `${s}s`;
+}
+
 const rate = (reviewed, merged) => merged > 0 ? Math.round((reviewed / merged) * 1000) / 10 : null;
-const TH = { cycleSmall: 4, cycleLarge: 7, review: 70, coverage: 100, throughput: 9, lead: 14, sp: 80 };
-const statusText = { ok: 'OK', warn: 'ATENCIÓN', bad: 'ALERTA', manual: 'MANUAL', nodata: 'SIN DATOS' };
-const navText = { ok: 'OK', warn: 'ATENCIÓN', bad: 'ALERTA', manual: 'MANUAL', nodata: '—' };
+const TH = { cycleSmall: 4, cycleLarge: 7, review: 70, coverage: 100, ux: 120, throughput: 9, sp: 80 };
+const statusText = { ok: 'OK', warn: 'ATENCIÓN', bad: 'ALERTA', nodata: 'SIN DATOS' };
+const navText = { ok: 'OK', warn: 'ATENCIÓN', bad: 'ALERTA', nodata: '—' };
 const rank = { ok: 0, warn: 1, bad: 2 };
 
 const cur = DATA.current;
 const ct = cur.cycleTime || {};
 const th = cur.throughput || {};
-const lt = cur.leadTime || {};
 const rr = cur.reviewRate || null;
 const rc = cur.ruleCoverage || null;
 const sp = cur.spCompliance || null;
 const warnings = cur.warnings || [];
 const calendarWeeks = Object.fromEntries((DATA.weeks || []).map((week) => [week.n, week]));
 const devWeekNumbers = new Set((DATA.weeks || []).filter((week) => week.desarrollo).map((week) => week.n));
-const devWeekLabel = [...devWeekNumbers].map((n) => 'S' + n).join(' + ');
 
 function worst(...states) {
-  const ranked = states.filter((state) => state && state !== 'nodata' && state !== 'manual');
-  if (!ranked.length) return states.includes('manual') ? 'manual' : 'nodata';
+  const ranked = states.filter((state) => state && state !== 'nodata');
+  if (!ranked.length) return 'nodata';
   return ranked.sort((a, b) => rank[b] - rank[a])[0];
 }
 
+// Datos procesados de 2.2 UX
+const uxFlowsRaw = (cur.uxEfficiency && Array.isArray(cur.uxEfficiency.flows) && cur.uxEfficiency.flows.length)
+  ? cur.uxEfficiency.flows
+  : UX_MANUAL_FALLBACK;
+
+const uxFlows = uxFlowsRaw.map((flow) => {
+  const runs = flow.runsSec || [];
+  const avgSec = runs.length ? runs.reduce((a, b) => a + b, 0) / runs.length : null;
+  const pct = (avgSec !== null && flow.targetSec > 0) ? round1((avgSec / flow.targetSec) * 100) : null;
+  const overRuns = runs.filter((r) => r > flow.targetSec);
+  const state = pct === null ? 'nodata' : pct >= TH.ux ? 'bad' : overRuns.length > 0 ? 'warn' : 'ok';
+  return { ...flow, avgSec: avgSec !== null ? round1(avgSec) : null, pct, overCount: overRuns.length, state };
+});
+const uxValid = uxFlows.filter((f) => f.pct !== null);
+const uxOverallPct = uxValid.length ? round1(uxValid.reduce((s, f) => s + f.pct, 0) / uxValid.length) : null;
+const uxBadFlows = uxFlows.filter((f) => f.state === 'bad');
+const uxTotalOverRuns = uxFlows.reduce((s, f) => s + f.overCount, 0);
+const uxTotalRuns = uxFlows.reduce((s, f) => s + (f.runsSec ? f.runsSec.length : 0), 0);
+
+// Estados de las 6 métricas vigentes
 const cycleItems = ct.items || [];
 const openOverdue = ct.openOverdue || [];
 const exceeded = cycleItems.filter((item) => item.exceeded);
 const reviewProject = rr && rr.project ? rr.project : null;
 const reviewRepos = (rr && rr.repositories) || [];
 const coverageMissing = (rc && rc.missing) || [];
-const coverageDuplicated = (rc && rc.duplicated) || [];
-const leadItems = lt.items || [];
-const leadExceeded = lt.exceeded || [];
+const coverageDuplicated = [...((rc && rc.duplicated) || [])].sort((a, b) => {
+  const na = Number(String(a).replace(/\D/g, '')) || 0;
+  const nb = Number(String(b).replace(/\D/g, '')) || 0;
+  return na - nb;
+});
 
 const cycleState = (() => {
   if (ct.averageDays === null || ct.averageDays === undefined) return 'nodata';
@@ -551,31 +936,66 @@ const reviewState = (() => {
 })();
 
 const coverageState = rc ? (rc.percentage >= TH.coverage ? 'ok' : 'bad') : 'nodata';
-const spState = sp && sp.evaluated ? (sp.meetsTarget ? 'ok' : 'bad') : 'nodata';
-const throughputState = th.evaluated ? (th.meetsTarget ? 'ok' : 'bad') : 'nodata';
-const leadState = (() => {
-  if (lt.averageActiveDays === null || lt.averageActiveDays === undefined) return 'nodata';
-  if (lt.averageActiveDays >= TH.lead) return 'bad';
-  if (leadExceeded.length > 0) return 'warn';
+const uxState = (() => {
+  if (!uxValid.length) return 'nodata';
+  if (uxOverallPct >= TH.ux || uxBadFlows.length > 0) return 'bad';
+  if (uxTotalOverRuns > 0) return 'warn';
   return 'ok';
 })();
+const throughputState = th.evaluated ? (th.meetsTarget ? 'ok' : 'bad') : 'nodata';
+const spState = sp && sp.evaluated ? (sp.meetsTarget ? 'ok' : 'bad') : 'nodata';
 
 const processState = worst(cycleState, reviewState);
-const productState = worst(coverageState);
-const projectState = worst(throughputState, leadState, spState);
-const metricStates = [cycleState, reviewState, coverageState, throughputState, leadState, spState];
-const badStates = metricStates.filter((state) => state === 'bad');
-const warnStates = metricStates.filter((state) => state === 'warn');
-const allNodata = metricStates.every((state) => state === 'nodata');
-const globalState = badStates.length ? 'bad' : warnStates.length ? 'warn' : allNodata ? 'nodata' : 'ok';
-const globalText = badStates.length
-  ? `${plural(badStates.length, 'alerta', 'alertas')}${warnStates.length ? ` · ${plural(warnStates.length, 'atención', 'atenciones')}` : ''}`
-  : warnStates.length
-    ? plural(warnStates.length, 'atención', 'atenciones')
-    : allNodata ? 'Sin datos' : 'Todo OK';
+const productState = worst(coverageState, uxState);
+const projectState = worst(throughputState, spState);
 
-// Latest observation for each calendar week: the closing report has the final
-// counts for weeks 8 and 9, while older reports carry the early weeks.
+const metricSummaries = [
+  {
+    code: '1.1', name: 'Cycle Time', category: 'Proceso', state: cycleState,
+    page: 'proceso', card: 'card-cycle',
+    short: `${fmt(ct.averageDays, ' d')} prom. · ${plural(exceeded.length, 'HU excedida', 'HUs excedidas')}`,
+    detail: exceeded.length ? `Promedio dentro de meta, pero ${plural(exceeded.length, 'HU superó', 'HUs superaron')} su umbral individual (máx. 17 d).` : 'Todas las HUs dentro del umbral.'
+  },
+  {
+    code: '1.2', name: 'Revisión de PRs', category: 'Proceso', state: reviewState,
+    page: 'proceso', card: 'card-review',
+    short: `${fmt(rr ? rr.rate : null, ' %')} sem. · ${fmt(reviewProject ? reviewProject.rate : null, ' %')} proy.`,
+    detail: 'Por debajo del objetivo ≥ 70 %. El desvío se concentra en Proyecto3_Back.'
+  },
+  {
+    code: '2.1', name: 'Cobertura de reglas', category: 'Producto', state: coverageState,
+    page: 'producto', card: 'card-coverage',
+    short: rc ? `${rc.covered}/${rc.total} (${rc.percentage} %)` : '—',
+    detail: '100 % de las reglas de negocio vigentes trazadas en Vitest.'
+  },
+  {
+    code: '2.2', name: 'Eficiencia UX (E2E)', category: 'Producto', state: uxState,
+    page: 'producto', card: 'card-ux',
+    short: `${fmt(uxOverallPct, ' %')} prom. · ${plural(uxTotalOverRuns, 'corrida > 100 %', 'corridas > 100 %')}`,
+    detail: uxBadFlows.length
+      ? `${plural(uxBadFlows.length, 'flujo supera', 'flujos superan')} el límite de 120 %.`
+      : `Los 5 flujos cumplen promedio < 100 %; ${plural(uxTotalOverRuns, 'corrida aislada superó', 'corridas aisladas superaron')} la meta.`
+  },
+  {
+    code: '3.1', name: 'Throughput semanal', category: 'Proyecto', state: throughputState,
+    page: 'proyecto', card: 'card-throughput',
+    short: `${fmt(th.average, ' HUs/sem')} promedio`,
+    detail: 'Supera ampliamente el objetivo (> 9 HUs/semana de desarrollo).'
+  },
+  {
+    code: '3.2', name: 'Cumplimiento de SP', category: 'Proyecto', state: spState,
+    page: 'proyecto', card: 'card-sp',
+    short: sp && sp.evaluated ? `${sp.weeks.map((w) => `S${w.n} ${w.percentage} %`).join(' → ')}` : '—',
+    detail: 'S8 quedó en 50,9 % (< 80 %); S9 recuperó al 100 % completando todo el backlog (41,5 SP).'
+  }
+];
+
+const badMetrics = metricSummaries.filter((m) => m.state === 'bad');
+const warnMetrics = metricSummaries.filter((m) => m.state === 'warn');
+const okMetrics = metricSummaries.filter((m) => m.state === 'ok');
+const globalState = badMetrics.length ? 'bad' : warnMetrics.length ? 'warn' : okMetrics.length ? 'ok' : 'nodata';
+
+// Conteos por semana (última observación de cada semana)
 const weekCounts = {};
 for (const report of DATA.history || []) {
   const reportWeeks = report.throughput && report.throughput.weeks ? report.throughput.weeks : [];
@@ -593,87 +1013,11 @@ const planningCount = (DATA.weeks || []).filter((week) => week.activa !== false 
 const pauseCount = (DATA.weeks || []).filter((week) => week.activa === false).length;
 const devCount = (DATA.weeks || []).filter((week) => week.desarrollo).length;
 
-function setMetricHead(selector, code, title, value, target, state) {
-  const el = $(selector);
-  if (!el) return;
-  el.innerHTML = `<div class="metric-title"><span class="metric-code">${code}</span><h2>${title}</h2></div>
-    <div class="metric-summary"><strong>${value}</strong><span class="metric-target">${target}</span><span class="badge ${state}">${statusText[state]}</span></div>`;
-}
+// Topbar
+$('#topbar-meta').innerHTML = `
+  <span>Actualizado <strong>${esc(fmtDate(DATA.generatedAt))}</strong></span>`;
 
-const reviewHeadValue = rr
-  ? `${fmt(rr.rate, ' %')} <small>sem.</small> · ${fmt(reviewProject ? reviewProject.rate : null, ' %')} <small>proy.</small>`
-  : 'sin datos';
-
-setMetricHead('#head-cycle', '1.1', 'Cycle Time', fmt(ct.averageDays, ' d'), '≤ 4 d (≤ 3 SP) · ≤ 7 d (≥ 5 SP)', cycleState);
-setMetricHead('#head-review', '1.2', 'Tasa de revisión de PRs', reviewHeadValue, '≥ 70 %', reviewState);
-setMetricHead('#head-coverage', '2.1', 'Cobertura de reglas', rc ? `${rc.covered}/${rc.total} (${rc.percentage} %)` : 'sin datos', '100 %', coverageState);
-setMetricHead('#head-2-2', '2.2', 'Eficiencia operativa UX', 'Manual', 'promedio < 120 %', 'manual');
-setMetricHead('#head-throughput', '3.1', 'Throughput', fmt(th.average, ' HUs/sem'), '> 9 HUs/semana', throughputState);
-setMetricHead('#head-lead', '3.2', 'Lead Time', fmt(lt.averageActiveDays, ' d'), '< 14 d activos', leadState);
-const spHeadValue = sp && sp.evaluated
-  ? sp.weeks.map((week) => `S${week.n} ${fmt(week.percentage, ' %')}`).join(' · ')
-  : 'sin datos';
-setMetricHead('#head-3-3', '3.3', 'Cumplimiento de SP', spHeadValue, '≥ 80 % semanal', spState);
-
-$('#cycle-sample').textContent = `${ct.sample ?? 0} de ${totalHus}`;
-$('#lead-sample').textContent = `${lt.sample ?? 0} de ${totalHus}`;
-
-function kpi(label, value, target, state, sub) {
-  return `<article class="kpi" data-status="${state}">
-    <div class="kpi-top"><span class="label">${label}</span><span class="badge ${state}">${statusText[state]}</span></div>
-    <div class="value">${value}</div>
-    <div class="target">${target}</div>
-    <div class="sub">${sub}</div>
-  </article>`;
-}
-
-const reviewValue = rr
-  ? `<span class="dual-value"><span>${fmt(rr.rate, ' %')}<small>semana</small></span><span>${fmt(reviewProject ? reviewProject.rate : null, ' %')}<small>proyecto</small></span></span>`
-  : 'sin datos';
-const coverageValue = rc ? `${rc.covered}/${rc.total} <small>${rc.percentage} %</small>` : 'sin datos';
-const throughputValue = th.average !== null && th.average !== undefined ? `${th.average} <small>HUs/sem</small>` : 'sin datos';
-const leadValue = lt.averageActiveDays !== null && lt.averageActiveDays !== undefined ? `${lt.averageActiveDays} <small>d activos</small>` : 'sin datos';
-const cycleValue = ct.averageDays !== null && ct.averageDays !== undefined ? `${ct.averageDays} <small>d</small>` : 'sin datos';
-const spValue = sp && sp.evaluated && sp.weeks.length
-  ? (() => {
-      const worst = [...sp.weeks].sort((a, b) => (a.percentage ?? 999) - (b.percentage ?? 999))[0];
-      return `${worst.percentage ?? 'sin datos'} <small>% S${worst.n}</small>`;
-    })()
-  : 'sin datos';
-const spSub = sp && sp.evaluated
-  ? `${sp.weeks.map((week) => `S${week.n}: ${fmt(week.percentage, ' %')}`).join(' · ')} · total ${fmt(sp.total.percentage, ' %')}`
-  : 'sin datos';
-
-$('#kpis-resumen').innerHTML = [
-  kpi('Cycle Time', cycleValue, '≤ 4 d (≤ 3 SP) · ≤ 7 d (≥ 5 SP)', cycleState, `${ct.sample || 0} HUs · ${exceeded.length} sobre umbral`),
-  kpi('Revisión PRs', reviewValue, '≥ 70 %', reviewState, rr ? `${rr.merged} PRs semana · ${reviewProject ? reviewProject.merged : 0} proyecto` : 'sin datos'),
-  kpi('Cobertura de reglas', coverageValue, '100 %', coverageState, rc ? `${rc.total} reglas vigentes` : 'sin datos'),
-  kpi('Throughput', throughputValue, '> 9 HUs/semana', throughputState, th.evaluated ? `${th.weeks.length} semanas cerradas` : 'sin semanas cerradas'),
-  kpi('Lead Time', leadValue, '< 14 d activos', leadState, `${lt.sample || 0} HUs medibles`),
-  kpi('Cumplimiento de SP', spValue, '≥ 80 % semanal', spState, spSub),
-].join('');
-
-$('#volume').innerHTML = `
-  <div class="volume-tile"><span class="label">HUs completadas</span><strong>${totalHus}</strong><span class="volume-sub">${husBreakdown || 'sin semanas cerradas'}</span></div>
-  <div class="volume-tile"><span class="label">Pull Requests</span><strong>${prTotals ? prTotals.closed : '—'}</strong><span class="volume-sub">${prTotals ? `${prTotals.mergedToBranch} a develop · ${otherBranch} otra rama · ${prTotals.unmerged} sin merge` : 'sin datos'}</span></div>
-  <div class="volume-tile"><span class="label">Cronograma</span><strong>${devCount} de ${(DATA.weeks || []).length}</strong><span class="volume-sub">${planningCount} planificación · ${pauseCount} pausas</span></div>
-  <div class="volume-tile"><span class="label">Reglas con validación múltiple</span><strong>${rc ? `${coverageDuplicated.length} / ${rc.total}` : '—'}</strong><span class="volume-sub">${rc ? 'reglas cubiertas por más de un test en Vitest' : 'sin datos'}</span></div>`;
-
-function catCard(href, label, title, sub, state) {
-  return `<a class="cat-card" href="#${href}">
-    <span class="label">${label}</span>
-    <strong>${title}</strong>
-    <span class="cat-sub">${sub}</span>
-    <span class="badge ${state}">${statusText[state]}</span>
-    <span class="cat-link">Ver detalle →</span>
-  </a>`;
-}
-$('#categories').innerHTML = [
-  catCard('proceso', 'Proceso', '1.1 · 1.2', 'Cycle Time y revisión de PRs', processState),
-  catCard('producto', 'Producto', '2.1 · 2.2 manual', 'Cobertura de reglas y eficiencia UX', productState),
-  catCard('proyecto', 'Proyecto', '3.1 · 3.2 · 3.3', 'Throughput, Lead Time y SP', projectState),
-].join('');
-
+// Badges de navegación
 function setNavBadge(id, state, text = navText[state]) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -683,21 +1027,179 @@ function setNavBadge(id, state, text = navText[state]) {
 setNavBadge('badge-proceso', processState);
 setNavBadge('badge-producto', productState);
 setNavBadge('badge-proyecto', projectState);
-const alertBadgeState = badStates.length ? 'bad' : warnStates.length ? 'warn' : 'ok';
-const alertBadgeText = badStates.length ? String(badStates.length + warnStates.length) : warnStates.length ? String(warnStates.length) : 'OK';
+const alertBadgeState = badMetrics.length ? 'bad' : warnMetrics.length ? 'warn' : 'ok';
+const alertBadgeText = badMetrics.length
+  ? `${badMetrics.length}A${warnMetrics.length ? ' · ' + warnMetrics.length + '!' : ''}`
+  : warnMetrics.length ? `${warnMetrics.length}!` : 'OK';
 setNavBadge('badge-alertas', alertBadgeState, alertBadgeText);
 
-$('#subtitle').textContent = cur.week
-  ? `Semana ${cur.week.n} · ${fmtShortDate(cur.week.desde)} – ${fmtShortDate(cur.week.hasta)}${cur.week.foco ? ' · ' + cur.week.foco : ''}`
-  : 'Fuera del cronograma del proyecto';
+// Semáforo Ejecutivo en Resumen
+function renderExecSummary() {
+  const el = $('#exec-summary');
+  el.dataset.status = globalState;
+  const headline = badMetrics.length
+    ? `Alcance entregado al 100 %, con ${plural(badMetrics.length, 'alerta', 'alertas')} de proceso/planificación y ${plural(warnMetrics.length, 'advertencia', 'advertencias')}`
+    : warnMetrics.length
+      ? `Todas las metas principales cumplidas, con ${plural(warnMetrics.length, 'advertencia menor', 'advertencias menores')}`
+      : 'Todas las métricas cumplen sus objetivos';
 
-$('#meta').innerHTML = `
-  <div>Actualizado <strong>${esc(fmtDate(DATA.generatedAt))}</strong></div>
-  <div>Reporte <a href="../reports/${esc(cur.name)}.md">${esc(cur.name)}.md</a></div>
-  <div style="margin-top:6px"><span class="badge ${globalState}">${globalText}</span></div>`;
+  const colHtml = (type, title, items, emptyMsg) => `
+    <div class="exec-col ${type}">
+      <div class="exec-col-title">${title} (${items.length})</div>
+      ${items.length ? items.map((m) => `
+        <a class="exec-item" href="#${m.page}" data-jump-page="${m.page}" data-jump-card="${m.card}">
+          <div>
+            <strong>${m.code} ${esc(m.name)}</strong>
+            <span>${esc(m.short)}</span>
+          </div>
+          <span class="exec-arrow">→</span>
+        </a>`).join('') : `<div class="exec-empty">${emptyMsg}</div>`}
+    </div>`;
 
+  el.innerHTML = `
+    <div class="exec-top">
+      <div class="exec-headline">
+        <h2>${headline}</h2>
+        <p>Evaluación sobre 6 métricas activas (2 Proceso · 2 Producto · 2 Proyecto). Hacé clic en cualquier ítem para ir al detalle.</p>
+      </div>
+      <div class="traffic-lights">
+        <div class="tl-pill bad"><span class="tl-dot"></span>${badMetrics.length} Alerta${badMetrics.length === 1 ? '' : 's'}</div>
+        <div class="tl-pill warn"><span class="tl-dot"></span>${warnMetrics.length} Atención</div>
+        <div class="tl-pill ok"><span class="tl-dot"></span>${okMetrics.length} OK</div>
+      </div>
+    </div>
+    <div class="exec-columns">
+      ${colHtml('bad', 'Requieren explicación (Alerta)', badMetrics, 'Sin alertas activas.')}
+      ${colHtml('warn', 'En meta con observaciones (Atención)', warnMetrics, 'Sin advertencias activas.')}
+      ${colHtml('ok', 'Cumplen objetivo (OK)', okMetrics, 'Sin métricas en verde.')}
+    </div>`;
+}
+
+// KPIs agrupados 2 + 2 + 2
+function kpiCard({ code, title, value, target, state, sub, page, card }) {
+  return `<a class="kpi" data-status="${state}" href="#${page}" data-jump-page="${page}" data-jump-card="${card}">
+    <div class="kpi-top">
+      <span class="label"><span class="kpi-code">${code}</span>${title}</span>
+      <span class="badge ${state}">${statusText[state]}</span>
+    </div>
+    <div class="value">${value}</div>
+    <div class="target">Meta: ${target}</div>
+    <div class="kpi-sub">${sub}</div>
+    <div class="kpi-foot"><span class="kpi-cta">Ver detalle →</span></div>
+  </a>`;
+}
+
+function renderResumenKpis() {
+  const spS8 = sp && sp.weeks ? sp.weeks.find((w) => w.n === 8) : null;
+  const spS9 = sp && sp.weeks ? sp.weeks.find((w) => w.n === 9) : null;
+  const spValue = sp && sp.evaluated && spS8 && spS9
+    ? `${spS8.percentage} % <small>→</small> ${spS9.percentage} %`
+    : '—';
+
+  $('#kpis-resumen').innerHTML = `
+    <div>
+      <div class="section-title">1 · Proceso</div>
+      <div class="kpi-row-2">
+        ${kpiCard({
+          code: '1.1', title: 'Cycle Time', state: cycleState, page: 'proceso', card: 'card-cycle',
+          value: ct.averageDays != null ? `${ct.averageDays} <small>días prom.</small>` : '—',
+          target: '≤ 4 d (≤ 3 SP) · ≤ 7 d (≥ 5 SP)',
+          sub: `${ct.sample || 0} HUs medidas · ${exceeded.length} excedieron su umbral individual (outlier HU 14: 17 d).`
+        })}
+        ${kpiCard({
+          code: '1.2', title: 'Revisión de PRs', state: reviewState, page: 'proceso', card: 'card-review',
+          value: reviewProject ? `${reviewProject.rate} % <small>proyecto</small>` : '—',
+          target: '≥ 70 % con ≥ 2 revisiones',
+          sub: rr ? `Semana 9: <strong>${rr.rate} %</strong> (${rr.reviewed}/${rr.merged}) · Proyecto: ${reviewProject.reviewed}/${reviewProject.merged} PRs.` : 'Sin datos.'
+        })}
+      </div>
+    </div>
+    <div>
+      <div class="section-title">2 · Producto</div>
+      <div class="kpi-row-2">
+        ${kpiCard({
+          code: '2.1', title: 'Cobertura de reglas', state: coverageState, page: 'producto', card: 'card-coverage',
+          value: rc ? `${rc.covered}/${rc.total} <small>(${rc.percentage} %)</small>` : '—',
+          target: '100 % de reglas vigentes en Vitest',
+          sub: rc ? `Todas las reglas de negocio cubiertas (${coverageDuplicated.length} con validación múltiple).` : 'Sin datos.'
+        })}
+        ${kpiCard({
+          code: '2.2', title: 'Eficiencia operativa UX', state: uxState, page: 'producto', card: 'card-ux',
+          value: uxOverallPct != null ? `${uxOverallPct} % <small>de la meta</small>` : '—',
+          target: 'Promedio < 120 % (corrida > 100 % = atención)',
+          sub: `5 flujos E2E · Todos los promedios &lt; 100 % · ${plural(uxTotalOverRuns, 'corrida aislada', 'corridas aisladas')} &gt; 100 %.`
+        })}
+      </div>
+    </div>
+    <div>
+      <div class="section-title">3 · Proyecto</div>
+      <div class="kpi-row-2">
+        ${kpiCard({
+          code: '3.1', title: 'Throughput semanal', state: throughputState, page: 'proyecto', card: 'card-throughput',
+          value: th.average != null ? `${th.average} <small>HUs / semana</small>` : '—',
+          target: '> 9 HUs / semana de desarrollo',
+          sub: th.evaluated ? `S8: 8 HUs · S9: 18 HUs (${totalHus} HUs en ${th.weeks.length} semanas activas).` : 'Sin semanas cerradas.'
+        })}
+        ${kpiCard({
+          code: '3.2', title: 'Cumplimiento de SP', state: spState, page: 'proyecto', card: 'card-sp',
+          value: spValue,
+          target: '≥ 80 % en cada semana cerrada',
+          sub: sp && sp.evaluated ? `Total entregado: <strong>${sp.total.completedSp}/${sp.total.plannedSp} SP (${sp.total.percentage} %)</strong> · ${sp.total.lateSp} SP arrastrados de S8 a S9.` : 'Sin datos.'
+        })}
+      </div>
+    </div>`;
+}
+
+// Volumen y contexto
+$('#volume').innerHTML = `
+  <div class="volume-tile"><span class="label">HUs completadas</span><strong>${totalHus}</strong><span class="volume-sub">${husBreakdown || 'Sin semanas cerradas'}</span></div>
+  <div class="volume-tile"><span class="label">Pull Requests</span><strong>${prTotals ? prTotals.closed : '—'}</strong><span class="volume-sub">${prTotals ? `${prTotals.mergedToBranch} a develop · ${otherBranch} otra rama · ${prTotals.unmerged} sin merge` : 'Sin datos'}</span></div>`;
+
+// Metric headers
+function setMetricHead(selector, code, title, value, target, state) {
+  const el = $(selector);
+  if (!el) return;
+  el.innerHTML = `<div class="metric-title"><span class="metric-code">${code}</span><h2>${title}</h2></div>
+    <div class="metric-summary"><strong>${value}</strong><span class="metric-target">Meta: ${target}</span><span class="badge ${state}">${statusText[state]}</span></div>`;
+}
+
+const reviewHeadValue = rr
+  ? `${fmt(rr.rate, ' %')} <small>sem.</small> · ${fmt(reviewProject ? reviewProject.rate : null, ' %')} <small>proy.</small>`
+  : '—';
+const spHeadValue = sp && sp.evaluated
+  ? sp.weeks.map((week) => `S${week.n} ${fmt(week.percentage, ' %')}`).join(' · ')
+  : '—';
+
+setMetricHead('#head-cycle', '1.1', 'Cycle Time', fmt(ct.averageDays, ' d'), '≤ 4 d (≤ 3 SP) · ≤ 7 d (≥ 5 SP)', cycleState);
+setMetricHead('#head-review', '1.2', 'Tasa de revisión de PRs', reviewHeadValue, '≥ 70 %', reviewState);
+setMetricHead('#head-coverage', '2.1', 'Cobertura de reglas', rc ? `${rc.covered}/${rc.total} (${rc.percentage} %)` : '—', '100 %', coverageState);
+setMetricHead('#head-ux', '2.2', 'Eficiencia operativa UX', fmt(uxOverallPct, ' %'), 'promedio < 120 %', uxState);
+setMetricHead('#head-throughput', '3.1', 'Throughput', fmt(th.average, ' HUs/sem'), '> 9 HUs/semana', throughputState);
+setMetricHead('#head-sp', '3.2', 'Cumplimiento de SP', spHeadValue, '≥ 80 % semanal', spState);
+$('#cycle-sample').textContent = `${ct.sample ?? 0} de ${totalHus}`;
+
+// 1.1 Cycle Time
 let cycleFilter = 'all';
 let cycleSort = 'duration';
+let cycleCapScale = true;
+
+function median(values) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : round1((sorted[mid - 1] + sorted[mid]) / 2);
+}
+
+const cycleMedian = median(cycleItems.map((i) => i.days));
+const withinCount = cycleItems.length - exceeded.length;
+$('#chip-cycle-all').textContent = `Todas (${cycleItems.length})`;
+$('#chip-cycle-exceeded').textContent = `Excedidas (${exceeded.length})`;
+$('#chip-cycle-within').textContent = `En umbral (${withinCount})`;
+$('#cycle-stats').innerHTML = `
+  <span>Promedio: <strong>${fmt(ct.averageDays, ' d')}</strong></span>
+  <span>Mediana: <strong>${fmt(cycleMedian, ' d')}</strong></span>
+  <span>En umbral: <strong>${withinCount}/${cycleItems.length}</strong> (${cycleItems.length ? Math.round((withinCount / cycleItems.length) * 100) : 0} %)</span>
+  <span>Máximo: <strong>${cycleItems.length ? Math.max(...cycleItems.map((i) => i.days)) + ' d' : '—'}</strong></span>`;
 
 function renderCycleChart() {
   const el = $('#cycle-chart');
@@ -716,24 +1218,35 @@ function renderCycleChart() {
     el.innerHTML = '<p class="muted">Sin HUs para el filtro seleccionado.</p>';
     return;
   }
-  const max = Math.max(...items.map((item) => item.days), TH.cycleLarge, 1);
-  el.innerHTML = `<div class="cycle-legend muted"><span><i class="dot ok"></i>dentro del umbral</span><span><i class="dot bad"></i>excede</span><span><i class="tick"></i>umbral de la HU</span></div>` +
-    items.map((item) => `<div class="hbar">
-      <div class="hbar-head">
-        <span class="hbar-name" title="${esc(item.name)}">${esc(item.name)}</span>
-        <span class="sp-pill">${item.points !== null && item.points !== undefined ? item.points + ' SP' : 'sin SP'}</span>
-      </div>
-      <div class="hbar-track"><div class="hbar-fill ${item.exceeded ? 'bad' : 'ok'}" style="width:${(item.days / max) * 100}%"></div><div class="hbar-mark" style="left:${(item.threshold / max) * 100}%" title="Umbral ${item.threshold} d"></div></div>
-      <div class="hbar-val ${item.exceeded ? 'bad' : ''}">${item.days} d / ${item.threshold} d</div>
-    </div>`).join('');
+  const rawMax = Math.max(...items.map((item) => item.days), TH.cycleLarge, 1);
+  const scaleMax = cycleCapScale ? Math.min(rawMax, 10) : rawMax;
+
+  el.innerHTML = `<div class="cycle-legend">
+      <span><i class="dot ok"></i>Dentro del umbral</span>
+      <span><i class="dot bad"></i>Excede umbral</span>
+      <span><i class="tick"></i>Umbral de la HU (4 d o 7 d)</span>
+    </div>` +
+    items.map((item) => {
+      const capped = cycleCapScale && item.days > scaleMax;
+      const widthPct = Math.min((item.days / scaleMax) * 100, 100);
+      const markPct = Math.min((item.threshold / scaleMax) * 100, 100);
+      return `<div class="hbar">
+        <div class="hbar-head">
+          <span class="hbar-name" title="${esc(item.name)}">${esc(item.name)}</span>
+          <span class="sp-pill">${item.points != null ? item.points + ' SP' : 'sin SP'}</span>
+        </div>
+        <div class="hbar-track">
+          <div class="hbar-fill ${item.exceeded ? 'bad' : ''} ${capped ? 'capped' : ''}" style="width:${widthPct}%"></div>
+          <div class="hbar-mark" style="left:${markPct}%" title="Umbral ${item.threshold} d"></div>
+        </div>
+        <div class="hbar-val ${item.exceeded ? 'bad' : ''}">${item.days} d / ${item.threshold} d${capped ? '<span class="outlier-tag">outlier</span>' : ''}</div>
+      </div>`;
+    }).join('');
 }
 
 function renderCycleOverdue() {
   const el = $('#cycle-overdue');
-  if (!openOverdue.length) {
-    el.innerHTML = '';
-    return;
-  }
+  if (!openOverdue.length) { el.innerHTML = ''; return; }
   el.innerHTML = `<div class="overdue"><strong>En curso por encima del umbral</strong><ul>${openOverdue
     .map((item) => `<li>${esc(item.name)}: ${item.days} d en progreso (umbral ${item.threshold} d)</li>`)
     .join('')}</ul></div>`;
@@ -742,57 +1255,87 @@ function renderCycleOverdue() {
 $$('[data-cycle-filter]').forEach((button) => {
   button.addEventListener('click', () => {
     cycleFilter = button.dataset.cycleFilter;
-    $$('[data-cycle-filter]').forEach((candidate) => candidate.classList.toggle('active', candidate === button));
+    $$('[data-cycle-filter]').forEach((b) => b.classList.toggle('active', b === button));
     renderCycleChart();
   });
 });
-$('#cycle-sort').addEventListener('change', (event) => {
-  cycleSort = event.target.value;
+$('#cycle-sort').addEventListener('change', (e) => {
+  cycleSort = e.target.value;
+  renderCycleChart();
+});
+$('#cycle-scale-toggle').addEventListener('click', (e) => {
+  cycleCapScale = !cycleCapScale;
+  e.currentTarget.classList.toggle('active', cycleCapScale);
+  e.currentTarget.textContent = cycleCapScale ? 'Escala ajustada (0–10 d)' : 'Escala real (0–17 d)';
   renderCycleChart();
 });
 
+// 1.2 Revisión de PRs
 function renderReview() {
   const el = $('#review');
-  if (!rr) {
-    el.innerHTML = '<p class="muted">No se ejecutó: falta GH_PAT.</p>';
-    return;
-  }
+  if (!rr) { el.innerHTML = '<p class="muted">No se ejecutó: falta GH_PAT.</p>'; return; }
   const week = { merged: rr.merged ?? 0, reviewed: rr.reviewed ?? 0, rate: rr.rate ?? rate(rr.reviewed, rr.merged) };
   const project = reviewProject
     ? { merged: reviewProject.merged ?? 0, reviewed: reviewProject.reviewed ?? 0, rate: reviewProject.rate ?? rate(reviewProject.reviewed, reviewProject.merged) }
     : null;
 
+  const missingForTarget = (sample) => {
+    if (!sample || !sample.merged) return 0;
+    const needed = Math.ceil((TH.review / 100) * sample.merged);
+    return Math.max(0, needed - sample.reviewed);
+  };
+
   const gauge = (label, sample) => {
-    const sampleRate = sample && sample.rate !== null && sample.rate !== undefined ? sample.rate : null;
+    const sampleRate = sample && sample.rate != null ? sample.rate : null;
+    const ok = sampleRate != null && sampleRate >= TH.review;
+    const gap = missingForTarget(sample);
     return `<div class="gauge">
       <div class="gauge-head"><span>${label}</span><strong>${fmt(sampleRate, ' %')}</strong></div>
-      <div class="track"><div class="fill ${sampleRate !== null && sampleRate >= TH.review ? 'ok' : 'bad'}" style="width:${clamp(sampleRate ?? 0)}%"></div><div class="marker" style="left:${TH.review}%"></div></div>
-      <div class="gauge-foot"><span>${sample ? `${sample.reviewed}/${sample.merged} con ≥ 2` : 'sin datos'}</span><span>objetivo ${TH.review} %</span></div>
+      <div class="track"><div class="fill ${ok ? 'ok' : ''}" style="width:${clamp(sampleRate ?? 0)}%"></div><div class="marker" style="left:${TH.review}%"></div></div>
+      <div class="gauge-foot">
+        <span>${sample ? `${sample.reviewed} de ${sample.merged} PRs con ≥ 2 revisiones` : 'Sin datos'}</span>
+        <span class="gap-text ${ok ? 'ok' : ''}">${ok ? 'Cumple meta ≥ 70 %' : `Faltaron ${plural(gap, 'PR', 'PRs')} para llegar al 70 %`}</span>
+      </div>
     </div>`;
   };
 
   const repos = reviewRepos.map((repo) => {
-    const weekSample = repo.week || { merged: repo.merged ?? 0, reviewed: repo.reviewed ?? 0 };
-    const projectSample = repo.project || { merged: repo.merged ?? 0, reviewed: repo.reviewed ?? 0 };
+    const w = repo.week || { merged: repo.merged ?? 0, reviewed: repo.reviewed ?? 0 };
+    const p = repo.project || { merged: repo.merged ?? 0, reviewed: repo.reviewed ?? 0 };
     return {
       name: (repo.repo || '').split('/').pop(),
-      week: { ...weekSample, rate: rate(weekSample.reviewed, weekSample.merged) },
-      project: { ...projectSample, rate: rate(projectSample.reviewed, projectSample.merged) },
+      week: { ...w, rate: rate(w.reviewed, w.merged) },
+      project: { ...p, rate: rate(p.reviewed, p.merged) },
     };
   });
 
-  const repoCell = (sample) => `<div class="repo-cell">
-    <span class="repo-rate">${fmt(sample.rate, ' %')}</span>
-    <div class="mini-track"><div class="mini-fill ${sample.rate !== null && sample.rate >= TH.review ? 'ok' : 'bad'}" style="width:${clamp(sample.rate ?? 0)}%"></div><div class="mini-mark" style="left:${TH.review}%"></div></div>
-    <small>${sample.reviewed}/${sample.merged}</small>
-  </div>`;
+  const repoCell = (sample) => {
+    const ok = sample.rate != null && sample.rate >= TH.review;
+    return `<div class="repo-cell">
+      <div class="repo-rate-row">
+        <span class="repo-rate">${fmt(sample.rate, ' %')}</span>
+        <small>${sample.reviewed}/${sample.merged} PRs</small>
+      </div>
+      <div class="mini-track"><div class="mini-fill ${ok ? 'ok' : ''}" style="width:${clamp(sample.rate ?? 0)}%"></div><div class="mini-mark" style="left:${TH.review}%"></div></div>
+    </div>`;
+  };
 
-  el.innerHTML = gauge(`Semana ${cur.week ? cur.week.n : ''}`, week) + gauge('Proyecto', project) +
-    `<div class="table-wrap" style="margin-top:6px"><table><thead><tr><th>Repositorio</th><th>Semana</th><th>Proyecto</th></tr></thead><tbody>${repos
-      .map((repo) => `<tr><td>${esc(repo.name)}</td><td>${repoCell(repo.week)}</td><td>${repoCell(repo.project)}</td></tr>`)
-      .join('')}</tbody></table></div>`;
+  const backRepo = repos.find((r) => /back/i.test(r.name));
+  const frontRepo = repos.find((r) => /front/i.test(r.name));
+  const insight = (backRepo && frontRepo && frontRepo.project.rate >= TH.review && backRepo.project.rate < TH.review)
+    ? `<div class="callout bad"><div><strong>Foco del desvío:</strong> <code>${esc(frontRepo.name)}</code> cumple cómodamente (<strong>${frontRepo.week.rate} %</strong> sem. / <strong>${frontRepo.project.rate} %</strong> proy.), mientras que <code>${esc(backRepo.name)}</code> bajó el promedio (<strong>${backRepo.week.rate} %</strong> sem. / <strong>${backRepo.project.rate} %</strong> proy.).</div></div>`
+    : '';
+
+  el.innerHTML = insight +
+    `<div class="review-gauges">${gauge(`Semana ${cur.week ? cur.week.n : ''}`, week)}${gauge('Acumulado del proyecto', project)}</div>` +
+    `<div class="table-wrap"><table><thead><tr><th>Repositorio</th><th>Semana ${cur.week ? cur.week.n : ''}</th><th>Proyecto</th><th>Estado</th></tr></thead><tbody>${repos
+      .map((repo) => {
+        const ok = repo.project.rate != null && repo.project.rate >= TH.review && repo.week.rate != null && repo.week.rate >= TH.review;
+        return `<tr><td><strong>${esc(repo.name)}</strong></td><td>${repoCell(repo.week)}</td><td>${repoCell(repo.project)}</td><td><span class="badge ${ok ? 'ok' : 'bad'}">${ok ? 'OK' : 'ALERTA'}</span></td></tr>`;
+      }).join('')}</tbody></table></div>`;
 }
 
+// 2.1 Cobertura
 function renderCoverage() {
   const el = $('#coverage');
   if (!rc) {
@@ -801,118 +1344,161 @@ function renderCoverage() {
     $('#coverage-ids').innerHTML = '';
     return;
   }
-  el.innerHTML = `<div class="donut" style="--pct:${rc.percentage}"><div><strong>${rc.covered}/${rc.total}</strong><span>${rc.percentage} %</span></div></div>
-    <div class="center muted">${coverageMissing.length ? 'Sin test: ' + coverageMissing.map((id) => `<span class="missing">${esc(id)}</span>`).join(' ') : 'Todas las reglas vigentes tienen test.'}</div>
-    <div class="center muted" style="margin-top:8px">${coverageDuplicated.length} reglas con más de un test</div>`;
-  $('#coverage-dup-count').textContent = `${coverageDuplicated.length} de ${rc.total} reglas tienen más de un test; es informativo/positivo (mayor validación, no un problema).`;
+  el.innerHTML = `<div class="coverage-layout">
+    <div class="donut" style="--pct:${rc.percentage}"><div><strong>${rc.covered}/${rc.total}</strong><span>${rc.percentage} %</span></div></div>
+    <div class="center">${coverageMissing.length ? 'Sin test: ' + coverageMissing.map((id) => `<span class="missing">${esc(id)}</span>`).join(' ') : '<strong>Todas las reglas vigentes tienen test.</strong>'}</div>
+    <div class="center muted">${coverageDuplicated.length} de ${rc.total} reglas cuentan con validación múltiple en Vitest.</div>
+  </div>`;
+  $('#coverage-dup-count').textContent = `${coverageDuplicated.length} de ${rc.total} reglas están cubiertas por más de un test (mayor robustez funcional).`;
   $('#coverage-ids').innerHTML = coverageDuplicated.length
-    ? `<details class="ids"><summary>Ver ${coverageDuplicated.length} IDs RN-xx</summary><div>${coverageDuplicated.map((id) => `<span class="chip-id">${esc(id)}</span>`).join('')}</div></details>`
+    ? `<details class="ids"><summary>Ver ${coverageDuplicated.length} IDs RN-xx ordenados</summary><div>${coverageDuplicated.map((id) => `<span class="chip-id">${esc(id)}</span>`).join('')}</div></details>`
     : '';
 }
 
+// 2.2 Eficiencia UX
+function renderUx() {
+  const el = $('#ux-content');
+  if (!uxFlows.length) {
+    el.innerHTML = '<p class="muted">Sin mediciones manuales cargadas.</p>';
+    return;
+  }
+  const scaleMax = 140; // % máximo en barra para mostrar claramente 100 % y 120 %
+  const pos100 = (100 / scaleMax) * 100;
+  const pos120 = (120 / scaleMax) * 100;
+
+  const summaryCallout = uxState === 'warn'
+    ? `<div class="callout warn"><div><strong>Lectura rápida:</strong> los 5 flujos cumplen el objetivo con promedios entre <strong>53 %</strong> y <strong>98,7 %</strong> (muy por debajo del límite de 120 %). Se registraron <strong>${uxTotalOverRuns} de ${uxTotalRuns} corridas aisladas</strong> sobre el 100 % de la meta.</div></div>`
+    : '';
+
+  const legend = `<div class="cycle-legend">
+    <span><i class="dot ok"></i>Corrida ≤ 100 % meta</span>
+    <span><i class="dot warn"></i>Corrida aislada &gt; 100 %</span>
+    <span><span style="display:inline-block;width:2px;height:13px;background:#cbd5e1"></span>100 % meta</span>
+    <span><span style="display:inline-block;width:3px;height:13px;background:var(--bad)"></span>120 % límite</span>
+  </div>`;
+
+  el.innerHTML = summaryCallout + legend + `<div class="ux-list">${uxFlows.map((flow) => {
+    const fillPct = clamp((flow.pct / scaleMax) * 100);
+    const barClass = flow.state === 'bad' ? 'bad' : flow.state === 'warn' ? 'warn' : '';
+    return `<div class="ux-flow ${flow.state}">
+      <div class="ux-head">
+        <div>
+          <div class="ux-name">${esc(flow.name)}</div>
+          <div class="ux-meta-line">Meta: <strong>&lt; ${fmtSec(flow.targetSec)}</strong> · Promedio real: <strong>${fmtSec(flow.avgSec)}</strong></div>
+        </div>
+        <div class="ux-right">
+          <span class="ux-pct ${flow.state}">${flow.pct} %</span>
+          <span class="badge ${flow.state}">${statusText[flow.state]}</span>
+        </div>
+      </div>
+      <div class="ux-bar-wrap" title="Promedio ${flow.pct} % respecto de la meta">
+        <div class="ux-bar-fill ${barClass}" style="width:${fillPct}%"></div>
+        <div class="ux-mark-100" style="left:${pos100}%" title="100 % tiempo meta"></div>
+        <div class="ux-mark-120" style="left:${pos120}%" title="120 % límite máximo"></div>
+      </div>
+      <div class="ux-runs">
+        <span class="ux-runs-label">5 corridas:</span>
+        ${flow.runsSec.map((sec) => {
+          const rPct = (sec / flow.targetSec) * 100;
+          const cls = rPct >= 120 ? 'over-bad' : rPct > 100 ? 'over' : '';
+          return `<span class="run-pill ${cls}" title="${round1(rPct)} % de la meta">${fmtSecCompact(sec)}</span>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+// 3.1 Throughput
 function renderThroughput() {
   const el = $('#throughput');
   const list = [...(th.weeks || [])];
   if (th.current && th.current.development !== false) {
     list.push({ n: 'en curso', count: th.current.count, start: th.current.start, end: th.current.end, current: true });
   }
-  if (!list.length) {
-    el.innerHTML = '<p class="muted">Sin semanas de desarrollo cerradas todavía.</p>';
-    return;
-  }
+  if (!list.length) { el.innerHTML = '<p class="muted">Sin semanas de desarrollo cerradas todavía.</p>'; return; }
   const target = TH.throughput;
   const average = th.average;
-  const max = Math.max(...list.map((week) => week.count), target, average ?? 0, 1);
+  const max = Math.max(...list.map((w) => w.count), target, average ?? 0, 1) * 1.15;
   const targetPct = (target / max) * 100;
-  const averagePct = average !== null && average !== undefined ? (average / max) * 100 : null;
+  const averagePct = average != null ? (average / max) * 100 : null;
+
   el.innerHTML = `<div class="bars">
     <div class="bars-area">
-      <div class="target-line" style="bottom:${targetPct}%"><span>objetivo ${target}</span></div>
-      ${averagePct !== null ? `<div class="avg-line" style="bottom:${averagePct}%"><span>promedio ${average}</span></div>` : ''}
-      ${list.map((week) => `<div class="bar-col" title="Semana ${esc(week.n)}: ${week.count} HUs"><div class="bar ${week.current ? 'current' : ''}" style="height:${Math.max((week.count / max) * 100, 2)}%"><b>${week.count}</b></div></div>`).join('')}
+      <div class="target-line" style="bottom:${targetPct}%"><span>objetivo &gt; ${target}</span></div>
+      ${averagePct != null ? `<div class="avg-line" style="bottom:${averagePct}%"><span>promedio ${average}</span></div>` : ''}
+      ${list.map((week) => {
+        const cls = week.current ? 'current' : week.count <= target ? 'below' : '';
+        return `<div class="bar-col" title="Semana ${esc(week.n)}: ${week.count} HUs"><div class="bar ${cls}" style="height:${Math.max((week.count / max) * 100, 3)}%"><b>${week.count}</b></div></div>`;
+      }).join('')}
     </div>
-    <div class="bars-labels">${list.map((week) => `<span>${week.current ? 'En curso' : 'S' + esc(week.n)}<small>${fmtShortDate(week.start)} – ${fmtShortDate(week.end)}</small></span>`).join('')}</div>
+    <div class="bars-labels">${list.map((week) => `<span>${week.current ? 'En curso' : 'Semana ' + esc(week.n)}<small>${fmtShortDate(week.start)} – ${fmtShortDate(week.end)}</small></span>`).join('')}</div>
   </div>
-  <div class="chart-note">Promedio: <strong>${fmt(average, ' HUs/sem')}</strong> · objetivo &gt; ${target}</div>`;
+  <div class="chart-note">Promedio: <strong>${fmt(average, ' HUs/sem')}</strong> (objetivo &gt; ${target}). El ritmo se duplicó en S9 tras consolidar la base técnica en S8.</div>`;
 }
 
-function renderLead() {  const el = $('#lead');
-  if (!leadItems.length) {
-    el.innerHTML = '<p class="muted">Sin historias medibles: falta un PR mergeado a develop que declare HU y un pase por Ready to do.</p>';
-    return;
-  }
-  const pending = leadItems.filter((item) => item.activeDays === null || item.activeDays === undefined).length;
-  const rows = leadItems.map((item) => {
-    const days = item.activeDays;
-    const width = days === null || days === undefined ? 0 : clamp((days / TH.lead) * 100);
-    const fillClass = days === null || days === undefined ? 'nodata' : days >= TH.lead ? 'bad' : days > TH.lead * 0.75 ? 'warn' : 'ok';
-    return `<tr>
-      <td>${esc(item.name)}</td>
-      <td>${item.readyAt ? fmtShortDate(item.readyAt) : '—'}</td>
-      <td>${item.integratedAt ? fmtShortDate(item.integratedAt) : '<span class="badge nodata">pendiente</span>'}</td>
-      <td class="num">${days !== null && days !== undefined ? days + ' d' : '—'}</td>
-      <td><div class="lead-track" title="${days !== null && days !== undefined ? `${days} d de ${TH.lead} d` : 'pendiente de integración'}"><div class="lead-fill ${fillClass}" style="width:${width}%"></div><div class="lead-mark"></div></div></td>
-    </tr>`;
-  }).join('');
-  el.innerHTML = `<div class="lead-top"><div><strong>${fmt(lt.averageActiveDays, ' d')}</strong><span class="muted"> promedio · ${lt.sample || 0} HUs medibles</span></div><span class="badge ${leadState}">${statusText[leadState]}</span></div>
-    ${pending ? `<p class="tiny">${plural(pending, 'HU pendiente', 'HUs pendientes')} de integración registrada.</p>` : ''}
-    <div class="table-wrap"><table><thead><tr><th>HU</th><th>Ready</th><th>Develop</th><th class="num">Días</th><th title="Progreso contra el umbral de 14 d activos">Progreso</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-
+// 3.2 Cumplimiento de SP
 function renderSp() {
   const el = $('#sp');
   if (!sp || !sp.evaluated) {
-    el.innerHTML = '<p class="muted">Sin datos: falta config/hu-plan.json o no hay semanas de desarrollo cerradas.</p>';
+    el.innerHTML = '<p class="muted">Sin datos: falta config/hu-plan.json o no hay semanas cerradas.</p>';
     return;
   }
   const rows = sp.weeks.map((week) => {
     const state = week.meetsTarget === null ? 'nodata' : week.meetsTarget ? 'ok' : 'bad';
     return `<tr>
-      <td>S${week.n}<div class="tiny">${fmtShortDate(week.start)} – ${fmtShortDate(week.end)}</div></td>
-      <td class="num">${week.expectedHus}</td>
+      <td class="nowrap"><strong>Semana ${week.n}</strong><div class="tiny">${fmtShortDate(week.start)} – ${fmtShortDate(week.end)}</div></td>
+      <td class="num">${week.completedHus} / ${week.expectedHus}</td>
       <td class="num">${week.plannedSp}</td>
-      <td class="num">${week.completedHus}</td>
       <td class="num">${week.completedSp}</td>
-      <td class="num">${fmt(week.percentage, ' %')}</td>
+      <td class="num">${week.lateSp > 0 ? week.lateSp + ' SP' : '—'}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="sp-track"><div class="sp-fill ${state === 'bad' ? 'bad' : ''}" style="width:${clamp(week.percentage)}%"></div><div class="sp-mark"></div></div>
+          <strong class="num">${fmt(week.percentage, ' %')}</strong>
+        </div>
+      </td>
       <td><span class="badge ${state}">${statusText[state]}</span></td>
     </tr>`;
   }).join('');
+
   const totalState = sp.total.meetsTarget === null ? 'nodata' : sp.total.meetsTarget ? 'ok' : 'bad';
   const total = `<tr class="total-row">
-    <td><strong>Total</strong><div class="tiny">semanas de desarrollo</div></td>
-    <td class="num">—</td>
+    <td class="nowrap"><strong>Total único</strong><div class="tiny">sin duplicar arrastre</div></td>
+    <td class="num">${totalHus} HUs</td>
     <td class="num">${sp.total.plannedSp}</td>
-    <td class="num">—</td>
     <td class="num">${sp.total.completedSp}</td>
-    <td class="num">${fmt(sp.total.percentage, ' %')}</td>
+    <td class="num">${sp.total.lateSp} SP</td>
+    <td>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="sp-track"><div class="sp-fill" style="width:${clamp(sp.total.percentage)}%"></div><div class="sp-mark"></div></div>
+        <strong class="num">${fmt(sp.total.percentage, ' %')}</strong>
+      </div>
+    </td>
     <td><span class="badge ${totalState}">${statusText[totalState]}</span></td>
   </tr>`;
-  el.innerHTML = `<div class="table-wrap"><table><thead><tr>
-    <th>Semana</th><th class="num">HU esperadas</th><th class="num">SP plan.</th><th class="num">HU hechas</th><th class="num">SP hechos</th><th class="num">Cumplimiento</th><th>Estado</th>
-  </tr></thead><tbody>${rows}${total}</tbody></table></div>
-  <div class="chart-note">Objetivo: <strong>≥ ${sp.target} %</strong> en cada semana. Total: ${sp.total.completedSp}/${sp.total.plannedSp} SP (${fmt(sp.total.percentage, ' %')}) · ${sp.total.deliveredSp} entregados · ${sp.total.lateSp} fuera de su semana · ${sp.total.pendingSp} pendientes.</div>`;
+
+  el.innerHTML = `<div class="callout info"><div><strong>Aclaración del total:</strong> los <strong>${sp.total.lateSp} SP</strong> no completados en S8 se replanificaron en S9. Por eso el backlog único total es <strong>${sp.total.plannedSp} SP</strong> (28,5 + 27 − 14) y se entregó al <strong>${sp.total.percentage} %</strong> sin deuda pendiente.</div></div>
+  <div class="table-wrap"><table><thead><tr>
+    <th>Semana</th><th class="num">HUs</th><th class="num">SP plan.</th><th class="num">SP hechos</th><th class="num">Arrastre</th><th>Cumplimiento (meta ≥ 80 %)</th><th>Estado</th>
+  </tr></thead><tbody>${rows}${total}</tbody></table></div>`;
 }
 
+// Por semana (todas las semanas W03–W09, unidades corregidas)
 function reportState(report) {
   const checks = [];
   const week = report.week ? calendarWeeks[report.week.n] : null;
-  if (report.cycleTime && report.cycleTime.averageDays !== null && report.cycleTime.averageDays !== undefined) {
+  if (report.cycleTime && report.cycleTime.averageDays != null) {
     if (report.cycleTime.averageDays > TH.cycleLarge) checks.push('bad');
-    else if ((report.cycleTime.items || []).some((item) => item.exceeded) || (report.cycleTime.openOverdue || []).length) checks.push('warn');
+    else if ((report.cycleTime.items || []).some((i) => i.exceeded) || (report.cycleTime.openOverdue || []).length) checks.push('warn');
     else checks.push('ok');
   }
   if (report.reviewRate) {
-    const rates = [report.reviewRate.rate, report.reviewRate.project ? report.reviewRate.project.rate : null].filter((value) => value !== null && value !== undefined);
-    if (rates.length) checks.push(rates.every((value) => value >= TH.review) ? 'ok' : 'bad');
+    const rates = [report.reviewRate.rate, report.reviewRate.project ? report.reviewRate.project.rate : null].filter((v) => v != null);
+    if (rates.length) checks.push(rates.every((v) => v >= TH.review) ? 'ok' : 'bad');
   }
   if (report.ruleCoverage) checks.push(report.ruleCoverage.percentage >= TH.coverage ? 'ok' : 'bad');
   if (report.throughput && report.throughput.evaluated && week && week.desarrollo) {
     checks.push(report.throughput.meetsTarget ? 'ok' : 'bad');
-  }
-  if (report.leadTime && report.leadTime.averageActiveDays !== null && report.leadTime.averageActiveDays !== undefined) {
-    if (report.leadTime.averageActiveDays >= TH.lead) checks.push('bad');
-    else if ((report.leadTime.exceeded || []).length) checks.push('warn');
-    else checks.push('ok');
   }
   if (report.spCompliance && report.spCompliance.evaluated) {
     checks.push(report.spCompliance.meetsTarget ? 'ok' : 'bad');
@@ -921,138 +1507,145 @@ function reportState(report) {
   return checks.sort((a, b) => rank[b] - rank[a])[0];
 }
 
-function githubError(report) {
-  return (report.warnings || []).find((warning) => /GitHub|401|Bad credentials|No se pudo|revisi[oó]n|merges/i.test(warning)) || null;
-}
-
-function vitestError(report) {
-  return (report.warnings || []).find((warning) => /Vitest|Cobertura|reporte JSON/i.test(warning)) || null;
-}
-
-function missingCell(value, error) {
-  if (value !== null && value !== undefined) return value;
-  return error
-    ? `sin datos <span class="info-dot" title="Error de recolección: ${esc(error)}" aria-label="Error de recolección: ${esc(error)}">i</span>`
-    : 'sin datos';
+function githubAuthError(report) {
+  return (report.warnings || []).some((w) => /401|Bad credentials/i.test(w));
 }
 
 function renderWeekly() {
   const rows = (DATA.history || []).map((report) => {
     const n = report.week ? report.week.n : null;
-    const calendarWeek = n !== null ? calendarWeeks[n] : null;
-    const type = calendarWeek
-      ? calendarWeek.desarrollo ? 'Desarrollo' : calendarWeek.activa === false ? 'Pausa' : 'Planificación'
-      : '—';
-    const hus = n !== null && weekCounts[n] !== undefined ? weekCounts[n] : '—';
+    const cal = n != null ? calendarWeeks[n] : null;
+    const isDev = Boolean(cal && cal.desarrollo);
+    const type = cal ? (cal.desarrollo ? 'Desarrollo' : cal.activa === false ? 'Pausa' : 'Planificación') : '—';
+    const hus = n != null && weekCounts[n] !== undefined ? weekCounts[n] : '—';
     const cycle = report.cycleTime ? report.cycleTime.averageDays : null;
-    const spWeek = n !== null && sp && sp.evaluated ? (sp.weeks || []).find((week) => week.n === n) : null;
+    const spWeek = n != null && sp && sp.evaluated ? (sp.weeks || []).find((w) => w.n === n) : null;
     const spPct = spWeek ? spWeek.percentage : null;
     const weekReview = report.reviewRate ? report.reviewRate.rate : null;
     const projectReview = report.reviewRate && report.reviewRate.project ? report.reviewRate.project.rate : null;
     const coverage = report.ruleCoverage ? report.ruleCoverage.percentage : null;
-    const lead = report.leadTime ? report.leadTime.averageActiveDays : null;
-    const ghError = githubError(report);
-    const vError = vitestError(report);
+    const gh401 = githubAuthError(report);
     const state = reportState(report);
-    return `<tr>
-      <td><strong>${esc(report.name)}</strong><div class="tiny">${report.week ? `S${n} · ${fmtShortDate(report.week.desde)} – ${fmtShortDate(report.week.hasta)}` : ''}</div></td>
-      <td>${type}</td>
-      <td class="num" title="HUs completadas en la semana">${hus}</td>
-      <td class="num" title="Cumplimiento de SP planificados">${fmt(spPct, ' %')}</td>
-      <td class="num" title="Cycle Time promedio del reporte">${fmt(cycle, ' d')}</td>
-      <td class="num" title="Tasa de revisión de la semana">${missingCell(weekReview, ghError)}</td>
-      <td class="num" title="Tasa de revisión acumulada del proyecto">${missingCell(projectReview, ghError)}</td>
-      <td class="num" title="Cobertura de reglas">${missingCell(coverage, vError)}</td>
-      <td class="num" title="Lead Time promedio">${missingCell(lead, ghError)}</td>
+
+    const revCell = (val) => val != null ? `${val} %` : (gh401 ? '<span class="err-tag" title="Token GitHub vencido (401) en esa corrida">Error 401</span>' : '—');
+    const typeBadge = isDev ? '<span class="badge info">Desarrollo</span>' : esc(type);
+
+    return `<tr class="${isDev ? 'row-dev' : 'row-dim'}">
+      <td class="nowrap"><strong>${esc(report.name)}</strong><div class="tiny">${report.week ? `S${n} · ${fmtShortDate(report.week.desde)} – ${fmtShortDate(report.week.hasta)}` : ''}</div></td>
+      <td class="nowrap">${typeBadge}</td>
+      <td class="num">${hus}</td>
+      <td class="num">${fmt(spPct, ' %')}</td>
+      <td class="num">${fmt(cycle, ' d')}</td>
+      <td class="num">${revCell(weekReview)}</td>
+      <td class="num">${revCell(projectReview)}</td>
+      <td class="num">${fmt(coverage, ' %')}</td>
       <td><span class="badge ${state}">${statusText[state]}</span></td>
     </tr>`;
   }).join('');
 
   const totalRow = `<tr class="total-row">
-    <td><strong>Total</strong><div class="tiny">proyecto</div></td>
-    <td>—</td>
-    <td class="num" title="HUs completadas en semanas de desarrollo">${totalHus}</td>
+    <td class="nowrap"><strong>Cierre MVP</strong><div class="tiny">W09 final</div></td>
+    <td>Proyecto</td>
+    <td class="num">${totalHus}</td>
     <td class="num">${sp && sp.evaluated ? fmt(sp.total.percentage, ' %') : '—'}</td>
     <td class="num">${fmt(ct.averageDays, ' d')}</td>
     <td class="num">—</td>
     <td class="num">${fmt(reviewProject ? reviewProject.rate : null, ' %')}</td>
-    <td class="num">${rc ? `${rc.covered}/${rc.total}` : '—'}</td>
-    <td class="num">${fmt(lt.averageActiveDays, ' d')}</td>
+    <td class="num">${rc ? `${rc.percentage} %` : '—'}</td>
     <td><span class="badge ${globalState}">${statusText[globalState]}</span></td>
   </tr>`;
 
   $('#weekly').innerHTML = `<div class="table-wrap"><table><thead><tr>
-    <th>Semana</th><th>Tipo</th>
-    <th class="num" title="HUs completadas en la semana">HUs</th>
-    <th class="num" title="Cumplimiento de SP planificados">SP</th>
-    <th class="num" title="Cycle Time promedio del reporte">Cycle</th>
-    <th class="num" title="Tasa de revisión de la semana">Rev. sem.</th>
-    <th class="num" title="Tasa de revisión acumulada del proyecto">Rev. proy.</th>
-    <th class="num" title="Cobertura de reglas">Cob.</th>
-    <th class="num" title="Lead Time promedio">Lead</th>
+    <th>Reporte</th><th>Tipo</th>
+    <th class="num">HUs</th>
+    <th class="num">SP (3.2)</th>
+    <th class="num">Cycle (1.1)</th>
+    <th class="num">Rev. sem. (1.2)</th>
+    <th class="num">Rev. proy. (1.2)</th>
+    <th class="num">Cob. (2.1)</th>
     <th>Estado</th>
   </tr></thead><tbody>${rows}${totalRow}</tbody></table></div>
-  <div class="tiny" style="margin-top:8px">W03-W08 son reportes históricos generados antes del ajuste de cronograma y umbral.</div>`;
+  <div class="chart-note">Las filas con barra izquierda cyan corresponden a <strong>semanas activas de desarrollo</strong> (S8 y S9). En W07 y W08 las métricas de GitHub registraron <code>401 Bad credentials</code> por token vencido, regularizado en W09.</div>`;
 }
 
+// Alertas accionables
 function renderAlerts() {
-  const items = [];
-  if (cycleState === 'bad') items.push(['bad', `Cycle Time: promedio ${fmt(ct.averageDays, ' d')} por encima del umbral de ${TH.cycleLarge} d.`]);
-  if (cycleState === 'warn') items.push(['warn', `Cycle Time: ${plural(exceeded.length, 'HU excede', 'HUs exceden')} su umbral individual.`]);
-  if (openOverdue.length) {
-    items.push(['warn', `En curso por encima del umbral: ${openOverdue.map((item) => `${item.name} (${item.days} d / ${item.threshold} d)`).join(', ')}.`]);
-  }
-  if (reviewState === 'bad') {
-    items.push(['bad', `Revisión de PRs: ${fmt(rr ? rr.rate : null, ' %')} semana / ${fmt(reviewProject ? reviewProject.rate : null, ' %')} proyecto (objetivo ≥ ${TH.review} %).`]);
-  }
-  if (coverageState === 'bad') {
-    items.push(['bad', `Cobertura de reglas: ${rc ? rc.percentage : 'sin datos'} % (faltan ${coverageMissing.join(', ')}).`]);
-  }
-  if (throughputState === 'bad') {
-    items.push(['bad', `Throughput: ${fmt(th.average, ' HUs/sem')} (objetivo > ${TH.throughput}).`]);
-  }
-  if (leadState === 'bad') {
-    items.push(['bad', `Lead Time: ${fmt(lt.averageActiveDays, ' d')} (objetivo < ${TH.lead} d activos).`]);
-  }
-  if (leadState === 'warn' || leadExceeded.length) {
-    items.push(['warn', `Lead Time: ${plural(leadExceeded.length, 'HU supera', 'HUs superan')} los ${TH.lead} d activos.`]);
-  }
-  if (spState === 'bad') {
-    const failing = (sp && sp.weeks ? sp.weeks : []).filter((week) => week.meetsTarget === false);
-    items.push(['bad', `Cumplimiento de SP: ${failing.map((week) => `S${week.n} ${fmt(week.percentage, ' %')}`).join(' / ')} (objetivo ≥ ${TH.sp} % semanal).`]);
-  }
-  if (!items.length) items.push(['ok', 'Sin alertas ni advertencias activas.']);
+  const active = [...badMetrics, ...warnMetrics];
+  $('#alerts-active').innerHTML = active.length
+    ? `<div class="alert-list">${active.map((m) => `
+        <div class="alert-row ${m.state}">
+          <div class="alert-body">
+            <strong>${m.code} · ${esc(m.name)} <span class="badge ${m.state}" style="margin-left:8px">${statusText[m.state]}</span></strong>
+            <span>${esc(m.detail)}</span>
+          </div>
+          <a class="btn-jump" href="#${m.page}" data-jump-page="${m.page}" data-jump-card="${m.card}">Ver gráfico →</a>
+        </div>`).join('')}</div>`
+    : `<div class="alert-list"><div class="alert-row ok"><div class="alert-body"><strong>Sin alertas ni advertencias activas</strong><span>Todas las métricas cumplen sus umbrales.</span></div></div></div>`;
 
-  $('#alerts-active').innerHTML = `<ul class="notes">${items.map(([level, text]) => `<li class="${level}">${esc(text)}</li>`).join('')}</ul>`;
   const limitations = warnings.length ? warnings : ['Sin limitaciones registradas.'];
-  $('#limitations').innerHTML = `<ul class="notes">${limitations.map((text) => `<li class="muted">${esc(text)}</li>`).join('')}</ul>`;
+  $('#limitations').innerHTML = `<ul class="notes">${limitations.map((text) => `<li>${esc(text)}</li>`).join('')}</ul>`;
 }
 
+// Render inicial
+renderExecSummary();
+renderResumenKpis();
 renderCycleChart();
 renderCycleOverdue();
 renderReview();
 renderCoverage();
+renderUx();
 renderThroughput();
-renderLead();
 renderSp();
 renderWeekly();
 renderAlerts();
-$('#footer').textContent = `Reporte generado ${fmtDate(cur.generatedAt)}`;
 
+// Navegación + salto a tarjeta con highlight + atajos de teclado (1-6)
 const PAGES = ['resumen', 'proceso', 'producto', 'proyecto', 'semanal', 'alertas'];
-function showPage(raw) {
+
+function showPage(raw, cardId = null) {
   const name = PAGES.includes(raw) ? raw : 'resumen';
-  document.querySelectorAll('.page').forEach((page) => page.classList.toggle('active', page.id === 'page-' + name));
-  document.querySelectorAll('.nav a').forEach((link) => {
-    const active = link.getAttribute('href') === '#' + name;
+  $$('.page').forEach((page) => page.classList.toggle('active', page.id === 'page-' + name));
+  $$('.nav a').forEach((link) => {
+    const active = link.dataset.page === name;
     link.classList.toggle('active', active);
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   if (location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
-  window.scrollTo(0, 0);
+
+  if (cardId) {
+    const target = document.getElementById(cardId);
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        target.classList.add('pulse');
+        setTimeout(() => target.classList.remove('pulse'), 1600);
+      }, 40);
+      return;
+    }
+  }
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
+
+document.addEventListener('click', (e) => {
+  const jumper = e.target.closest('[data-jump-page]');
+  if (!jumper) return;
+  e.preventDefault();
+  showPage(jumper.dataset.jumpPage, jumper.dataset.jumpCard || null);
+});
+
 window.addEventListener('hashchange', () => showPage(location.hash.slice(1)));
+
+document.addEventListener('keydown', (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+  const idx = Number(e.key) - 1;
+  if (idx >= 0 && idx < PAGES.length) {
+    e.preventDefault();
+    showPage(PAGES[idx]);
+  }
+});
+
 showPage(location.hash.slice(1));
 </script>
 </body>

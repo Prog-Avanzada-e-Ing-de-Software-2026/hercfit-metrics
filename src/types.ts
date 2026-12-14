@@ -77,20 +77,6 @@ export interface ThroughputResult {
   evaluated: boolean;
 }
 
-export interface LeadTimeResult {
-  averageActiveDays: number | null;
-  sample: number;
-  items: Array<{
-    id: string;
-    name: string;
-    storyNumber: number | null;
-    readyAt: string | null;
-    integratedAt: string | null;
-    activeDays: number | null;
-  }>;
-  exceeded: Array<{ id: string; name: string; activeDays: number }>;
-}
-
 export interface SpComplianceWeek {
   n: number;
   start: string;

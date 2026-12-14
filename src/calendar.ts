@@ -42,7 +42,7 @@ export function isActiveDay(date: string): boolean {
 }
 
 /**
- * Lead Time excludes programmed pauses: the project calendar marks weeks 4 to 7
+ * Active days exclude programmed pauses: the project calendar marks weeks 4 to 7
  * as inactive, so those days never count as active development days.
  */
 export function activeDaysBetween(start: string, end: string): number {

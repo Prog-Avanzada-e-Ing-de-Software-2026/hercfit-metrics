@@ -243,53 +243,6 @@
     "meetsTarget": true,
     "evaluated": true
   },
-  "leadTime": {
-    "averageActiveDays": 3.8,
-    "sample": 5,
-    "items": [
-      {
-        "id": "86e3x75de",
-        "name": "HU 25 - Consultar nómina de alumnos",
-        "storyNumber": 25,
-        "readyAt": "2026-12-08",
-        "integratedAt": "2026-12-11",
-        "activeDays": 3
-      },
-      {
-        "id": "86e3x75aw",
-        "name": "HU 21 - Dar de baja profesor",
-        "storyNumber": 21,
-        "readyAt": "2026-12-06",
-        "integratedAt": "2026-12-09",
-        "activeDays": 3
-      },
-      {
-        "id": "86e3x7121",
-        "name": "HU 20 - Dar de baja alumno",
-        "storyNumber": 20,
-        "readyAt": "2026-12-06",
-        "integratedAt": "2026-12-11",
-        "activeDays": 5
-      },
-      {
-        "id": "86e3x70z5",
-        "name": "HU 17 - Dar de alta profesor",
-        "storyNumber": 17,
-        "readyAt": "2026-12-06",
-        "integratedAt": "2026-12-09",
-        "activeDays": 3
-      },
-      {
-        "id": "86e3x70y5",
-        "name": "HU 16 - Dar de alta alumno",
-        "storyNumber": 16,
-        "readyAt": "2026-12-06",
-        "integratedAt": "2026-12-11",
-        "activeDays": 5
-      }
-    ],
-    "exceeded": []
-  },
   "spCompliance": {
     "target": 80,
     "weeks": [
@@ -373,17 +326,15 @@
     ]
   },
   "ruleCoverage": {
-    "total": 36,
-    "covered": 36,
+    "total": 32,
+    "covered": 32,
     "percentage": 100,
     "missing": [],
     "duplicated": [
-      "RN-39",
       "RN-25",
       "RN-26",
       "RN-10",
       "RN-35",
-      "RN-34",
       "RN-08",
       "RN-09",
       "RN-01",
@@ -393,7 +344,6 @@
       "RN-05",
       "RN-06",
       "RN-07",
-      "RN-11",
       "RN-16",
       "RN-29",
       "RN-27",
@@ -404,7 +354,6 @@
       "RN-21",
       "RN-23",
       "RN-32",
-      "RN-33",
       "RN-12",
       "RN-31",
       "RN-30",

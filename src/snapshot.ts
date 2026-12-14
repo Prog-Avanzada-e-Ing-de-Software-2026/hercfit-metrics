@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { settings } from './config.js';
-import { storyNumberOf } from './github/merges.js';
+import { storyNumberOf } from './github/story.js';
 import type { ClickUpTask, Snapshot, SnapshotTask, StoryTrace } from './types.js';
 
 function today(): string {

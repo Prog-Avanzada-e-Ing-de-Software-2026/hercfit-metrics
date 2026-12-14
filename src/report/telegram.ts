@@ -47,9 +47,6 @@ export function buildTelegramMessage(input: ReportInput): string {
       `Throughput: promedio ${input.throughput.average} HUs/semana (objetivo > ${settings.thresholds.throughput.min})`,
     );
   }
-  if (input.leadTime.exceeded.length > 0) {
-    alerts.push(`Lead Time > ${settings.thresholds.leadTime} d activos en ${input.leadTime.exceeded.length} HU`);
-  }
   if (input.spCompliance.evaluated && !input.spCompliance.meetsTarget) {
     alerts.push(
       `Cumplimiento de SP: ${input.spCompliance.weeks
@@ -71,7 +68,6 @@ export function buildTelegramMessage(input: ReportInput): string {
   lines.push('');
   lines.push(`Cycle Time: ${input.cycleTime.averageDays ?? 'sin datos'} d`);
   lines.push(`Throughput: ${input.throughput.average ?? 'sin datos'} HUs/semana`);
-  lines.push(`Lead Time: ${input.leadTime.averageActiveDays ?? 'sin datos'} d activos`);
   lines.push(
     `Cumplimiento de SP: ${input.spCompliance.total.percentage ?? 'sin datos'}%${
       input.spCompliance.evaluated
