@@ -10,20 +10,22 @@ El documento normativo de las métricas vive en [`docs/Metricas.md`](docs/Metric
 
 | Métrica | Fuente | Automatización |
 | --- | --- | --- |
-| 1.1 Cycle Time por HU | ClickUp | Completa, con snapshot diario |
+| 1.1 Cycle Time por HU | ClickUp + commits de GitHub | Completa, con snapshot diario y respaldo por primer commit |
 | 1.2 Tasa de revisión de PRs | GitHub | Completa |
 | 2.1 Cobertura de reglas de negocio | Reporte JSON de Vitest | Completa |
 | 2.2 Eficiencia operativa (UX) | Medición manual E2E | Manual por decisión del SPMP |
 | 3.1 Throughput semanal | ClickUp | Completa |
 | 3.2 Lead Time | GitHub | Completa, con merge a `develop` |
-| 3.3 Cumplimiento de SP | ClickUp | Manual: los SP planificados se registran al inicio de cada semana |
+| 3.3 Cumplimiento de SP | ClickUp + plan de proyecto | Completa, con HU esperadas por semana |
 
 ## Cómo se obtiene cada dato
 
 **Cycle Time.** ClickUp no expone el historial de transiciones en el plan del equipo
 (`/task/{id}/time_in_status` responde 403), así que el colector guarda un snapshot diario del
 estado de cada tarjeta en `state/snapshots/`. La transición a `in progress` se reconstruye por
-diferencia entre snapshots; la finalización usa el `date_closed` exacto de ClickUp.
+diferencia entre snapshots; la finalización usa el `date_closed` exacto de ClickUp. Si una HU no
+tiene un snapshot en `in progress`, se usa el primer commit de su PR/rama como inicio de respaldo
+(`config/hu-starts.json`); es una aproximación que incluye planificación y análisis.
 
 **Lead Time.** Arranca en el pase a `ready to do` y termina cuando la historia se integra en
 `develop`. La fecha sale del Pull Request mergeado a esa rama que declara la historia en su cuerpo:
@@ -43,6 +45,13 @@ pausas programadas por indisponibilidad del equipo y no suman.
 semanas de desarrollo ya cerradas y el resultado debe ser **mayor a 9**. Las semanas de
 planificación y las semanas sin actividad quedan fuera de la muestra, y la semana en curso se
 informa pero no se promedia.
+
+**Cumplimiento de SP.** Compara los Story Points planificados de cada semana de desarrollo contra
+los SP de las HUs planificadas que alcanzaron `complete` hasta el cierre de esa semana. Las HU de
+cada semana salen de `config/hu-plan.json`: la semana 9 incluye el arrastre que quedó pendiente de
+la semana 8. Si una semana enumera sus historias, se suman sus SP; si solo declara la cantidad, el
+SP del backlog se reparte en proporción. El umbral es **≥ 80 % en cada semana**. El total usa el
+backlog único, así que el arrastre no se cuenta dos veces.
 
 **Cobertura de reglas.** Cada test declara las reglas que verifica en su nombre:
 
@@ -111,7 +120,8 @@ Publicado en GitHub Pages: <https://prog-avanzada-e-ing-de-software-2026.github.
 
 ## Limitaciones conocidas
 
-- El inicio del Cycle Time tiene precisión de un día, porque se observa por snapshot diario.
+- El inicio del Cycle Time tiene precisión de un día, porque se observa por snapshot diario. Si una HU no pasó por `In Progress` en ninguna corrida, se usa el primer commit de su PR/rama como respaldo (`config/hu-starts.json`); esa fecha es una aproximación e incluye planificación/análisis.
 - El Lead Time requiere que el Pull Request declare las historias (`HU: <n>` o `HU: 20, 21`) y que se integren a `develop`. Sin esa declaración la historia no es medible. Además, el pase a `Ready to do` se observa por snapshot diario: una historia que no pasó por ese estado en ninguna corrida tampoco es medible.
 - Los snapshots se versionan en el repositorio: sin ellos se pierde el historial de transiciones.
+- El Cumplimiento de SP reparte el SP planificado en proporción a las HU esperadas cuando el plan no enumera las historias de cada semana (`config/hu-plan.json`). Si el plan asigna historias concretas, conviene declararlas con `historias` para usar sus SP reales.
 - El colector no publica reportes nuevos desde `calendar.fin`: el reporte de cierre se genera con `yarn report --as-of <fecha de fin>`.

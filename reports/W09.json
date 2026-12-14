@@ -7,10 +7,10 @@
     "desarrollo": true,
     "foco": "Pruebas integrales y E2E, correccion de defectos, despliegue final, metricas y retrospectiva"
   },
-  "generatedAt": "2026-12-13T21:05:03.714Z",
+  "generatedAt": "2026-12-14T02:41:49.783Z",
   "cycleTime": {
     "averageDays": 3.2,
-    "sample": 21,
+    "sample": 26,
     "items": [
       {
         "id": "1dftxdcx37c",
@@ -49,6 +49,14 @@
         "name": "HU 23 - Asignar el profesor de un alumno",
         "points": 1,
         "days": 1,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x75bh",
+        "name": "HU 22 - Consultar mis alumnos",
+        "points": 1,
+        "days": 3,
         "threshold": 4,
         "exceeded": false
       },
@@ -96,6 +104,14 @@
         "id": "86e3x70y5",
         "name": "HU 16 - Dar de alta alumno",
         "points": 2,
+        "days": 2,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x5n3y",
+        "name": "HU 15 - Restaurar contraseña",
+        "points": 1,
         "days": 2,
         "threshold": 4,
         "exceeded": false
@@ -179,6 +195,30 @@
         "days": 7,
         "threshold": 4,
         "exceeded": true
+      },
+      {
+        "id": "86e3x072t",
+        "name": "HU 4 - Consultar historial de planes",
+        "points": 2,
+        "days": 3,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3x072n",
+        "name": "HU 3 - Consultar plan",
+        "points": 2,
+        "days": 3,
+        "threshold": 4,
+        "exceeded": false
+      },
+      {
+        "id": "86e3wyhq7",
+        "name": "HU 1 - Registrar plan de entrenamiento",
+        "points": 5,
+        "days": 3,
+        "threshold": 7,
+        "exceeded": false
       }
     ],
     "openOverdue": []
@@ -250,44 +290,84 @@
     ],
     "exceeded": []
   },
+  "spCompliance": {
+    "target": 80,
+    "weeks": [
+      {
+        "n": 8,
+        "start": "2026-11-30",
+        "end": "2026-12-07",
+        "expectedHus": 14,
+        "plannedSp": 28.5,
+        "completedHus": 7,
+        "completedSp": 14.5,
+        "lateSp": 14,
+        "percentage": 50.9,
+        "meetsTarget": false
+      },
+      {
+        "n": 9,
+        "start": "2026-12-07",
+        "end": "2026-12-14",
+        "expectedHus": 19,
+        "plannedSp": 27,
+        "completedHus": 19,
+        "completedSp": 27,
+        "lateSp": 0,
+        "percentage": 100,
+        "meetsTarget": true
+      }
+    ],
+    "total": {
+      "plannedSp": 41.5,
+      "completedSp": 41.5,
+      "percentage": 100,
+      "meetsTarget": true,
+      "deliveredSp": 41.5,
+      "lateSp": 14,
+      "pendingSp": 0
+    },
+    "evaluated": true,
+    "meetsTarget": false
+  },
   "reviewRate": {
-    "merged": 29,
-    "reviewed": 15,
-    "rate": 51.7,
+    "merged": 31,
+    "reviewed": 17,
+    "rate": 54.8,
     "meetsTarget": false,
     "project": {
-      "merged": 58,
-      "reviewed": 35,
-      "rate": 60.3,
+      "merged": 60,
+      "reviewed": 37,
+      "rate": 61.7,
       "meetsTarget": false
     },
     "totals": {
-      "closed": 64,
-      "merged": 59,
-      "mergedToBranch": 58,
+      "closed": 68,
+      "merged": 63,
+      "mergedToBranch": 60,
       "unmerged": 5
     },
     "repositories": [
       {
         "repo": "Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Back",
         "week": {
-          "merged": 21,
-          "reviewed": 8
+          "merged": 22,
+          "reviewed": 9
         },
         "project": {
-          "merged": 40,
-          "reviewed": 21
+          "merged": 41,
+          "reviewed": 22
         }
       },
       {
         "repo": "Prog-Avanzada-e-Ing-de-Software-2026/Proyecto3_Front",
         "week": {
-          "merged": 8,
-          "reviewed": 7
+          "merged": 9,
+          "reviewed": 8
         },
         "project": {
-          "merged": 18,
-          "reviewed": 14
+          "merged": 19,
+          "reviewed": 15
         }
       }
     ]
@@ -335,6 +415,8 @@
     ]
   },
   "warnings": [
-    "El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia."
+    "El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.",
+    "5 HUs sin snapshot de In Progress usan el primer commit de GitHub como inicio (config/hu-starts.json).",
+    "Cumplimiento de SP: el SP planificado sale de las historias declaradas en config/hu-plan.json; si una semana solo declara la cantidad, el SP del backlog se reparte en proporcion."
   ]
 }

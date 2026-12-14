@@ -91,6 +91,42 @@ export interface LeadTimeResult {
   exceeded: Array<{ id: string; name: string; activeDays: number }>;
 }
 
+export interface SpComplianceWeek {
+  n: number;
+  start: string;
+  end: string;
+  /** Stories the plan expected for the week. */
+  expectedHus: number;
+  /** Story Points the plan committed for the week. */
+  plannedSp: number;
+  completedHus: number;
+  completedSp: number;
+  /** Planned SP that reached Done after this week. */
+  lateSp: number;
+  percentage: number | null;
+  meetsTarget: boolean | null;
+}
+
+export interface SpComplianceResult {
+  target: number;
+  weeks: SpComplianceWeek[];
+  total: {
+    plannedSp: number;
+    completedSp: number;
+    percentage: number | null;
+    meetsTarget: boolean | null;
+    /** Planned SP that reached Done at any time. */
+    deliveredSp: number;
+    /** Planned SP that reached Done after its planned week. */
+    lateSp: number;
+    /** Planned SP still open. */
+    pendingSp: number;
+  };
+  evaluated: boolean;
+  /** True only when every evaluated week meets the target. */
+  meetsTarget: boolean;
+}
+
 export interface ReviewRateSample {
   merged: number;
   reviewed: number;

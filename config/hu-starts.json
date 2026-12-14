@@ -1,0 +1,10 @@
+{
+  "descripcion": "Inicio de respaldo para HUs sin snapshot de In Progress. La fecha es el primer commit de GitHub de su PR/rama; es una aproximación que incluye planificación y análisis.",
+  "historias": {
+    "1": { "desde": "2026-12-03", "fuente": "Proyecto3_Back#19 c0aa4f3a / Proyecto3_Front#11 c55f5979" },
+    "3": { "desde": "2026-12-03", "fuente": "Proyecto3_Back#20 31525b40 / Proyecto3_Front#11 c55f5979" },
+    "4": { "desde": "2026-12-03", "fuente": "Proyecto3_Back#20 bc2e254e / Proyecto3_Front#11 c55f5979" },
+    "15": { "desde": "2026-12-03", "fuente": "Proyecto3_Back#18 5aea0902 / Proyecto3_Front#10 2017f5a3" },
+    "22": { "desde": "2026-12-03", "fuente": "Proyecto3_Back 509ad3a (soporte #19) / Proyecto3_Front#11 c55f5979" }
+  }
+}

@@ -1,12 +1,13 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { calendar, settings } from './config.js';
+import { calendar, huPlan, huStarts, settings } from './config.js';
 import { isoDate, reportWeek } from './calendar.js';
 import { fetchListTasks } from './clickup/client.js';
-import { buildTraces, readSnapshots, writeSnapshot } from './snapshot.js';
+import { applyStartFallbacks, buildTraces, readSnapshots, writeSnapshot } from './snapshot.js';
 import { cycleTime } from './metrics/cycle-time.js';
 import { throughput } from './metrics/throughput.js';
 import { leadTime } from './metrics/lead-time.js';
+import { spCompliance } from './metrics/sp-compliance.js';
 import { reviewRate } from './github/review-rate.js';
 import { fetchDevelopMerges } from './github/merges.js';
 import { ruleCoverage } from './rules/coverage.js';
@@ -62,8 +63,23 @@ async function main(): Promise<void> {
     'El Cycle Time arranca con el primer snapshot diario: el inicio de una HU tiene precision de 1 dia.',
   ];
 
-  const cycle = cycleTime(traces, today);
-  const flow = throughput(traces, calendar.semanas, today);
+  const { traces: tracesWithStarts, applied: startFallbacks } = applyStartFallbacks(traces, huStarts);
+  if (startFallbacks > 0) {
+    warnings.push(
+      `${startFallbacks} HUs sin snapshot de In Progress usan el primer commit de GitHub como inicio (config/hu-starts.json).`,
+    );
+  }
+
+  const cycle = cycleTime(tracesWithStarts, today);
+  const flow = throughput(tracesWithStarts, calendar.semanas, today);
+  const compliance = spCompliance(tracesWithStarts, calendar.semanas, huPlan, today);
+  if (!compliance.evaluated) {
+    warnings.push('Cumplimiento de SP omitido: falta config/hu-plan.json o no hay semanas de desarrollo cerradas.');
+  } else {
+    warnings.push(
+      'Cumplimiento de SP: el SP planificado sale de las historias declaradas en config/hu-plan.json; si una semana solo declara la cantidad, el SP del backlog se reparte en proporcion.',
+    );
+  }
 
   let merges = new Map<number, string>();
   if (settings.github.token) {
@@ -80,7 +96,7 @@ async function main(): Promise<void> {
     );
   }
 
-  const lead = leadTime(traces, merges);
+  const lead = leadTime(tracesWithStarts, merges);
 
   let review = null;
   if (settings.github.token) {
@@ -107,6 +123,7 @@ async function main(): Promise<void> {
     cycleTime: cycle,
     throughput: flow,
     leadTime: lead,
+    spCompliance: compliance,
     reviewRate: review,
     ruleCoverage: rules,
     warnings,

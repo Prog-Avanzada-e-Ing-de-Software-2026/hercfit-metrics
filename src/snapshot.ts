@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { settings } from './config.js';
+import { storyNumberOf } from './github/merges.js';
 import type { ClickUpTask, Snapshot, SnapshotTask, StoryTrace } from './types.js';
 
 function today(): string {
@@ -82,4 +83,26 @@ export function daysBetween(start: string, end: string): number {
   const from = Date.parse(`${start}T00:00:00Z`);
   const to = Date.parse(`${end}T00:00:00Z`);
   return Math.round((to - from) / 86_400_000);
+}
+
+/**
+ * A story that never appeared as `in progress` in a daily snapshot has no
+ * observed start. The first commit of its PR/branch is used as a fallback;
+ * it includes planning and analysis, so it is an approximation.
+ */
+export function applyStartFallbacks(
+  traces: StoryTrace[],
+  starts: Map<number, string>,
+): { traces: StoryTrace[]; applied: number } {
+  let applied = 0;
+  const next = traces.map((trace) => {
+    if (trace.inProgressAt !== null) return trace;
+    const story = storyNumberOf(trace.name);
+    if (story === null) return trace;
+    const start = starts.get(story);
+    if (!start) return trace;
+    applied += 1;
+    return { ...trace, inProgressAt: start };
+  });
+  return { traces: next, applied };
 }

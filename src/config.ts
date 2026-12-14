@@ -33,6 +33,53 @@ export const calendar: Calendar = JSON.parse(
   readFileSync(resolve(ROOT, 'config', 'calendario.json'), 'utf8'),
 ) as Calendar;
 
+interface HuStartFile {
+  historias?: Record<string, { desde: string; fuente?: string }>;
+}
+
+function loadHuStarts(): Map<number, string> {
+  try {
+    const file = JSON.parse(
+      readFileSync(resolve(ROOT, 'config', 'hu-starts.json'), 'utf8'),
+    ) as HuStartFile;
+    return new Map(
+      Object.entries(file.historias ?? {}).map(([hu, value]) => [Number(hu), value.desde]),
+    );
+  } catch {
+    return new Map();
+  }
+}
+
+/** Fallback start dates for stories that never appeared as In Progress in a snapshot. */
+export const huStarts = loadHuStarts();
+
+export interface HuPlanWeek {
+  /** Number of stories the plan expected for the week. */
+  esperadas?: number;
+  /** Explicit story numbers planned for the week; takes precedence over `esperadas`. */
+  historias?: number[];
+}
+
+interface HuPlanFile {
+  semanas?: Record<string, HuPlanWeek>;
+}
+
+function loadHuPlan(): Map<number, HuPlanWeek> {
+  try {
+    const file = JSON.parse(
+      readFileSync(resolve(ROOT, 'config', 'hu-plan.json'), 'utf8'),
+    ) as HuPlanFile;
+    return new Map(
+      Object.entries(file.semanas ?? {}).map(([week, value]) => [Number(week), value]),
+    );
+  } catch {
+    return new Map();
+  }
+}
+
+/** Stories the plan expected per development week, used by metric 3.3. */
+export const huPlan = loadHuPlan();
+
 export const settings = {
   clickup: {
     listId: process.env.CLICKUP_LIST_ID ?? '901717994296',
@@ -66,6 +113,8 @@ export const settings = {
     throughput: { min: 9 },
     // 3.2 Lead Time, active development days.
     leadTime: 14,
+    // 3.3 Story Point compliance, percentage.
+    spCompliance: 80,
     // 2.1 Rule coverage, percentage.
     ruleCoverage: 100,
   },

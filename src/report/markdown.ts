@@ -5,6 +5,7 @@ import type {
   LeadTimeResult,
   ReviewRateResult,
   RuleCoverageResult,
+  SpComplianceResult,
   ThroughputResult,
 } from '../types.js';
 
@@ -14,6 +15,7 @@ export interface ReportInput {
   cycleTime: CycleTimeResult;
   throughput: ThroughputResult;
   leadTime: LeadTimeResult;
+  spCompliance: SpComplianceResult;
   reviewRate: ReviewRateResult | null;
   ruleCoverage: RuleCoverageResult | null;
   warnings: string[];
@@ -43,6 +45,19 @@ function reviewOk(review: ReviewRateResult | null): boolean | null {
   return checks.length === 0 ? null : checks.every(Boolean);
 }
 
+function cycleState(cycle: CycleTimeResult): string {
+  if (cycle.averageDays === null) return 'sin datos';
+  if (cycle.averageDays > settings.thresholds.cycleTime.large) return 'ALERTA';
+  if (cycle.items.some((item) => item.exceeded) || cycle.openOverdue.length > 0) return 'ATENCIÓN';
+  return 'OK';
+}
+
+function spValue(sp: SpComplianceResult): string {
+  if (!sp.evaluated) return 'sin datos';
+  const weeks = sp.weeks.map((week) => `S${week.n} ${number(week.percentage, ' %')}`).join(' / ');
+  return `${number(sp.total.percentage, ' %')} total (${weeks})`;
+}
+
 export function renderMarkdown(input: ReportInput): string {
   const { week, thresholds } = { week: input.week, thresholds: settings.thresholds };
   const lines: string[] = [];
@@ -64,10 +79,8 @@ export function renderMarkdown(input: ReportInput): string {
   lines.push('| Metrica | Valor | Umbral | Estado |');
   lines.push('| --- | --- | --- | --- |');
   lines.push(
-    `| 1.1 Cycle Time | ${number(input.cycleTime.averageDays, ' d')} | 4 d (1-2 SP) / 7 d (5 SP) | ${mark(
-      input.cycleTime.averageDays === null
-        ? null
-        : input.cycleTime.averageDays <= thresholds.cycleTime.large,
+    `| 1.1 Cycle Time | ${number(input.cycleTime.averageDays, ' d')} | ≤ 4 d (≤ 3 SP) · ≤ 7 d (≥ 5 SP) | ${cycleState(
+      input.cycleTime,
     )} |`,
   );
   lines.push(
@@ -92,6 +105,11 @@ export function renderMarkdown(input: ReportInput): string {
       input.leadTime.averageActiveDays === null
         ? null
         : input.leadTime.averageActiveDays < thresholds.leadTime,
+    )} |`,
+  );
+  lines.push(
+    `| 3.3 Cumplimiento de SP | ${spValue(input.spCompliance)} | >= ${thresholds.spCompliance} % | ${mark(
+      input.spCompliance.evaluated ? input.spCompliance.meetsTarget : null,
     )} |`,
   );
   lines.push('');
@@ -206,6 +224,35 @@ export function renderMarkdown(input: ReportInput): string {
     for (const item of input.leadTime.exceeded) {
       lines.push(`- ${item.name}: ${item.activeDays} d`);
     }
+  }
+  lines.push('');
+
+  lines.push('## 3.3 Cumplimiento de SP');
+  lines.push('');
+  lines.push(
+    'SP planificados segun las HU esperadas por semana contra los SP de las HUs completadas en esa semana. Solo cuenta semanas de desarrollo cerradas.',
+  );
+  lines.push('');
+  if (!input.spCompliance.evaluated) {
+    lines.push('Sin datos: falta config/hu-plan.json o no hay semanas de desarrollo cerradas.');
+  } else {
+    lines.push('| Semana | HU esperadas | SP planificados | HU completadas | SP completados | Cumplimiento | Estado |');
+    lines.push('| --- | --- | --- | --- | --- | --- | --- |');
+    for (const week of input.spCompliance.weeks) {
+      lines.push(
+        `| ${week.n} | ${week.expectedHus} | ${week.plannedSp} | ${week.completedHus} | ${week.completedSp} | ${number(
+          week.percentage,
+          ' %',
+        )} | ${mark(week.meetsTarget)} |`,
+      );
+    }
+    lines.push('');
+    lines.push(
+      `Total: ${input.spCompliance.total.completedSp} de ${input.spCompliance.total.plannedSp} SP (${number(
+        input.spCompliance.total.percentage,
+        ' %',
+      )}). ${input.spCompliance.total.deliveredSp} SP entregados; ${input.spCompliance.total.lateSp} SP fuera de su semana; ${input.spCompliance.total.pendingSp} SP pendientes.`,
+    );
   }
   lines.push('');
 
